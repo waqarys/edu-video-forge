@@ -1,7 +1,7 @@
 [project]
 name = "edu-video-forge"
-version = "0.2.0"
-description = "Generate professional educational videos from scripts with TTS, Manim, diagrams, and more"
+version = "0.3.0"
+description = "Generate professional educational videos from scripts with TTS, Manim, diagrams, and more; plus a course studio for YouTube playlists and Udemy courses (Windows-first)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -13,15 +13,44 @@ dependencies = [
     "typer>=0.9.0",
     "markdown>=3.5",
     "pyyaml>=6.0",
+    # course studio (edu_video_forge/studio)
+    "numpy>=1.26",
+    "pillow>=10",
+    "soundfile>=0.12",
+    "pygments>=2.17",
 ]
 
 [project.optional-dependencies]
 voiceover = ["manim-voiceover[gtts]"]
 voiceover-gemini = ["manim-voiceover[gemini]"]
+# Local Kokoro-82M narration (CPU onnxruntime; see README for CUDA)
+studio = ["kokoro-onnx>=0.4"]
+# Own-voice / camera word alignment. On the RTX laptop faster-whisper uses CUDA when cuBLAS + cuDNN are present
+# (the `cuda` extra pulls them as pip wheels on Windows/Linux).
+asr = ["faster-whisper>=1.0"]
+cuda = [
+    "nvidia-cublas-cu12; sys_platform == 'win32' or sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9,<10; sys_platform == 'win32' or sys_platform == 'linux'",
+]
+# Cross-platform cursor logger for screen captures (scripts/cursor_logger.py)
+capture = ["pynput>=1.7"]
 
 [project.scripts]
-edu-video-forge = "edu_video_forge.__main__:app"
+edu-video-forge = "edu_video_forge.__main__:main"
+evf = "edu_video_forge.studio.cli:main"
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["edu_video_forge*"]
+
+[tool.setuptools.package-data]
+"edu_video_forge.studio.visuals" = ["blender_scripts/*.py"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

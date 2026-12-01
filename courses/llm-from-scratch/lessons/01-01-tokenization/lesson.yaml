@@ -1,0 +1,87 @@
+id: 01-01-tokenization
+title: 'Tokenization: from text to token IDs'
+summary: ''
+tags: []
+scenes:
+- type: title
+  title: 'Tokenization: from text to token IDs'
+  subtitle: ''
+  narration:
+  - 'Welcome to The Practical Guide. Today: Tokenization: from text to token IDs.'
+- type: agenda
+  title: What we'll cover
+  items:
+  - 'Tokenization: from text to token IDs'
+  - Why models need numbers, not characters
+  - Splitting text with a simple regex tokenizer
+  - Vocabulary, special tokens (<|endoftext|>, <|unk|>)
+  - Byte-pair encoding with tiktoken, and why GPT uses it
+  narration:
+  - Here is the plan.
+  - 'Tokenization: from text to token IDs.'
+  - Why models need numbers, not characters.
+  - Splitting text with a simple regex tokenizer.
+  - Vocabulary, special tokens (<|endoftext|>, <|unk|>).
+  - Byte-pair encoding with tiktoken, and why GPT uses it.
+- type: concept
+  title: 'Tokenization: from text to token IDs'
+  bullets:
+  - 'TODO: key point about Tokenization: from text to token IDs'
+  narration:
+  - 'TODO: explain Tokenization: from text to token IDs in two or three short sentences.'
+- type: concept
+  title: Why models need numbers, not characters
+  bullets:
+  - 'TODO: key point about Why models need numbers, not characters'
+  narration:
+  - 'TODO: explain Why models need numbers, not characters in two or three short sentences.'
+- type: concept
+  title: Splitting text with a simple regex tokenizer
+  bullets:
+  - 'TODO: key point about Splitting text with a simple regex tokenizer'
+  narration:
+  - 'TODO: explain Splitting text with a simple regex tokenizer in two or three short sentences.'
+- type: concept
+  title: Vocabulary, special tokens (<|endoftext|>, <|unk|>)
+  bullets:
+  - 'TODO: key point about Vocabulary, special tokens (<|endoftext|>, <|unk|>)'
+  narration:
+  - 'TODO: explain Vocabulary, special tokens (<|endoftext|>, <|unk|>) in two or three short sentences.'
+- type: concept
+  title: Byte-pair encoding with tiktoken, and why GPT uses it
+  bullets:
+  - 'TODO: key point about Byte-pair encoding with tiktoken, and why GPT uses it'
+  narration:
+  - 'TODO: explain Byte-pair encoding with tiktoken, and why GPT uses it in two or three short sentences.'
+- type: concept
+  title: 'Run it in Colab: encode/decode a paragraph'
+  bullets:
+  - 'TODO: key point about Run it in Colab: encode/decode a paragraph'
+  narration:
+  - 'TODO: explain Run it in Colab: encode/decode a paragraph in two or three short sentences.'
+- type: quiz
+  title: Quick check
+  question: TODO question?
+  options:
+  - A
+  - B
+  - C
+  - D
+  answer: 0
+  narration:
+  - Pause the video and pick an answer.
+  - The answer is A.
+- type: recap
+  title: Recap
+  points:
+  - 'Tokenization: from text to token IDs'
+  - Why models need numbers, not characters
+  - Splitting text with a simple regex tokenizer
+  - Vocabulary, special tokens (<|endoftext|>, <|unk|>)
+  narration:
+  - Quick recap.
+- type: outro
+  title: Keep going
+  next: TODO next lesson
+  narration:
+  - Subscribe to The Practical Guide, and see you in the next one.

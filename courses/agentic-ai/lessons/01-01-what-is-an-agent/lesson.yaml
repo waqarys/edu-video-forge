@@ -1,0 +1,55 @@
+id: 01-01-what-is-an-agent
+title: "What is an AI agent? The loop behind every agent framework"
+summary: "An agent is an LLM in a loop with tools and memory. Build the loop yourself in 20 lines."
+tags: [ai agents, agent loop, tool calling]
+language: python
+voice: own               # Udemy: Waqar's voice. Scene/line overrides below show mixing.
+scenes:
+  - type: title
+    kicker: "Agentic AI · Section 1"
+    title: "What is an agent?"
+    subtitle: "An LLM, a loop, tools and memory"
+    narration:
+      - "Every agent framework, from LangGraph to the OpenAI Agents SDK, hides the same simple loop."
+      - "In this lecture we build that loop ourselves."
+  - type: concept
+    title: "The agent loop"
+    bullets: ["Think: the model picks the next action", "Act: call a tool with arguments", "Observe: feed the result back", "Stop when the goal is met"]
+    diagram: ["Goal", "LLM decides", "Tool call", "Observation", "Final answer"]
+    narration:
+      - "The model looks at the goal and decides what to do next."
+      - "If it needs information, it calls a tool with arguments."
+      - "The tool result goes back into the context as an observation."
+      - "And the loop stops when the model gives a final answer."
+      - "That is it. Everything else is engineering around this loop."
+  - type: code
+    title: "agent_loop.py"
+    file: code/agent_loop.py
+    focus: [[2, 5], [8, 8], [11, 18]]
+    narration:
+      - "Here is the whole loop in Python, with a fake model so it runs anywhere."
+      - "The model either asks for a tool or returns a final answer."
+      - "Tools are just a dictionary of Python functions."
+      - "And run keeps calling the model until it is done, with a step limit for safety."
+  - type: colab
+    title: "Run it in Colab"
+    cells:
+      - "exec(open('agent_loop.py').read())"
+      - "answer, steps = run('17 times 23')\nprint(answer, '| steps:', steps)"
+    narration:
+      - "Let's run it in Google Colab."
+      - "One tool call, one observation, and the final answer in two steps."
+  - type: quiz
+    title: "Quick check"
+    question: "What stops an agent loop from running forever?"
+    options: ["The tool registry", "A final answer or a step limit", "The system prompt", "Temperature zero"]
+    answer: 1
+    explanation: "Always cap steps; never trust the model to stop on its own."
+    narration:
+      - "Quick check. What stops an agent loop from running forever? Pause and think."
+      - "A final answer, or a hard step limit. Always add the limit."
+  - type: outro
+    title: "Next"
+    next: "Tool calling with JSON schemas"
+    narration:
+      - "Next, we replace the fake model with real tool calling and JSON schemas."

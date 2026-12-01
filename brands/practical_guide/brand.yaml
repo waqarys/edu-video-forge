@@ -1,0 +1,22 @@
+# The_Practical_Guide (YouTube @The_Practical_Guide · X @TPracticalGuide). Same palette as edu-mac-forge brand/.
+label: The_Practical_Guide
+monogram: PG
+colors:
+  ink_deep: "#040B1B"
+  ink: "#070C18"
+  surface: "#0E1524"
+  elevated: "#161E32"
+  line: "#243044"
+  muted: "#8A94A7"
+  soft: "#C4CCDA"
+  text: "#F3F6FB"
+  accent: "#2EE8D0"        # sole accent (teal)
+  accent_bright: "#5FF0DC"
+  accent_deep: "#10A898"
+fonts: {display: Geist, body: Inter, mono: Geist Mono}
+channel:
+  name: The_Practical_Guide
+  youtube_handle: "@The_Practical_Guide"
+  x_handle: "@TPracticalGuide"
+  presenter: Waqar Shaikh
+  youtube_url: https://www.youtube.com/@The_Practical_Guide

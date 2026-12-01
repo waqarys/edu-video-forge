@@ -1,0 +1,105 @@
+id: two-sum
+title: "Two Sum in Java: O(n²) to O(n) with a HashMap"
+summary: "Solve LeetCode #1 Two Sum in Java: brute force first, then the one-pass HashMap trick, with real output."
+tags: [two sum, hashmap, leetcode 1]
+language: java
+thumbnail: {text: "Two Sum in Java: O(n)", highlight: "O(n)"}
+voice: tts               # whole video narrated from script; any line can say `voice: own` to use a re-record
+scenes:
+  - type: blender          # 3-second 3D logo sting rendered headless (Cycles: Metal on the Mac, CPU elsewhere)
+    title: "The_Practical_Guide"
+    script: logo_sting
+    engine: CYCLES
+    samples: 16
+    seconds: 3
+    chapter: Intro
+
+  - type: title
+    kicker: "DSA in Java · Arrays & Hashing"
+    title: "Two Sum"
+    subtitle: "From O(n²) to O(n) with one HashMap"
+    narration:
+      - "Welcome to The Practical Guide. Today we are solving Two Sum, the most famous coding interview question there is."
+      - "By the end, you will go from a slow brute force to a one pass solution in Java."
+
+  - type: agenda
+    title: "What we'll cover"
+    items:
+      - "The problem, in plain words"
+      - "Brute force and why it is O(n²)"
+      - "The HashMap idea, visualised"
+      - "Java code and a real run"
+    narration:
+      - "Here is the plan."
+      - "First, the problem in plain words."
+      - "Then the brute force, and why it is quadratic."
+      - "Then the HashMap idea, step by step on an array."
+      - "And finally the Java code, compiled and run for real."
+
+  - type: concept
+    title: "The problem"
+    bullets:
+      - "Given an int array nums and a target"
+      - "Return the indices of two numbers that add up to target"
+      - "Exactly one answer exists; don't reuse an element"
+    formula: "\\text{find } i \\neq j \\;:\\; nums[i] + nums[j] = target"
+    callout: "Brute force checks every pair: O(n²) time"
+    narration:
+      - "You get an array of integers and a target number."
+      - "Return the indices of the two numbers that add up to the target."
+      - "There is exactly one answer, and you cannot use the same element twice."
+      - "Written formally, we want two different indices whose values sum to the target."
+      - "The obvious way checks every pair, which is order n squared. We can do much better."
+
+  - type: dsa
+    title: "One pass with a HashMap"
+    structure: array
+    array: [2, 7, 11, 15]
+    target: 9
+    algorithm: two_sum_hashmap
+    narration:
+      - "Here is the trick. Walk the array once, and keep a map from value to index."
+      - "At index zero the value is two. We need seven, and the map is empty, so we store two at index zero."
+      - "At index one the value is seven. We need two, and two is already in the map."
+      - "That is our answer: indices zero and one, found in a single pass."
+
+  - type: code
+    title: "TwoSum.java"
+    file: code/TwoSum.java
+    focus: [[7, 17], [8, 8], [9, 10], [11, 13], [14, 14]]
+    narration:
+      - "Now the Java code. The whole solution is one small method."
+      - "We create a HashMap from value to index."
+      - "For each index we compute need, which is target minus the current value."
+      - "If need is already in the map, we return its index together with the current one."
+      - "Otherwise we remember the current value and keep going. One pass, order n time."
+
+  - type: terminal
+    title: "Compile and run"
+    cwd: code
+    commands:
+      - "javac TwoSum.java"
+      - "java TwoSum"
+    narration:
+      - "Let's compile it with javac and run it."
+      - "The output shows indices zero and one for the first example, and one and two for the second. Exactly right."
+
+  - type: recap
+    title: "Recap"
+    points:
+      - "Brute force: every pair, O(n²)"
+      - "HashMap: value -> index, one pass"
+      - "Check before you insert"
+      - "Time O(n), space O(n)"
+    narration:
+      - "Quick recap. Brute force checks every pair and costs order n squared."
+      - "A HashMap from value to index lets us look up the partner instantly."
+      - "Always check the map before inserting, so an element never pairs with itself."
+      - "That gives us linear time, with linear extra space."
+
+  - type: outro
+    title: "Keep going"
+    next: "Three Sum with two pointers"
+    narration:
+      - "If this helped, subscribe to The Practical Guide for the full DSA in Java series."
+      - "Next up, Three Sum with two pointers. See you there."

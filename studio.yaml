@@ -1,0 +1,87 @@
+# edu-video-forge course studio defaults (Windows laptop first; also runs on macOS / Linux).
+# Courses override under `defaults:`, lessons under `config:`, the CLI on top.
+brand: practical_guide      # brands/<name>/: practical_guide | classic   (course.yaml / lesson.yaml `brand:` or --brand)
+video:
+  quality: 1080p            # 720p | 1080p | 1440p | 4k   (CLI: --quality 4k)
+  fps: 30
+  codec: h264               # h264 | hevc
+  encoder: auto             # auto = NVENC (RTX) -> VideoToolbox (Mac) -> QSV/AMF -> libx264/libx265
+  bitrate: 12M              # hardware-encoder target bitrate at 1080p (scaled x2 at 1440p, x4 at 4k)
+  nvenc_cq: 19              # NVENC constant-quality target (lower = better)
+  crf: 18                   # libx264/libx265 fallback quality
+  transition: fade          # default xfade between scenes: fade | slideleft | smoothleft | wipeleft | circleopen | none
+  transition_s: 0.45
+  watermark: true
+  workers: 3                # parallel Manim scene renders (3 suits a 4-core/8-thread laptop; raise on bigger CPUs)
+camera:
+  pip_reserve: true         # PiP scenes: shrink the scene into the top-left so the face-cam corner is always clear
+  pip_scale: 0.75           # scene scale when the corner is reserved
+  pip_width: 0.2            # face-cam width as a fraction of the frame when reserved (0.24 when pip_reserve: false)
+audio:
+  sample_rate: 48000
+  lufs: -16                 # integrated loudness target
+  true_peak: -1.5
+  music: auto               # auto = brands/<brand>/music/*.mp3|wav if present, else synthesized bed; none to disable
+  music_db: -26
+  sfx: true
+voice:
+  mode: tts                 # tts | own | camera   (course/lesson/scene/line can override)
+  tts_providers: [elevenlabs, kokoro, edge, sapi, say, espeak]   # first that initialises wins
+  kokoro_voice: am_michael
+  kokoro_speed: 1.0
+  kokoro_device: auto       # auto | cuda | cpu   (cuda needs onnxruntime-gpu, see README)
+  edge_voice: en-US-AndrewNeural   # edge-tts fallback (free, online; same engine as `generate`)
+  elevenlabs_model: eleven_multilingual_v2
+  lead_in: 0.35
+  gap: 0.45
+  tail: 0.7
+asr:
+  mlx_model: mlx-community/whisper-large-v3-turbo   # only used on Apple Silicon
+  model: small.en           # faster-whisper model (CUDA: try large-v3-turbo / medium.en; CPU: small.en)
+  device: auto              # auto | cuda | cpu
+  compute_type: auto        # auto = float16 on CUDA (int8_float16 if VRAM is tight), int8 on CPU
+  language: en
+voice_clean:
+  highpass: 75
+  denoise_nf: -28
+  deess: 0.3
+terminal:
+  style: auto               # auto (powershell on Windows, zsh on macOS, bash on Linux) | bash | zsh | powershell | wt | cmd
+  user: you
+  host: laptop
+llm:
+  provider: anthropic       # anthropic | openai | openrouter | ollama | offline
+  model: claude-sonnet-4-5
+  max_tokens: 8000
+channel: {}                 # filled from the brand profile; override fields here or in a course
+blender:
+  engine: BLENDER_EEVEE_NEXT   # EEVEE first (fast on the RTX 3050); CYCLES for path-traced shots
+  samples: 64
+  device: auto                 # auto = OPTIX -> CUDA -> HIP -> METAL -> CPU
+  vram_gb: 4                   # sizes Cycles tiles/textures for the laptop GPU (RTX 3050 4 GB)
+  backend: local               # local | remote | auto  (auto = remote when the Mac answers, else local)
+  remote:
+    host: ""                   # e.g. mac-studio.local or 192.168.1.20
+    user: ""                   # macOS short user name
+    port: 22
+    blender: /Applications/Blender.app/Contents/MacOS/Blender
+    workdir: evf-remote-render # relative to the remote home folder
+    engine: ""                 # optional override on the Mac, e.g. CYCLES (Metal)
+    connect_timeout: 5
+    keep_remote: false         # leave job folders on the Mac (handy for debugging)
+targets:
+  youtube:
+    pacing: skim
+    lesson_minutes: [4, 18]
+    scene_seconds_max: 150
+  udemy:
+    pacing: in-depth
+    video: {quality: 1080p}
+    audio: {lufs: -16, sample_rate: 48000}
+    lesson_minutes: [2, 20]   # Udemy: keep lectures 2-20 min; course needs >= 30 min video and >= 5 lectures
+    scene_seconds_max: 300
+    udemy:
+      min_course_minutes: 30
+      min_lectures: 5
+      promo_seconds: [60, 120]
+      min_height: 720
