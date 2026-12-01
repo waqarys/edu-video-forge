@@ -1,0 +1,26 @@
+# The original edu-video-forge look (GitHub-dark slides, blue accent) for course-studio lessons that should match
+# videos made with `edu-video-forge generate`. Channel fields are neutral on purpose; set your own in a course.yaml.
+label: EduVideoForge classic
+monogram: EVF
+colors:
+  ink_deep: "#010409"
+  ink: "#0D1117"
+  surface: "#161B22"
+  elevated: "#21262D"
+  line: "#30363D"
+  muted: "#8B949E"
+  soft: "#C9D1D9"
+  text: "#F0F6FC"
+  accent: "#58A6FF"
+  accent_bright: "#79C0FF"
+  accent_deep: "#1F6FEB"
+  string: "#A5D6FF"
+  number: "#E6EDF3"
+  name: "#E6EDF3"
+fonts: {display: Sans, body: Sans, mono: Monospace}
+channel:
+  name: EduVideoForge
+  youtube_handle: ""
+  x_handle: ""
+  presenter: ""
+  youtube_url: ""

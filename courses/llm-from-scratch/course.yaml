@@ -1,0 +1,28 @@
+id: llm-from-scratch
+title: "Build an LLM from Scratch: The Practical Guide"
+subtitle: "Tokenizer to GPT to instruction-tuned assistant, in plain PyTorch"
+target: udemy            # in-depth lectures, Udemy compliant (1080p, 48 kHz, 2-20 min lectures, promo, sections)
+voice: own               # Waqar's own narration from the generated recording script (TTS placeholders until recorded)
+language: python
+level: intermediate
+udemy_url: ""
+promo_lesson: promo
+tags: [llm, gpt, pytorch, transformers, attention, deep learning, generative ai]
+# Source material: Waqar's own notes/repo for his version of the course (pass with `forge write --source`).
+defaults:
+  voice: {kokoro_voice: am_michael}
+modules:
+  - title: "Welcome"
+    lessons: [promo]
+  - title: "Working with text: tokens and embeddings"
+    lessons: [01-01-tokenization]
+  - title: "Attention, step by step"
+    lessons: [02-01-self-attention]
+  - title: "A GPT model in PyTorch"
+    lessons: []
+  - title: "Pretraining on unlabeled text"
+    lessons: []
+  - title: "Fine-tuning for classification"
+    lessons: []
+  - title: "Instruction fine-tuning"
+    lessons: []

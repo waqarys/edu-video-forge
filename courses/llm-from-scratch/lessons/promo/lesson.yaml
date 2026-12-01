@@ -1,0 +1,26 @@
+id: promo
+title: "Build an LLM from Scratch — course promo"
+summary: "What you'll build, who it's for, and how the course works."
+voice: camera            # Udemy promo: Waqar on camera (OBS), full-face and picture-in-picture over visuals
+scenes:
+  - type: facecam
+    title: "Hi, I'm Waqar"
+    narration:
+      - "Hi, I'm Waqar from The Practical Guide."
+      - "In this course you will build a GPT style language model from scratch, line by line, in PyTorch."
+  - type: agenda
+    title: "What you'll build"
+    camera: pip
+    items: ["A byte-pair tokenizer", "Self-attention from first principles", "A full GPT model", "Pretraining and fine-tuning"]
+    narration:
+      - "Here is what you will build."
+      - "A byte pair tokenizer."
+      - "Self attention, from first principles."
+      - "A complete GPT model."
+      - "And you will pretrain and fine tune it yourself."
+  - type: outro
+    title: "Enroll"
+    camera: pip
+    next: "Lecture 1: tokens and embeddings"
+    narration:
+      - "Every lecture runs real code you can download. See you inside."

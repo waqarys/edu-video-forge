@@ -1,0 +1,28 @@
+id: dsa-java
+title: "DSA in Java: The Practical Guide"
+subtitle: "Arrays to Dynamic Programming, one runnable problem at a time"
+target: youtube          # skim playlist on YouTube; flip to udemy for the in-depth paid version
+voice: tts               # series narrated from script (cloned voice via ElevenLabs, Kokoro fallback)
+language: java
+level: beginner-intermediate
+udemy_url: ""            # fill when the Udemy course is live; outro + descriptions pick it up
+tags: [java, dsa, data structures, algorithms, leetcode, coding interview]
+defaults:
+  voice: {kokoro_voice: am_michael}
+modules:
+  - id: m01-arrays-hashing
+    title: "Arrays & Hashing"
+    description: "Index tricks, frequency maps and the HashMap pattern."
+    lessons: [two-sum]
+  - id: m02-two-pointers
+    title: "Two Pointers"
+    lessons: []
+  - id: m03-linked-lists
+    title: "Linked Lists"
+    lessons: []
+  - id: m04-trees-graphs
+    title: "Trees & Graphs"
+    lessons: []
+  - id: m05-dynamic-programming
+    title: "Dynamic Programming"
+    lessons: []

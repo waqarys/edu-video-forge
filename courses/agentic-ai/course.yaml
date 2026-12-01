@@ -1,0 +1,21 @@
+id: agentic-ai
+title: "Agentic AI: The Practical Guide"
+subtitle: "Build tool-using, memory-backed, multi-agent systems that actually ship"
+target: udemy
+voice: own
+language: python
+level: intermediate
+udemy_url: ""
+promo_lesson: ""
+tags: [agentic ai, ai agents, llm, tool calling, rag, multi-agent, python]
+modules:
+  - title: "Agents from first principles"
+    lessons: [01-01-what-is-an-agent]
+  - title: "Tool calling and function schemas"
+    lessons: []
+  - title: "Memory and retrieval (RAG)"
+    lessons: []
+  - title: "Planning, reflection and multi-agent systems"
+    lessons: []
+  - title: "Evaluating and deploying agents"
+    lessons: []

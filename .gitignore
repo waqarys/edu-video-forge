@@ -9,3 +9,15 @@ venv/
 media/
 *.log
 .DS_Store
+# course studio
+work/
+.pytest_cache/
+.env.*
+!.env.example
+courses/*/lessons/*/voice/*.wav
+courses/*/lessons/*/voice/**/*.wav
+courses/*/lessons/*/recordings/
+courses/*/lessons/*/recording/
+courses/*/lessons/*/captures/*.mkv
+courses/*/lessons/*/captures/*.mov
+*.blend1

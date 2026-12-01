@@ -14,10 +14,57 @@ Supports:
 
 **Platforms**: Works on Windows laptop and Mac Studio (and Linux). Python + Manim Community + FFmpeg + edge-tts.
 
+**New:** a **course studio** for whole YouTube playlists and Udemy courses (voice modes, real code runs, Blender,
+OBS, NVENC, CapCut/Resolve export), see [Course studio](#course-studio-playlists-and-full-courses-new).
+
 **Integrations**:
 - CLI designed for easy triggering by Grok Bot, Claude, OpenClaw, or any agent
 - Standard MP4 output (with chapters and SRT) ready for OBS Studio, CapCut, or Final Cut Pro
 - Easy GIF export of short loops via FFmpeg post-processing
+
+## Course studio: playlists and full courses (new)
+
+Build a whole **YouTube playlist or Udemy course** on the Windows laptop: course → module (playlist / Udemy section)
+→ lesson (video / lecture) → scenes, with three voice modes (script TTS with your ElevenLabs clone, your own
+recorded voice, or you on camera via OBS), real code runs (IntelliJ / Colab / Anaconda-Jupyter / PowerShell /
+Windows Terminal / bash), DSA animations, 3D Blender clips (on the laptop GPU or offloaded to the Mac Studio), OBS
+screen captures with zoom + cursor highlight, and an edit package for CapCut / DaVinci Resolve. Same course format
+as the Mac pipeline `edu-mac-forge`; The_Practical_Guide branding included as a selectable brand profile.
+
+Full reference: **[docs/COURSE_STUDIO.md](docs/COURSE_STUDIO.md)** · Remote Blender on the Mac:
+**[docs/REMOTE_BLENDER.md](docs/REMOTE_BLENDER.md)**
+
+### Windows quick start (RTX laptop)
+
+```powershell
+git clone https://github.com/waqarys/edu-video-forge.git
+cd edu-video-forge
+git checkout courses-playlists-windows          # until merged into main
+powershell -ExecutionPolicy Bypass -File scripts\windows_setup.ps1 -WhisperCuda   # add -KokoroCuda to run Kokoro on the GPU too
+notepad .env                                    # ELEVENLABS_API_KEY=..., ELEVENLABS_VOICE_ID=...
+uv run edu-video-forge doctor                   # GPU/CUDA, NVENC, Blender, MiKTeX, OBS, fonts, keys
+uv run edu-video-forge all courses\dsa-java\lessons\two-sum
+explorer work\dsa-java\two-sum\export          # MP4, SRT, thumbnail, youtube.md, edit\ (CapCut, EDL, FCPXML, OBS)
+```
+
+`windows_setup.ps1` installs ffmpeg, Blender, OBS, Temurin JDK 21, Git, uv (+ Python 3.12), Geist/Inter fonts and
+the Kokoro model via winget (Chocolatey fallback), detects MiKTeX and the NVIDIA driver, runs `uv sync` and `doctor`.
+Manual equivalent: `winget install --id <id> -e` for `Gyan.FFmpeg`, `BlenderFoundation.Blender`,
+`OBSProject.OBSStudio`, `EclipseAdoptium.Temurin.21.JDK`, `astral-sh.uv`; then `uv sync --extra studio --extra asr`
+and `scripts\fetch_models.ps1`.
+
+### A course in four commands
+
+```powershell
+uv run edu-video-forge new-course llm-book --title "Build an LLM from Scratch" --target udemy --voice own --toc toc.md
+uv run edu-video-forge write courses\llm-book 01-01-tokenization --source D:\notes\ch01   # LLM-drafts lesson.yaml
+uv run edu-video-forge all courses\llm-book\lessons\01-01-tokenization                    # one lecture end to end
+uv run edu-video-forge course build courses\llm-book                                        # all lectures + Udemy curriculum CSV, quizzes, code zips
+```
+
+Per voice mode: **tts** = just `all`; **own** = `prep` → record `voice\take.wav` in OBS with the teleprompter →
+`all`; **camera** = `prep` → import the OBS collection → record `recordings\take.mkv` → `all` (PiP / full / side per
+scene). Details in [docs/COURSE_STUDIO.md](docs/COURSE_STUDIO.md#voice-modes-workflows-on-the-laptop).
 
 ## Scene Types
 
