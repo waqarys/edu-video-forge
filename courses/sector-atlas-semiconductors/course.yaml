@@ -1,0 +1,48 @@
+id: sector-atlas-semiconductors
+title: "Sector Atlas Practical Guides: Semiconductors & Compute"
+subtitle: "Who makes chips, who controls them, what they cost the planet, and where India fits. Data-led, practical, no hype."
+target: youtube          # skim: 4-18 min videos, one YouTube playlist (the playlist title is the course title)
+voice: tts               # series narrated from script (see "Voice mode" below)
+brand: practical_guide   # The_Practical_Guide (teal on ink). YouTube @The_Practical_Guide, X @TPracticalGuide
+language: text           # no code scenes in this series
+level: beginner
+udemy_url: ""
+tags: [semiconductors, chips, nvidia, tsmc, asml, india semiconductor mission, export controls, ai chips, sector atlas]
+# Voice mode: `tts`, with the ElevenLabs clone of Waqar's voice first in the chain (ELEVENLABS_API_KEY +
+# ELEVENLABS_VOICE_ID in .env; Kokoro / edge-tts are the fallbacks until the clone exists). Why tts for this series:
+#  * every lesson quotes dated figures (market caps, forecasts, plant status). A script-first series can be revised and
+#    re-rendered in minutes when a number changes; a recorded voice would need pickups for each edit.
+#  * it matches the playlist/"series" mode Waqar chose for DSA-style playlists. For a one-off news or event video on the
+#    same topic, switch that lesson to `voice: camera` (own voice + face cam), no other change needed.
+#  * a lesson can still mix: put `voice: own` on the cold open or any single line and record just that pickup.
+defaults:
+  voice: {kokoro_voice: am_michael}
+modules:
+  - id: m01-foundations
+    title: "Foundations: what chips are and how the industry is built"
+    description: "Overview, then the value chain step by step."
+    lessons: [01-01-semiconductors-overview, 01-02-value-chain-design-to-packaging]
+  - id: m02-companies
+    title: "The companies that matter"
+    description: "Designers, foundries and equipment makers, with Sector Atlas financials for each."
+    lessons: [02-01-designers-nvidia-amd-broadcom, 02-02-foundries-tsmc-samsung-intel, 02-03-equipment-asml-applied-lam-tel]
+  - id: m03-geopolitics
+    title: "Politics: subsidies, export controls and supply-chain security"
+    description: "CHIPS Act and its successors, US-China export controls, Taiwan risk, Europe/Japan/Korea policy."
+    lessons: [03-01-chips-act-and-industrial-policy, 03-02-export-controls-us-china]
+  - id: m04-india
+    title: "India's semiconductor push"
+    description: "ISM 1.0 and 2.0, the Tata Dholera fab, Micron / CG Semi / Kaynes packaging, design-linked incentives."
+    lessons: [04-01-india-semicon-mission, 04-02-india-plants-tata-micron-cg-kaynes]
+  - id: m05-people
+    title: "People: the talent gap"
+    description: "Design vs fab talent, global shortfall, India's skilling pipeline, what a student should learn."
+    lessons: [05-01-semiconductor-talent-gap]
+  - id: m06-environment
+    title: "The environmental ledger"
+    description: "Direct impacts (water, energy, gases, PFAS), indirect impacts, and the efficiency and recycling side."
+    lessons: [06-01-water-and-energy-in-fabs, 06-02-pfas-gases-and-waste, 06-03-efficiency-and-recycling]
+  - id: m07-investing-lens
+    title: "The investing lens"
+    description: "Read chip financials with Sector Atlas: cycles, margins, capex, concentration risk."
+    lessons: [07-01-reading-chip-financials-with-sector-atlas, 07-02-series-wrap-risks-and-what-to-watch]

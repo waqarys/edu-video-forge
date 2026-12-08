@@ -1,0 +1,778 @@
+{
+ "snapshot_exported_at": "2026-10-28T06:09:51+00:00",
+ "sector": {
+  "id": "semiconductors",
+  "name": "Semiconductors",
+  "gics": "453010",
+  "naics": [
+   "334413",
+   "333242"
+  ],
+  "isic": [
+   "C261",
+   "C2829"
+  ],
+  "description": "Chip designers and foundries, plus the equipment makers that supply the fabs.",
+  "macro_indicators": [
+   "TX.VAL.TECH.MF.ZS",
+   "NV.IND.MANF.ZS"
+  ]
+ },
+ "industries": {
+  "semiconductor_equipment": {
+   "name": "Semiconductor Equipment",
+   "gics": "45301010",
+   "naics": [
+    "333242"
+   ],
+   "isic": [
+    "C2829"
+   ],
+   "trend_keywords": [
+    "EUV lithography",
+    "chip fab",
+    "ASML"
+   ]
+  },
+  "semiconductors": {
+   "name": "Semiconductors",
+   "gics": "45301020",
+   "naics": [
+    "334413"
+   ],
+   "isic": [
+    "C2610"
+   ],
+   "trend_keywords": [
+    "AI chip",
+    "GPU",
+    "Nvidia",
+    "semiconductor shortage"
+   ]
+  }
+ },
+ "companies": {
+  "amd": "AMD",
+  "applied_materials": "Applied Materials",
+  "asml": "ASML",
+  "broadcom": "Broadcom",
+  "intel": "Intel",
+  "lam_research": "Lam Research",
+  "nvidia": "Nvidia",
+  "samsung_electronics": "Samsung Electronics",
+  "tokyo_electron": "Tokyo Electron",
+  "tsmc": "TSMC"
+ },
+ "financials": {
+  "amd": {
+   "2018": {
+    "period_end": "2018-12-29",
+    "currency": "USD",
+    "revenue": 6475000000.0,
+    "gross_profit": 2447000000.0,
+    "operating_income": 451000000.0,
+    "net_income": 337000000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-12-28",
+    "currency": "USD",
+    "revenue": 6731000000.0,
+    "gross_profit": 2868000000.0,
+    "operating_income": 631000000.0,
+    "net_income": 341000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-12-26",
+    "currency": "USD",
+    "revenue": 9763000000.0,
+    "gross_profit": 4347000000.0,
+    "operating_income": 1369000000.0,
+    "net_income": 2490000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-12-25",
+    "currency": "USD",
+    "revenue": 16434000000.0,
+    "gross_profit": 7929000000.0,
+    "operating_income": 3648000000.0,
+    "net_income": 3162000000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-12-31",
+    "currency": "USD",
+    "revenue": 23601000000.0,
+    "gross_profit": 10603000000.0,
+    "operating_income": 1264000000.0,
+    "net_income": 1320000000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-12-30",
+    "currency": "USD",
+    "revenue": 22680000000.0,
+    "gross_profit": 10460000000.0,
+    "operating_income": 401000000.0,
+    "net_income": 854000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-12-28",
+    "currency": "USD",
+    "revenue": 25785000000.0,
+    "gross_profit": 12725000000.0,
+    "operating_income": 1900000000.0,
+    "net_income": 1641000000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-12-27",
+    "currency": "USD",
+    "revenue": 34639000000.0,
+    "gross_profit": 17152000000.0,
+    "operating_income": 3694000000.0,
+    "net_income": 4335000000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "applied_materials": {
+   "2018": {
+    "period_end": "2018-10-28",
+    "currency": "USD",
+    "revenue": 16705000000.0,
+    "gross_profit": 7517000000.0,
+    "operating_income": 4491000000.0,
+    "net_income": 3038000000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-10-27",
+    "currency": "USD",
+    "revenue": 14608000000.0,
+    "gross_profit": 6386000000.0,
+    "operating_income": 3350000000.0,
+    "net_income": 2706000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-10-25",
+    "currency": "USD",
+    "revenue": 17202000000.0,
+    "gross_profit": 7692000000.0,
+    "operating_income": 4365000000.0,
+    "net_income": 3619000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-10-31",
+    "currency": "USD",
+    "revenue": 23063000000.0,
+    "gross_profit": 10914000000.0,
+    "operating_income": 6889000000.0,
+    "net_income": 5888000000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-10-30",
+    "currency": "USD",
+    "revenue": 25785000000.0,
+    "gross_profit": 11993000000.0,
+    "operating_income": 7788000000.0,
+    "net_income": 6525000000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-10-29",
+    "currency": "USD",
+    "revenue": 26517000000.0,
+    "gross_profit": 12384000000.0,
+    "operating_income": 7654000000.0,
+    "net_income": 6856000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-10-27",
+    "currency": "USD",
+    "revenue": 27176000000.0,
+    "gross_profit": 12897000000.0,
+    "operating_income": 7867000000.0,
+    "net_income": 7177000000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-10-26",
+    "currency": "USD",
+    "revenue": 28368000000.0,
+    "gross_profit": 13808000000.0,
+    "operating_income": 8289000000.0,
+    "net_income": 6998000000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "asml": {
+   "2018": {
+    "period_end": "2018-12-31",
+    "currency": "EUR",
+    "revenue": 10944000000.0,
+    "gross_profit": 5029200000.0,
+    "operating_income": 2965300000.0,
+    "net_income": 2591600000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-12-31",
+    "currency": "EUR",
+    "revenue": 11820000000.0,
+    "gross_profit": 5279800000.0,
+    "operating_income": 2790800000.0,
+    "net_income": 2592300000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-12-31",
+    "currency": "EUR",
+    "revenue": 13978500000.0,
+    "gross_profit": 6797200000.0,
+    "operating_income": 4051500000.0,
+    "net_income": 3553700000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-12-31",
+    "currency": "EUR",
+    "revenue": 18611000000.0,
+    "gross_profit": 9809000000.0,
+    "operating_income": 6750100000.0,
+    "net_income": 5883200000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-12-31",
+    "currency": "EUR",
+    "revenue": 21173400000.0,
+    "gross_profit": 10700100000.0,
+    "operating_income": 6500700000.0,
+    "net_income": 5624200000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-12-31",
+    "currency": "EUR",
+    "revenue": 27558500000.0,
+    "gross_profit": 14136100000.0,
+    "operating_income": 9042300000.0,
+    "net_income": 7839000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-12-31",
+    "currency": "EUR",
+    "revenue": 28262900000.0,
+    "gross_profit": 14492000000.0,
+    "operating_income": 9022600000.0,
+    "net_income": 7571600000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-12-31",
+    "currency": "EUR",
+    "revenue": 32667300000.0,
+    "gross_profit": 17258000000.0,
+    "operating_income": 11301400000.0,
+    "net_income": 9609400000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "broadcom": {
+   "2018": {
+    "period_end": "2018-11-04",
+    "currency": "USD",
+    "revenue": 20848000000.0,
+    "gross_profit": 10733000000.0,
+    "operating_income": 5135000000.0,
+    "net_income": 12259000000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-11-03",
+    "currency": "USD",
+    "revenue": 22597000000.0,
+    "gross_profit": 12483000000.0,
+    "operating_income": 3444000000.0,
+    "net_income": 2724000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-11-01",
+    "currency": "USD",
+    "revenue": 23888000000.0,
+    "gross_profit": 13516000000.0,
+    "operating_income": 4014000000.0,
+    "net_income": 2960000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-10-31",
+    "currency": "USD",
+    "revenue": 27450000000.0,
+    "gross_profit": 16844000000.0,
+    "operating_income": 8519000000.0,
+    "net_income": 6736000000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-10-30",
+    "currency": "USD",
+    "revenue": 33203000000.0,
+    "gross_profit": 22095000000.0,
+    "operating_income": 14225000000.0,
+    "net_income": 11495000000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-10-29",
+    "currency": "USD",
+    "revenue": 35819000000.0,
+    "gross_profit": 24690000000.0,
+    "operating_income": 16207000000.0,
+    "net_income": 14082000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-11-03",
+    "currency": "USD",
+    "revenue": 51574000000.0,
+    "gross_profit": 32509000000.0,
+    "operating_income": 13463000000.0,
+    "net_income": 5895000000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-11-02",
+    "currency": "USD",
+    "revenue": 63887000000.0,
+    "gross_profit": 43294000000.0,
+    "operating_income": 25484000000.0,
+    "net_income": 23126000000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "intel": {
+   "2018": {
+    "period_end": "2018-12-29",
+    "currency": "USD",
+    "revenue": 70848000000.0,
+    "gross_profit": 43737000000.0,
+    "operating_income": 23316000000.0,
+    "net_income": 21053000000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-12-28",
+    "currency": "USD",
+    "revenue": 71965000000.0,
+    "gross_profit": 42140000000.0,
+    "operating_income": 22035000000.0,
+    "net_income": 21048000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-12-26",
+    "currency": "USD",
+    "revenue": 77867000000.0,
+    "gross_profit": 43612000000.0,
+    "operating_income": 23678000000.0,
+    "net_income": 20899000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-12-25",
+    "currency": "USD",
+    "revenue": 79024000000.0,
+    "gross_profit": 43815000000.0,
+    "operating_income": 19456000000.0,
+    "net_income": 19868000000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-12-31",
+    "currency": "USD",
+    "revenue": 63054000000.0,
+    "gross_profit": 26866000000.0,
+    "operating_income": 2334000000.0,
+    "net_income": 8014000000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-12-30",
+    "currency": "USD",
+    "revenue": 54228000000.0,
+    "gross_profit": 21711000000.0,
+    "operating_income": 93000000.0,
+    "net_income": 1689000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-12-28",
+    "currency": "USD",
+    "revenue": 53101000000.0,
+    "gross_profit": 17345000000.0,
+    "operating_income": -11678000000.0,
+    "net_income": -18756000000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-12-27",
+    "currency": "USD",
+    "revenue": 52853000000.0,
+    "gross_profit": 18375000000.0,
+    "operating_income": -2214000000.0,
+    "net_income": -267000000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "lam_research": {
+   "2019": {
+    "period_end": "2019-06-30",
+    "currency": "USD",
+    "revenue": 9653559000.0,
+    "gross_profit": 4358459000.0,
+    "operating_income": 2464732000.0,
+    "net_income": 2191430000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-06-28",
+    "currency": "USD",
+    "revenue": 10044736000.0,
+    "gross_profit": 4608693000.0,
+    "operating_income": 2673802000.0,
+    "net_income": 2251753000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-06-27",
+    "currency": "USD",
+    "revenue": 14626150000.0,
+    "gross_profit": 6805306000.0,
+    "operating_income": 4482023000.0,
+    "net_income": 3908458000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-06-26",
+    "currency": "USD",
+    "revenue": 17227039000.0,
+    "gross_profit": 7871807000.0,
+    "operating_income": 5381822000.0,
+    "net_income": 4605286000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-06-25",
+    "currency": "USD",
+    "revenue": 17428516000.0,
+    "gross_profit": 7776925000.0,
+    "operating_income": 5174860000.0,
+    "net_income": 4510931000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-06-30",
+    "currency": "USD",
+    "revenue": 14905386000.0,
+    "gross_profit": 7052791000.0,
+    "operating_income": 4263913000.0,
+    "net_income": 3827772000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-06-29",
+    "currency": "USD",
+    "revenue": 18435591000.0,
+    "gross_profit": 8979059000.0,
+    "operating_income": 5900968000.0,
+    "net_income": 5358217000.0,
+    "source": "sec_edgar"
+   },
+   "2026": {
+    "period_end": "2026-06-28",
+    "currency": "USD",
+    "revenue": 23232690000.0,
+    "gross_profit": 11725308000.0,
+    "operating_income": 8199795000.0,
+    "net_income": 7265396000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "nvidia": {
+   "2019": {
+    "period_end": "2019-01-27",
+    "currency": "USD",
+    "revenue": 11716000000.0,
+    "gross_profit": 7171000000.0,
+    "operating_income": 3804000000.0,
+    "net_income": 4141000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-01-26",
+    "currency": "USD",
+    "revenue": 10918000000.0,
+    "gross_profit": 6768000000.0,
+    "operating_income": 2846000000.0,
+    "net_income": 2796000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-01-31",
+    "currency": "USD",
+    "revenue": 16675000000.0,
+    "gross_profit": 10396000000.0,
+    "operating_income": 4532000000.0,
+    "net_income": 4332000000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-01-30",
+    "currency": "USD",
+    "revenue": 26914000000.0,
+    "gross_profit": 17475000000.0,
+    "operating_income": 10041000000.0,
+    "net_income": 9752000000.0,
+    "source": "sec_edgar"
+   },
+   "2023": {
+    "period_end": "2023-01-29",
+    "currency": "USD",
+    "revenue": 26974000000.0,
+    "gross_profit": 15356000000.0,
+    "operating_income": 4224000000.0,
+    "net_income": 4368000000.0,
+    "source": "sec_edgar"
+   },
+   "2024": {
+    "period_end": "2024-01-28",
+    "currency": "USD",
+    "revenue": 60922000000.0,
+    "gross_profit": 44301000000.0,
+    "operating_income": 32972000000.0,
+    "net_income": 29760000000.0,
+    "source": "sec_edgar"
+   },
+   "2025": {
+    "period_end": "2025-01-26",
+    "currency": "USD",
+    "revenue": 130497000000.0,
+    "gross_profit": 97858000000.0,
+    "operating_income": 81453000000.0,
+    "net_income": 72880000000.0,
+    "source": "sec_edgar"
+   },
+   "2026": {
+    "period_end": "2026-01-25",
+    "currency": "USD",
+    "revenue": 215938000000.0,
+    "gross_profit": 153463000000.0,
+    "operating_income": 130387000000.0,
+    "net_income": 120067000000.0,
+    "source": "sec_edgar"
+   }
+  },
+  "samsung_electronics": {
+   "2022": {
+    "period_end": "2022-12-31",
+    "currency": "KRW",
+    "revenue": 302231360000000.0,
+    "gross_profit": 112189590000000.0,
+    "operating_income": 43376630000000.0,
+    "net_income": 54730018000000.0,
+    "source": "yahoo"
+   },
+   "2023": {
+    "period_end": "2023-12-31",
+    "currency": "KRW",
+    "revenue": 258935494000000.0,
+    "gross_profit": 78546914000000.0,
+    "operating_income": 6566976000000.0,
+    "net_income": 14473401000000.0,
+    "source": "yahoo"
+   },
+   "2024": {
+    "period_end": "2024-12-31",
+    "currency": "KRW",
+    "revenue": 300870903000000.0,
+    "gross_profit": 114308635000000.0,
+    "operating_income": 32725961000000.0,
+    "net_income": 33621363000000.0,
+    "source": "yahoo"
+   },
+   "2025": {
+    "period_end": "2025-12-31",
+    "currency": "KRW",
+    "revenue": 333605938000000.0,
+    "gross_profit": 131370425000000.0,
+    "operating_income": 43601051000000.0,
+    "net_income": 44260956000000.0,
+    "source": "yahoo"
+   }
+  },
+  "tokyo_electron": {
+   "2023": {
+    "period_end": "2023-03-31",
+    "currency": "JPY",
+    "revenue": 2209025000000.0,
+    "gross_profit": 984408000000.0,
+    "operating_income": 617726000000.0,
+    "net_income": 471584000000.0,
+    "source": "yahoo"
+   },
+   "2024": {
+    "period_end": "2024-03-31",
+    "currency": "JPY",
+    "revenue": 1830527000000.0,
+    "gross_profit": 830269000000.0,
+    "operating_income": 456264000000.0,
+    "net_income": 363963000000.0,
+    "source": "yahoo"
+   },
+   "2025": {
+    "period_end": "2025-03-31",
+    "currency": "JPY",
+    "revenue": 2431568000000.0,
+    "gross_profit": 1146287000000.0,
+    "operating_income": 697320000000.0,
+    "net_income": 544133000000.0,
+    "source": "yahoo"
+   },
+   "2026": {
+    "period_end": "2026-03-31",
+    "currency": "JPY",
+    "revenue": 2443533000000.0,
+    "gross_profit": 1107880000000.0,
+    "operating_income": 624937000000.0,
+    "net_income": 574454000000.0,
+    "source": "yahoo"
+   }
+  },
+  "tsmc": {
+   "2017": {
+    "period_end": "2017-12-31",
+    "currency": "TWD",
+    "revenue": 977447200000.0,
+    "gross_profit": 494826400000.0,
+    "operating_income": 385559200000.0,
+    "net_income": 344998300000.0,
+    "source": "sec_edgar"
+   },
+   "2018": {
+    "period_end": "2018-12-31",
+    "currency": "TWD",
+    "revenue": 1031473600000.0,
+    "gross_profit": 497874300000.0,
+    "operating_income": 383623500000.0,
+    "net_income": 363052700000.0,
+    "source": "sec_edgar"
+   },
+   "2019": {
+    "period_end": "2019-12-31",
+    "currency": "TWD",
+    "revenue": 1069985400000.0,
+    "gross_profit": 492701900000.0,
+    "operating_income": 372701100000.0,
+    "net_income": 353948000000.0,
+    "source": "sec_edgar"
+   },
+   "2020": {
+    "period_end": "2020-12-31",
+    "currency": "TWD",
+    "revenue": 1339254800000.0,
+    "gross_profit": 711130100000.0,
+    "operating_income": 566783700000.0,
+    "net_income": 510744000000.0,
+    "source": "sec_edgar"
+   },
+   "2021": {
+    "period_end": "2021-12-31",
+    "currency": "TWD",
+    "revenue": 1587415000000.0,
+    "gross_profit": 819537300000.0,
+    "operating_income": 649980900000.0,
+    "net_income": 592359200000.0,
+    "source": "sec_edgar"
+   },
+   "2022": {
+    "period_end": "2022-12-31",
+    "currency": "TWD",
+    "revenue": 2263891300000.0,
+    "gross_profit": 1348354800000.0,
+    "operating_income": 1121278900000.0,
+    "net_income": 992923400000.0,
+    "source": "sec_edgar+yahoo"
+   },
+   "2023": {
+    "period_end": "2023-12-31",
+    "currency": "TWD",
+    "revenue": 2161735800000.0,
+    "gross_profit": 1175110600000.0,
+    "operating_income": 921465600000.0,
+    "net_income": 851740000000.0,
+    "source": "sec_edgar+yahoo"
+   },
+   "2024": {
+    "period_end": "2024-12-31",
+    "currency": "TWD",
+    "revenue": 2894307700000.0,
+    "gross_profit": 1624353600000.0,
+    "operating_income": 1322053000000.0,
+    "net_income": 1158380200000.0,
+    "source": "sec_edgar+yahoo"
+   }
+  }
+ },
+ "market_cap": {
+  "amd": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 914610482973.0591
+  },
+  "applied_materials": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 314209029794.5087
+  },
+  "asml": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 637217158533.9963
+  },
+  "broadcom": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 1634156647586.4163
+  },
+  "intel": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 492559285543.22076
+  },
+  "lam_research": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 301405565225.78815
+  },
+  "nvidia": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 5262597238952.637
+  },
+  "samsung_electronics": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 1177219771551.879
+  },
+  "tokyo_electron": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 141040860359.6882
+  },
+  "tsmc": {
+   "as_of": "2026-10-28",
+   "market_cap_usd": 1941285228551.4387
+  }
+ }
+}
