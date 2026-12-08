@@ -1,6 +1,6 @@
 # Efficiency, recycling and the net environmental balance
 
-Planned lesson `06-03-efficiency-and-recycling` · target length 11 min · voice `tts` (series default).
+Planned lesson `06-03-efficiency-and-recycling` · target length 11 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 06-03-efficiency-and-recycling` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

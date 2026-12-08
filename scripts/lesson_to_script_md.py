@@ -31,6 +31,8 @@ def content_lines(sc) -> list[str]:
         out.append("- **diagram (top to bottom):** " + "  →  ".join(d["diagram"]))
     if d.get("callout"):
         out.append(f"- **callout:** {d['callout']}")
+    for t in d.get("talking_points") or []:
+        out.append(f"- **talking point (prompt, not a script):** {t}")
     if d.get("explanation"):
         out.append(f"- **explanation:** {d['explanation']}")
     for c in d.get("clips") or []:
@@ -47,9 +49,10 @@ def render(lesson_dir: Path) -> str:
            f"{n_words} words (about {n_words / 150:.0f} min spoken at 150 wpm)", ""]
     for i, sc in enumerate(l.scenes, 1):
         chap = f" · chapter: {sc.chapter}" if sc.chapter else ""
-        out += [f"## Scene: {sc.type}", f"<!-- scene {i} · id `{sc.id}`{chap} · title: {sc.title} -->", "", "**Content:**", ""]
+        mode = f" · voice: **{sc.voice}**" + (f" · camera: {sc.camera}" if sc.camera != "off" else "")
+        out += [f"## Scene: {sc.type}", f"<!-- scene {i} · id `{sc.id}`{chap} · title: {sc.title}{mode} -->", "", "**Content:**", ""]
         out += content_lines(sc) or ["- (built from the title and narration)"]
-        out += ["", "**Narration:**", ""]
+        out += ["", "**Narration:**" + (" (anchor lines: on camera, say it your way)" if sc.type == "facecam" else ""), ""]
         for ln in sc.lines:
             out.append(f"{ln.index}. {ln.text}")
             if ln.say and ln.say != ln.text:

@@ -1,6 +1,6 @@
 # India Semiconductor Mission: Semicon 1.0 to 2.0
 
-Planned lesson `04-01-india-semicon-mission` · target length 12 min · voice `tts` (series default).
+Planned lesson `04-01-india-semicon-mission` · target length 12 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 04-01-india-semicon-mission` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

@@ -1,0 +1,542 @@
+{
+  "name": "edu-video-forge",
+  "current_scene": "Face + Teleprompter (camera mode)",
+  "current_program_scene": "Face + Teleprompter (camera mode)",
+  "scene_order": [
+    {
+      "name": "Face + Teleprompter (camera mode)"
+    },
+    {
+      "name": "Face only (full-face segments)"
+    },
+    {
+      "name": "Screen + Face PiP"
+    },
+    {
+      "name": "IntelliJ capture"
+    },
+    {
+      "name": "Colab / Jupyter capture"
+    },
+    {
+      "name": "Terminal capture"
+    },
+    {
+      "name": "Own voice (audio only) + Teleprompter"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Face cam",
+      "id": "dshow_input",
+      "versioned_id": "dshow_input",
+      "settings": {},
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Display",
+      "id": "monitor_capture",
+      "versioned_id": "monitor_capture",
+      "settings": {
+        "capture_cursor": true
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "IntelliJ IDEA window",
+      "id": "window_capture",
+      "versioned_id": "window_capture",
+      "settings": {
+        "window": "IntelliJ IDEA:SunAwtFrame:idea64.exe",
+        "capture_cursor": true
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Browser window (Colab / Jupyter)",
+      "id": "window_capture",
+      "versioned_id": "window_capture",
+      "settings": {
+        "window": ":Chrome_WidgetWin_1:chrome.exe",
+        "capture_cursor": true
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Terminal window",
+      "id": "window_capture",
+      "versioned_id": "window_capture",
+      "settings": {
+        "window": ":CASCADIA_HOSTING_WINDOW_CLASS:WindowsTerminal.exe",
+        "capture_cursor": true
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Teleprompter (text)",
+      "id": "text_gdiplus_v3",
+      "versioned_id": "text_gdiplus_v3",
+      "settings": {
+        "read_from_file": true,
+        "file": "courses/sector-atlas-semiconductors/lessons/01-01-semiconductors-overview/recording/teleprompter.txt",
+        "font": {
+          "face": "Inter",
+          "size": 48
+        },
+        "extents": true,
+        "extents_cx": 1728,
+        "extents_wrap": true
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Teleprompter (scrolling)",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "courses/sector-atlas-semiconductors/lessons/01-01-semiconductors-overview/recording/teleprompter.html",
+        "width": 1280,
+        "height": 1080
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Mic",
+      "id": "wasapi_input_capture",
+      "versioned_id": "wasapi_input_capture",
+      "settings": {},
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [
+        {
+          "name": "Noise Suppression",
+          "id": "noise_suppress_filter_v2",
+          "settings": {
+            "method": "rnnoise"
+          }
+        },
+        {
+          "name": "Compressor",
+          "id": "compressor_filter",
+          "settings": {
+            "ratio": 3.0,
+            "threshold": -20.0
+          }
+        }
+      ],
+      "uuid": ""
+    },
+    {
+      "name": "Face + Teleprompter (camera mode)",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Face cam",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Teleprompter (text)",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 2,
+            "pos": {
+              "x": 96,
+              "y": 43
+            },
+            "bounds": {
+              "x": 1728,
+              "y": 270
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Face only (full-face segments)",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Face cam",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Screen + Face PiP",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Display",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Face cam",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 2,
+            "pos": {
+              "x": 1504,
+              "y": 832
+            },
+            "bounds": {
+              "x": 384,
+              "y": 216
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "IntelliJ capture",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IntelliJ IDEA window",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Colab / Jupyter capture",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Browser window (Colab / Jupyter)",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Terminal capture",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Terminal window",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    },
+    {
+      "name": "Own voice (audio only) + Teleprompter",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Teleprompter (scrolling)",
+            "source_uuid": "",
+            "visible": true,
+            "locked": false,
+            "id": 1,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "align": 5,
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "mixers": 255,
+      "volume": 1.0,
+      "flags": 0,
+      "filters": [],
+      "uuid": ""
+    }
+  ],
+  "groups": [],
+  "transitions": [],
+  "current_transition": "Fade",
+  "transition_duration": 300,
+  "DesktopAudioDevice1": {
+    "name": "Desktop Audio",
+    "id": "wasapi_output_capture"
+  },
+  "AuxAudioDevice1": {
+    "name": "Mic",
+    "id": "wasapi_input_capture"
+  }
+}

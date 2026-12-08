@@ -1,6 +1,6 @@
 # The designers: NVIDIA, AMD, Broadcom (and what fabless means)
 
-Planned lesson `02-01-designers-nvidia-amd-broadcom` · target length 11 min · voice `tts` (series default).
+Planned lesson `02-01-designers-nvidia-amd-broadcom` · target length 11 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 02-01-designers-nvidia-amd-broadcom` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

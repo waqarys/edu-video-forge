@@ -3,7 +3,11 @@ title: "Semiconductors explained: the companies, the politics and the environmen
 summary: "A practical 12-minute overview of the chip industry: how the supply chain works, who earns the profit, how policy shapes it, where India fits, and what chips cost the environment."
 tags: [semiconductors, nvidia, tsmc, asml, chips act, export controls, india semiconductor mission, tata dholera, chip talent, pfas]
 language: text
-voice: tts
+voice: own               # Waqar's own recorded voice (OBS), never TTS. Recordings: voice/<scene id>.wav
+# On-camera segments carry `voice: camera` (their own OBS video, recordings/<scene id>.mkv): the cold open (title with
+# the face cam in the bottom-right corner) and five full-frame "My take" scenes. Each "My take" has
+#   * `narration:`  = anchor lines. They set the length of the slot and are what the aligner looks for; say them your way.
+#   * `talking_points:` = prompts only, not a script. Improvise between the anchors. They are listed in the recording pack.
 # Figures: Sector Atlas snapshot (SEC filings, market caps 28 Oct 2026) and the public sources listed in outline.md.
 # Dated figures are marked in the narration ("in our 28 October snapshot", "forecast"). Re-check before publishing.
 scenes:
@@ -11,6 +15,8 @@ scenes:
   - id: open
     type: title
     chapter: "Intro"
+    voice: camera          # cold open on camera: OBS take recordings/open.mkv, face cam PiP bottom-right
+    camera: pip
     kicker: "Sector Atlas Practical Guides · Semiconductors & Compute"
     title: "Semiconductors Explained"
     subtitle: "Companies, politics and the environmental bill"
@@ -169,6 +175,20 @@ scenes:
       - { text: "TSMC was 1.9 trillion, Broadcom 1.6, and Samsung Electronics 1.2.", say: "T S M C was 1.9 trillion, Broadcom 1.6, and Samsung Electronics 1.2." }
       - { text: "ASML, at 637 billion, was worth more than Intel at 493 billion.", say: "A S M L, at 637 billion, was worth more than Intel at 493 billion." }
       - "These are snapshots. Prices move every day, so check before you quote them."
+  # ------------------------------------------------------------------ on camera: My take
+  - id: take-companies
+    type: facecam
+    chapter: "My take: companies and profit"
+    title: "My take"
+    voice: camera        # OBS video take -> recordings/take-companies.mkv (full frame)
+    seconds: 22       # slot length reserved for the take; grows if your take is longer
+    talking_points:
+      - "Which number surprised you most: NVIDIA's jump, or TSMC's 72.5 percent foundry share?"
+      - "As an engineer, what does a chokepoint mean in practice? Think supply risk, pricing power."
+      - "One line on why you care: as a builder, as an investor, as someone in India."
+    narration:
+      - "So, my take on all of this."
+      - "The profit really sits at the chokepoints."
   # ------------------------------------------------------------------ politics
   - id: chips-act
     type: broll
@@ -199,6 +219,20 @@ scenes:
       - { text: "The rules are not static. In January 2026 the US moved to case-by-case licensing for NVIDIA's H200 and similar chips, with conditions such as third-party testing and a cap at half of US volumes.", say: "The rules are not static. In January 2026 the US moved to case-by-case licensing for NVIDIA's H two hundred and similar chips, with conditions such as third-party testing and a cap at half of US volumes." }
       - { text: "The business impact is visible. ASML's CFO said China would be around 20 percent of 2026 sales, well below earlier years.", say: "The business impact is visible. A S M L's C F O said China would be around 20 percent of 2026 sales, well below earlier years." }
       - "For investors and engineers alike, policy is now a variable you have to model."
+  # ------------------------------------------------------------------ on camera: My take
+  - id: take-politics
+    type: facecam
+    chapter: "My take: politics"
+    title: "My take"
+    voice: camera        # OBS video take -> recordings/take-politics.mkv (full frame)
+    seconds: 22       # slot length reserved for the take; grows if your take is longer
+    talking_points:
+      - "Is a subsidy race between the US, Europe and Asia good for the industry, or wasteful?"
+      - "Export controls: do they slow China down, or push it to build its own tools faster? Give your honest view."
+      - "Keep it balanced: say what you think, and what you are unsure about."
+    narration:
+      - "My take on the politics."
+      - "Chips are now a policy tool, not just a product."
   # ------------------------------------------------------------------ India
   - id: india-numbers
     type: broll
@@ -250,6 +284,20 @@ scenes:
       - "Under the Chips to Startup programme, more than 68,000 students have been trained and 254 chip designs taped out."
       - "Design is India's edge. Running a fab, with its process engineers and technicians, is the experience it still has to build."
       - "That is why Semicon 2.0 has a talent pillar of its own."
+  # ------------------------------------------------------------------ on camera: My take
+  - id: take-india
+    type: facecam
+    chapter: "My take: India"
+    title: "My take"
+    voice: camera        # OBS video take -> recordings/take-india.mkv (full frame)
+    seconds: 22       # slot length reserved for the take; grows if your take is longer
+    talking_points:
+      - "From what you have seen, is India moving fast enough? Be specific about one plant or one policy."
+      - "Talent: are students choosing chip design and fab jobs? What would you tell a student today?"
+      - "Say what you would like to see in the next two or three years."
+    narration:
+      - "And my take on India."
+      - "India's advantage is design talent. The open question is manufacturing."
   # ------------------------------------------------------------------ pros and cons
   - id: pros
     type: concept
@@ -336,6 +384,20 @@ scenes:
       - "The IEA also sees AI helping to transform how the energy sector works."
       - "Recycling is the weak spot. The e-waste monitor projects the formal recycling rate falling to 20 percent by 2030, because e-waste grows faster than recycling."
       - "So the verdict on the environment is: efficiency is real, but scale is the problem."
+  # ------------------------------------------------------------------ on camera: My take
+  - id: take-environment
+    type: facecam
+    chapter: "My take: environment"
+    title: "My take"
+    voice: camera        # OBS video take -> recordings/take-environment.mkv (full frame)
+    seconds: 22       # slot length reserved for the take; grows if your take is longer
+    talking_points:
+      - "Water, power, chemicals: which one worries you most, and why?"
+      - "Is better efficiency enough if total demand keeps growing?"
+      - "What would you like chipmakers to report more openly?"
+    narration:
+      - "My take on the environmental side."
+      - "Efficiency is real, but so is the scale of the demand."
   # ------------------------------------------------------------------ close
   - id: quiz
     type: quiz
@@ -366,6 +428,20 @@ scenes:
       - "Policy is a variable: CHIPS subsidies, export controls and India's Semicon 2.0."
       - "Talent is a global constraint, and India's strength is in design."
       - "And the environmental ledger has two sides: real resource use, and real efficiency gains."
+  # ------------------------------------------------------------------ on camera: My take
+  - id: take-close
+    type: facecam
+    chapter: "My take: closing"
+    title: "My take before we go"
+    voice: camera        # OBS video take -> recordings/take-close.mkv (full frame)
+    seconds: 20       # slot length reserved for the take; grows if your take is longer
+    talking_points:
+      - "Sum up the one idea you want viewers to remember."
+      - "Invite viewers to comment: which topic should the next Sector Atlas guide cover?"
+      - "Tease the next video: inside the value chain."
+    narration:
+      - "Before we go, one last thought."
+      - "Follow the chokepoints, and you will understand this industry."
   - id: outro
     type: outro
     chapter: "What's next"

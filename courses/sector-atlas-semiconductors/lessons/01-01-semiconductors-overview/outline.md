@@ -1,7 +1,7 @@
 # Semiconductors explained: the companies, the politics and the environmental cost
 
 Lesson 01-01 of **Sector Atlas Practical Guides: Semiconductors & Compute** (YouTube playlist, The_Practical_Guide).
-Target length 12-14 min (plan estimate 13:48 with TTS pacing). Voice mode: `tts` (cloned voice, Kokoro/edge fallback).
+Target length 14-17 min including the on-camera segments. Voice mode: `own` (Waqar's own recorded voice in OBS, no TTS, no cloned voice); the cold open and five "My take" scenes are `camera` (OBS video).
 Source of truth for the video is `lesson.yaml`; `script.md` is generated from it (`scripts/lesson_to_script_md.py`).
 
 ## Learning objectives
@@ -12,34 +12,39 @@ After this video a viewer can:
 4. Explain the talent gap and India's design-vs-fab position.
 5. List the main pros and cons of the sector and the direct vs indirect environmental impacts (and the efficiency upside).
 
-## Scene plan (25 scenes)
-| # | id | type | what the viewer sees |
-|---|---|---|---|
-| 1 | open | title | Cold open, series kicker |
-| 2 | agenda | agenda | 7 items land on their narration lines |
-| 3 | what-is-a-chip | concept | 3 bullets + callout |
-| 4 | value-chain | concept | 2 bullets + 4-node flow diagram (native) |
-| 5 | supply-map | broll (still) | `assets/chain.png`: who sits where, with India items highlighted |
-| 6 | market | broll (still) | `assets/market.png`: WSTS 2025 / 2026F / 2027F, memory vs logic vs rest |
-| 7 | foundry-share | broll (still) | `assets/foundry.png`: TSMC 72.5% |
-| 8 | companies | concept | names by layer + ASML EUV callout |
-| 9 | nvidia-vs-intel | broll (still) | `assets/nvidia_intel.png`: revenue lines 2018-2025 (Sector Atlas) |
-| 10 | margins | broll (still) | `assets/margins.png`: operating margin by company (Sector Atlas) |
-| 11 | market-cap | broll (still) | `assets/marketcap.png`: Atlas market-cap snapshot |
-| 12 | chips-act | broll (still) | `assets/policy_cards.png`: CHIPS $52.7B / 35% ITC / Intel 9.9% / H200 rule |
-| 13 | export-controls | concept | 3 bullets + callout (ASML China ~20%) |
-| 14 | india-numbers | broll (still) | `assets/india_cards.png`: 12 units, ₹1.64 lakh cr, 3+ producing, Semicon 2.0 |
-| 15 | india-plants | concept | Tata-PSMC, Micron, CG Semi, Kaynes + "approval is not production" |
-| 16 | talent | concept | 20% of design engineers, 1M shortfall, 85,000 target, C2S |
-| 17 | pros | concept | 4 upsides |
-| 18 | cons | concept | 4 risks |
-| 19 | env-direct | concept | water, energy, gases, chemicals |
-| 20 | env-numbers | broll (still) | `assets/env_cards.png`: TSMC 2025 figures |
-| 21 | env-indirect | concept | supply chain, use (IEA), end of life (e-waste) |
-| 22 | efficiency | broll (still) | `assets/efficiency_cards.png`: IEA efficiency, e-waste |
-| 23 | quiz | quiz | "Only seller of EUV machines?" |
-| 24 | recap | recap | 6 checklist points |
-| 25 | outro | outro | subscribe + next-video card |
+## Scene plan (30 scenes: 24 narrated + cold open on camera + 5 "My take" camera scenes)
+| # | id | type | voice / camera | what the viewer sees |
+|---|---|---|---|---|
+| 1 | open | title | camera / pip | Cold open, series kicker, title card with Waqar's face cam in the bottom-right corner (PiP) |
+| 2 | agenda | agenda | own | 7 items land on their narration lines |
+| 3 | what-is-a-chip | concept | own | 3 bullets + callout |
+| 4 | value-chain | concept | own | 2 bullets + 4-node flow diagram (native) |
+| 5 | supply-map | broll | own | `assets/chain.png`: who sits where, with India items highlighted |
+| 6 | market | broll | own | `assets/market.png`: WSTS 2025 / 2026F / 2027F, memory vs logic vs rest |
+| 7 | foundry-share | broll | own | `assets/foundry.png`: TSMC 72.5% |
+| 8 | companies | concept | own | names by layer + ASML EUV callout |
+| 9 | nvidia-vs-intel | broll | own | `assets/nvidia_intel.png`: revenue lines 2018-2025 (Sector Atlas) |
+| 10 | margins | broll | own | `assets/margins.png`: operating margin by company (Sector Atlas) |
+| 11 | market-cap | broll | own | `assets/marketcap.png`: Atlas market-cap snapshot |
+| 12 | take-companies | facecam | camera / full | Full-frame camera take of Waqar ("My take"); dashed placeholder until `recordings/take-companies.mkv` exists |
+| 13 | chips-act | broll | own | `assets/policy_cards.png`: CHIPS $52.7B / 35% ITC / Intel 9.9% / H200 rule |
+| 14 | export-controls | concept | own | 3 bullets + callout (ASML China ~20%) |
+| 15 | take-politics | facecam | camera / full | Full-frame camera take of Waqar ("My take"); dashed placeholder until `recordings/take-politics.mkv` exists |
+| 16 | india-numbers | broll | own | `assets/india_cards.png`: 12 units, ₹1.64 lakh cr, 3+ producing, Semicon 2.0 |
+| 17 | india-plants | concept | own | Tata-PSMC, Micron, CG Semi, Kaynes + "approval is not production" |
+| 18 | talent | concept | own | 20% of design engineers, 1M shortfall, 85,000 target, C2S |
+| 19 | take-india | facecam | camera / full | Full-frame camera take of Waqar ("My take"); dashed placeholder until `recordings/take-india.mkv` exists |
+| 20 | pros | concept | own | 4 upsides |
+| 21 | cons | concept | own | 4 risks |
+| 22 | env-direct | concept | own | water, energy, gases, chemicals |
+| 23 | env-numbers | broll | own | `assets/env_cards.png`: TSMC 2025 figures |
+| 24 | env-indirect | concept | own | supply chain, use (IEA), end of life (e-waste) |
+| 25 | efficiency | broll | own | `assets/efficiency_cards.png`: IEA efficiency, e-waste |
+| 26 | take-environment | facecam | camera / full | Full-frame camera take of Waqar ("My take"); dashed placeholder until `recordings/take-environment.mkv` exists |
+| 27 | quiz | quiz | own | "Only seller of EUV machines?" |
+| 28 | recap | recap | own | 6 checklist points |
+| 29 | take-close | facecam | camera / full | Full-frame camera take of Waqar ("My take"); dashed placeholder until `recordings/take-close.mkv` exists |
+| 30 | outro | outro | own | subscribe + next-video card |
 
 Scene types are the ones `edu_video_forge/studio/spec.py` supports. The studio has no native chart scene, so charts are
 Pillow-drawn 1920x1080 stills (brand palette) shown through `broll` (`clips:`), which adds a slow push and a headline
@@ -91,9 +96,10 @@ lower third. Keep any new chart inside x 150-1770, y 90-790 (see `assets/make_ch
 * The "chokepoint" margin pattern and "design is India's edge, fab operations is the gap" are **analysis**, not sourced facts.
 
 ## Production notes
-* Pronunciations: lines with TSMC, ASML, EUV, PFAS, OSAT/ATMP, H200 carry a `say:` override (spelled-out letters) so any TTS reads them correctly; captions use the written text.
+* Pronunciations: lines with TSMC, ASML, EUV, PFAS, OSAT/ATMP, H200 carry a `say:` override (spelled-out letters). It only affects a TTS placeholder; Waqar reads these naturally, and captions use the written text.
+* On-camera segments: cold open (`open`, PiP) and `take-companies`, `take-politics`, `take-india`, `take-environment`, `take-close` (full frame). Anchors + talking points are in `recording_pack/shot_list.md`; the workflow is in `../../RECORDING_WORKFLOW.md`.
 * Chart stills are regenerated with `uv run python courses/sector-atlas-semiconductors/lessons/01-01-semiconductors-overview/assets/make_charts.py`.
-* Run: `uv run evf prep <lesson>` then `uv run evf all <lesson>` (needs `ELEVENLABS_*` in `.env` for the clone; otherwise Kokoro).
+* Run: `uv run evf prep <lesson>` then `uv run evf all <lesson>` (own voice: put recordings in `voice/` and `recordings/` first; see `../../RECORDING_WORKFLOW.md`).
 
 ## Where the depth goes (later lessons, see their outline.md)
 Value chain → 01-02; each company group → 02-0x; CHIPS Act and export controls → 03-0x; India → 04-0x; talent → 05-01; environment → 06-0x; reading Atlas financials → 07-0x.

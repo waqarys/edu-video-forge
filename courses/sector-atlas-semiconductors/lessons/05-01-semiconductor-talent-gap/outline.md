@@ -1,6 +1,6 @@
 # People: the semiconductor talent gap, and what to learn
 
-Planned lesson `05-01-semiconductor-talent-gap` · target length 11 min · voice `tts` (series default).
+Planned lesson `05-01-semiconductor-talent-gap` · target length 11 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 05-01-semiconductor-talent-gap` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

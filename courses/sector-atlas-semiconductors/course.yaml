@@ -2,19 +2,20 @@ id: sector-atlas-semiconductors
 title: "Sector Atlas Practical Guides: Semiconductors & Compute"
 subtitle: "Who makes chips, who controls them, what they cost the planet, and where India fits. Data-led, practical, no hype."
 target: youtube          # skim: 4-18 min videos, one YouTube playlist (the playlist title is the course title)
-voice: tts               # series narrated from script (see "Voice mode" below)
+voice: own               # Waqar's own recorded voice for the whole series (no TTS, no cloned voice). See "Voice mode" below.
 brand: practical_guide   # The_Practical_Guide (teal on ink). YouTube @The_Practical_Guide, X @TPracticalGuide
 language: text           # no code scenes in this series
 level: beginner
 udemy_url: ""
 tags: [semiconductors, chips, nvidia, tsmc, asml, india semiconductor mission, export controls, ai chips, sector atlas]
-# Voice mode: `tts`, with the ElevenLabs clone of Waqar's voice first in the chain (ELEVENLABS_API_KEY +
-# ELEVENLABS_VOICE_ID in .env; Kokoro / edge-tts are the fallbacks until the clone exists). Why tts for this series:
-#  * every lesson quotes dated figures (market caps, forecasts, plant status). A script-first series can be revised and
-#    re-rendered in minutes when a number changes; a recorded voice would need pickups for each edit.
-#  * it matches the playlist/"series" mode Waqar chose for DSA-style playlists. For a one-off news or event video on the
-#    same topic, switch that lesson to `voice: camera` (own voice + face cam), no other change needed.
-#  * a lesson can still mix: put `voice: own` on the cold open or any single line and record just that pickup.
+# Voice mode: `own` = Waqar records the narration himself in OBS Studio and the pipeline cuts it into one clip per line
+# (faster-whisper alignment). Input files: voice/<scene id>.wav (one file per scene, recommended) or voice/take.wav
+# (one long read of the whole script). Single fluffed lines: voice/pickups/<line id>.wav.
+# On-camera segments ("My take") override this per scene with `voice: camera`; their OBS video goes to
+# recordings/<scene id>.mkv, and the picture is composited full-frame (facecam) or as a PiP (title scene).
+# If a recorded line is missing, the pipeline quietly falls back to a TTS placeholder and `review` warns about it:
+# check export/review.md before publishing.
+# Workflow (OBS -> evf -> CapCut): courses/sector-atlas-semiconductors/RECORDING_WORKFLOW.md
 defaults:
   voice: {kokoro_voice: am_michael}
 modules:

@@ -1,6 +1,6 @@
 # The manufacturers: TSMC, Samsung, Intel and the foundry race
 
-Planned lesson `02-02-foundries-tsmc-samsung-intel` · target length 12 min · voice `tts` (series default).
+Planned lesson `02-02-foundries-tsmc-samsung-intel` · target length 12 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 02-02-foundries-tsmc-samsung-intel` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

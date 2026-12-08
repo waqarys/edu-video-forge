@@ -1,6 +1,6 @@
 # India's plants: Tata Dholera, Micron, CG Semi and Kaynes
 
-Planned lesson `04-02-india-plants-tata-micron-cg-kaynes` · target length 12 min · voice `tts` (series default).
+Planned lesson `04-02-india-plants-tata-micron-cg-kaynes` · target length 12 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 04-02-india-plants-tata-micron-cg-kaynes` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

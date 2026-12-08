@@ -14,7 +14,7 @@ LESSON = COURSE / "lessons/01-01-semiconductors-overview"
 
 def test_course_plan_and_branding():
     c = load_course(COURSE)
-    assert c.target == "youtube" and c.voice == "tts" and c.meta["brand"] == "practical_guide"
+    assert c.target == "youtube" and c.voice == "own" and c.meta["brand"] == "practical_guide"
     assert c.title == "Sector Atlas Practical Guides: Semiconductors & Compute"
     ids = [l for m in c.modules for l in m.lessons]
     assert len(ids) == len(set(ids)) >= 10 and ids[0] == LESSON.name
@@ -24,7 +24,7 @@ def test_course_plan_and_branding():
 
 def test_lesson_one_parses_and_is_the_right_size():
     l = load_lesson(LESSON)
-    assert l.course.id == "sector-atlas-semiconductors" and l.voice == "tts"
+    assert l.course.id == "sector-atlas-semiconductors" and l.voice == "own"
     assert {s.type for s in l.scenes} <= set(SCENE_TYPES)
     assert {"title", "agenda", "concept", "broll", "quiz", "recap", "outro"} <= {s.type for s in l.scenes}
     words = sum(len(x.text.split()) for x in l.lines)
@@ -59,3 +59,38 @@ def test_script_md_is_generated_from_lesson_yaml():
     assert r.returncode == 0, "script.md is stale: run scripts/lesson_to_script_md.py"
     text = (LESSON / "script.md").read_text(encoding="utf-8")
     assert "## Scene: broll" in text and "**Narration:**" in text and "**Content:**" in text
+
+
+def test_own_voice_series_with_on_camera_takes():
+    """Waqar records everything himself: narration is `own`, the cold open and the My-take scenes are `camera`."""
+    from edu_video_forge.studio.spec import voice_modes_used
+    l = load_lesson(LESSON)
+    assert voice_modes_used(l) == {"own", "camera"}
+    cam = [s for s in l.scenes if s.voice == "camera"]
+    takes = [s.id for s in cam if s.type == "facecam"]
+    assert takes == ["take-companies", "take-politics", "take-india", "take-environment", "take-close"]
+    assert l.scenes[0].id == "open" and l.scenes[0].voice == "camera" and l.scenes[0].camera == "pip"
+    for s in cam:
+        if s.type == "facecam":
+            assert s.camera == "full" and 2 <= len(s.data["talking_points"]) <= 4 and len(s.lines) <= 3
+    ids = [s.id for s in l.scenes]
+    assert ids[-2] == "take-close" and ids[-1] == "outro"          # a My take right before the outro
+
+
+def test_recording_pack_is_generated_and_current():
+    import json
+    pack = LESSON / "recording_pack"
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/recording_pack.py"), str(LESSON), "--check"])
+    assert r.returncode == 0
+    text = (pack / "narration_teleprompter.md").read_text(encoding="utf-8")
+    l = load_lesson(LESSON)
+    for ln in l.lines:
+        assert f"`{ln.id}`" in text, ln.id
+    shots = (pack / "shot_list.md").read_text(encoding="utf-8")
+    for sid in ("open", "take-companies", "take-politics", "take-india", "take-environment", "take-close"):
+        assert f"recordings/{sid}.mkv" in shots
+    for os_name, src in (("windows", "dshow_input"), ("mac", "macos-avcapture"), ("linux", "v4l2_input")):
+        d = json.loads((pack / "obs" / f"{os_name}-edu-video-forge.json").read_text(encoding="utf-8"))
+        names = [s["name"] for s in d["scene_order"]]
+        assert "Face only (full-face segments)" in names and "Own voice (audio only) + Teleprompter" in names
+        assert any(s.get("id") == src for s in d["sources"])

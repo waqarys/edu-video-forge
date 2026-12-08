@@ -1,6 +1,6 @@
 # Series wrap: risks and what to watch next
 
-Planned lesson `07-02-series-wrap-risks-and-what-to-watch` · target length 10 min · voice `tts` (series default).
+Planned lesson `07-02-series-wrap-risks-and-what-to-watch` · target length 10 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 07-02-series-wrap-risks-and-what-to-watch` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points

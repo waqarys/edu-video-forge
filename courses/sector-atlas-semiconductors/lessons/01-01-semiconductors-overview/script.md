@@ -1,10 +1,10 @@
 # Semiconductors explained: the companies, the politics and the environmental cost
 
 > Generated from `lesson.yaml` by `scripts/lesson_to_script_md.py`; edit lesson.yaml, not this file.
-> Course: Sector Atlas Practical Guides: Semiconductors & Compute · voice: tts · 25 scenes · 118 lines · 1875 words (about 12 min spoken at 150 wpm)
+> Course: Sector Atlas Practical Guides: Semiconductors & Compute · voice: own · 30 scenes · 128 lines · 1951 words (about 13 min spoken at 150 wpm)
 
 ## Scene: title
-<!-- scene 1 · id `open` · chapter: Intro · title: Semiconductors Explained -->
+<!-- scene 1 · id `open` · chapter: Intro · title: Semiconductors Explained · voice: **camera** · camera: pip -->
 
 **Content:**
 
@@ -19,7 +19,7 @@
 4. We will keep it practical: who does what, who holds the leverage, and what it really costs.
 
 ## Scene: agenda
-<!-- scene 2 · id `agenda` · title: Agenda -->
+<!-- scene 2 · id `agenda` · title: Agenda · voice: **own** -->
 
 **Content:**
 
@@ -42,7 +42,7 @@
 7. And last, the pros, the cons, and the environmental bill.
 
 ## Scene: concept
-<!-- scene 3 · id `what-is-a-chip` · chapter: What a chip is · title: What is a semiconductor chip? -->
+<!-- scene 3 · id `what-is-a-chip` · chapter: What a chip is · title: What is a semiconductor chip? · voice: **own** -->
 
 **Content:**
 
@@ -59,7 +59,7 @@
 4. Take chips away and phones, cars, hospitals and data centres simply stop.
 
 ## Scene: concept
-<!-- scene 4 · id `value-chain` · chapter: The supply chain · title: From design to device: the value chain -->
+<!-- scene 4 · id `value-chain` · chapter: The supply chain · title: From design to device: the value chain · voice: **own** -->
 
 **Content:**
 
@@ -78,7 +78,7 @@
 6. Step four is the finished product: a phone, a car, or a rack of AI servers.
 
 ## Scene: broll
-<!-- scene 5 · id `supply-map` · chapter: The supply chain · title: Who sits where -->
+<!-- scene 5 · id `supply-map` · chapter: The supply chain · title: Who sits where · voice: **own** -->
 
 **Content:**
 
@@ -97,7 +97,7 @@
 5. India shows up in design, and now in packaging, with its first commercial fab under construction.
 
 ## Scene: broll
-<!-- scene 6 · id `market` · chapter: Market size · title: A market on a rocket -->
+<!-- scene 6 · id `market` · chapter: Market size · title: A market on a rocket · voice: **own** -->
 
 **Content:**
 
@@ -115,7 +115,7 @@
 5. So treat these as forecasts. If memory prices fall, the 2027 number falls with them.
 
 ## Scene: broll
-<!-- scene 7 · id `foundry-share` · chapter: Foundries · title: One foundry, 72.5 percent -->
+<!-- scene 7 · id `foundry-share` · chapter: Foundries · title: One foundry, 72.5 percent · voice: **own** -->
 
 **Content:**
 
@@ -134,7 +134,7 @@
 4. That is efficient, and it is a real concentration risk, because much of the most advanced capacity sits in Taiwan.
 
 ## Scene: concept
-<!-- scene 8 · id `companies` · chapter: Key companies · title: The names to know, by layer -->
+<!-- scene 8 · id `companies` · chapter: Key companies · title: The names to know, by layer · voice: **own** -->
 
 **Content:**
 
@@ -155,7 +155,7 @@
 5. Today, there is no second source.
 
 ## Scene: broll
-<!-- scene 9 · id `nvidia-vs-intel` · chapter: Who earns the profit · title: NVIDIA overtakes Intel -->
+<!-- scene 9 · id `nvidia-vs-intel` · chapter: Who earns the profit · title: NVIDIA overtakes Intel · voice: **own** -->
 
 **Content:**
 
@@ -173,7 +173,7 @@
 5. That data comes from Sector Atlas, straight from the companies' annual filings.
 
 ## Scene: broll
-<!-- scene 10 · id `margins` · chapter: Who earns the profit · title: Where the profit sits -->
+<!-- scene 10 · id `margins` · chapter: Who earns the profit · title: Where the profit sits · voice: **own** -->
 
 **Content:**
 
@@ -193,7 +193,7 @@
 5. The pattern is simple. Owning a chokepoint, in design, manufacturing or tools, is what earns the high margins.
 
 ## Scene: broll
-<!-- scene 11 · id `market-cap` · chapter: Who earns the profit · title: NVIDIA: 5.3 trillion dollars -->
+<!-- scene 11 · id `market-cap` · chapter: Who earns the profit · title: NVIDIA: 5.3 trillion dollars · voice: **own** -->
 
 **Content:**
 
@@ -211,8 +211,22 @@
    - _TTS says:_ A S M L, at 637 billion, was worth more than Intel at 493 billion.
 4. These are snapshots. Prices move every day, so check before you quote them.
 
+## Scene: facecam
+<!-- scene 12 · id `take-companies` · chapter: My take: companies and profit · title: My take · voice: **camera** · camera: full -->
+
+**Content:**
+
+- **talking point (prompt, not a script):** Which number surprised you most: NVIDIA's jump, or TSMC's 72.5 percent foundry share?
+- **talking point (prompt, not a script):** As an engineer, what does a chokepoint mean in practice? Think supply risk, pricing power.
+- **talking point (prompt, not a script):** One line on why you care: as a builder, as an investor, as someone in India.
+
+**Narration:** (anchor lines: on camera, say it your way)
+
+1. So, my take on all of this.
+2. The profit really sits at the chokepoints.
+
 ## Scene: broll
-<!-- scene 12 · id `chips-act` · chapter: Politics: the CHIPS Act · title: CHIPS Act: subsidy, then equity -->
+<!-- scene 13 · id `chips-act` · chapter: Politics: the CHIPS Act · title: CHIPS Act: subsidy, then equity · voice: **own** -->
 
 **Content:**
 
@@ -230,7 +244,7 @@
 5. Whether Congress extends that tax credit past this year is still an open question.
 
 ## Scene: concept
-<!-- scene 13 · id `export-controls` · chapter: Export controls · title: Export controls: the sharpest tool -->
+<!-- scene 14 · id `export-controls` · chapter: Export controls · title: Export controls: the sharpest tool · voice: **own** -->
 
 **Content:**
 
@@ -249,8 +263,22 @@
    - _TTS says:_ The business impact is visible. A S M L's C F O said China would be around 20 percent of 2026 sales, well below earlier years.
 5. For investors and engineers alike, policy is now a variable you have to model.
 
+## Scene: facecam
+<!-- scene 15 · id `take-politics` · chapter: My take: politics · title: My take · voice: **camera** · camera: full -->
+
+**Content:**
+
+- **talking point (prompt, not a script):** Is a subsidy race between the US, Europe and Asia good for the industry, or wasteful?
+- **talking point (prompt, not a script):** Export controls: do they slow China down, or push it to build its own tools faster? Give your honest view.
+- **talking point (prompt, not a script):** Keep it balanced: say what you think, and what you are unsure about.
+
+**Narration:** (anchor lines: on camera, say it your way)
+
+1. My take on the politics.
+2. Chips are now a policy tool, not just a product.
+
 ## Scene: broll
-<!-- scene 14 · id `india-numbers` · chapter: India's push · title: India: 12 units approved -->
+<!-- scene 16 · id `india-numbers` · chapter: India's push · title: India: 12 units approved · voice: **own** -->
 
 **Content:**
 
@@ -268,7 +296,7 @@
 5. The government's own target is about 4 lakh crore rupees of investment.
 
 ## Scene: concept
-<!-- scene 15 · id `india-plants` · chapter: India's push · title: India's plants: what is real today -->
+<!-- scene 17 · id `india-plants` · chapter: India's push · title: India's plants: what is real today · voice: **own** -->
 
 **Content:**
 
@@ -290,7 +318,7 @@
 7. And 28 to 110 nanometres is not the leading edge. It is the workhorse silicon of cars, power electronics and industrial equipment.
 
 ## Scene: concept
-<!-- scene 16 · id `talent` · chapter: People: the talent gap · title: People: the talent gap -->
+<!-- scene 18 · id `talent` · chapter: People: the talent gap · title: People: the talent gap · voice: **own** -->
 
 **Content:**
 
@@ -309,8 +337,22 @@
 5. Design is India's edge. Running a fab, with its process engineers and technicians, is the experience it still has to build.
 6. That is why Semicon 2.0 has a talent pillar of its own.
 
+## Scene: facecam
+<!-- scene 19 · id `take-india` · chapter: My take: India · title: My take · voice: **camera** · camera: full -->
+
+**Content:**
+
+- **talking point (prompt, not a script):** From what you have seen, is India moving fast enough? Be specific about one plant or one policy.
+- **talking point (prompt, not a script):** Talent: are students choosing chip design and fab jobs? What would you tell a student today?
+- **talking point (prompt, not a script):** Say what you would like to see in the next two or three years.
+
+**Narration:** (anchor lines: on camera, say it your way)
+
+1. And my take on India.
+2. India's advantage is design talent. The open question is manufacturing.
+
 ## Scene: concept
-<!-- scene 17 · id `pros` · chapter: Pros and cons · title: The upsides -->
+<!-- scene 20 · id `pros` · chapter: Pros and cons · title: The upsides · voice: **own** -->
 
 **Content:**
 
@@ -327,7 +369,7 @@
 4. And better chips make other industries more efficient, from logistics to medical imaging.
 
 ## Scene: concept
-<!-- scene 18 · id `cons` · chapter: Pros and cons · title: The risks -->
+<!-- scene 21 · id `cons` · chapter: Pros and cons · title: The risks · voice: **own** -->
 
 **Content:**
 
@@ -344,7 +386,7 @@
 4. Fabs cost billions and take years, so mistakes are expensive. In our data, Intel spent between 14 and 26 billion dollars a year on capital expenditure since 2018.
 
 ## Scene: concept
-<!-- scene 19 · id `env-direct` · chapter: Environment: direct impacts · title: Direct environmental impact -->
+<!-- scene 22 · id `env-direct` · chapter: Environment: direct impacts · title: Direct environmental impact · voice: **own** -->
 
 **Content:**
 
@@ -362,7 +404,7 @@
    - _TTS says:_ And chemicals. Chipmaking uses many P fas, the so-called forever chemicals. In March 2026, European scientific committees backed an EU-wide restriction with targeted exemptions.
 
 ## Scene: broll
-<!-- scene 20 · id `env-numbers` · chapter: Environment: direct impacts · title: What a leading-edge fab consumes -->
+<!-- scene 23 · id `env-numbers` · chapter: Environment: direct impacts · title: What a leading-edge fab consumes · voice: **own** -->
 
 **Content:**
 
@@ -380,7 +422,7 @@
 5. These are company-reported figures, so look for third-party verification.
 
 ## Scene: concept
-<!-- scene 21 · id `env-indirect` · chapter: Environment: indirect impacts · title: Indirect environmental impact -->
+<!-- scene 24 · id `env-indirect` · chapter: Environment: indirect impacts · title: Indirect environmental impact · voice: **own** -->
 
 **Content:**
 
@@ -397,7 +439,7 @@
 4. Better chips lower the energy per calculation, but total demand keeps growing.
 
 ## Scene: broll
-<!-- scene 22 · id `efficiency` · chapter: Efficiency and recycling · title: The other side of the ledger -->
+<!-- scene 25 · id `efficiency` · chapter: Efficiency and recycling · title: The other side of the ledger · voice: **own** -->
 
 **Content:**
 
@@ -414,8 +456,22 @@
 4. Recycling is the weak spot. The e-waste monitor projects the formal recycling rate falling to 20 percent by 2030, because e-waste grows faster than recycling.
 5. So the verdict on the environment is: efficiency is real, but scale is the problem.
 
+## Scene: facecam
+<!-- scene 26 · id `take-environment` · chapter: My take: environment · title: My take · voice: **camera** · camera: full -->
+
+**Content:**
+
+- **talking point (prompt, not a script):** Water, power, chemicals: which one worries you most, and why?
+- **talking point (prompt, not a script):** Is better efficiency enough if total demand keeps growing?
+- **talking point (prompt, not a script):** What would you like chipmakers to report more openly?
+
+**Narration:** (anchor lines: on camera, say it your way)
+
+1. My take on the environmental side.
+2. Efficiency is real, but so is the scale of the demand.
+
 ## Scene: quiz
-<!-- scene 23 · id `quiz` · chapter: Quick check · title: Quick check -->
+<!-- scene 27 · id `quiz` · chapter: Quick check · title: Quick check · voice: **own** -->
 
 **Content:**
 
@@ -433,7 +489,7 @@
    - _TTS says:_ A S M L, in the Netherlands. It is the only source of E U V machines.
 
 ## Scene: recap
-<!-- scene 24 · id `recap` · chapter: Recap · title: Recap -->
+<!-- scene 28 · id `recap` · chapter: Recap · title: Recap · voice: **own** -->
 
 **Content:**
 
@@ -454,8 +510,22 @@
 5. Talent is a global constraint, and India's strength is in design.
 6. And the environmental ledger has two sides: real resource use, and real efficiency gains.
 
+## Scene: facecam
+<!-- scene 29 · id `take-close` · chapter: My take: closing · title: My take before we go · voice: **camera** · camera: full -->
+
+**Content:**
+
+- **talking point (prompt, not a script):** Sum up the one idea you want viewers to remember.
+- **talking point (prompt, not a script):** Invite viewers to comment: which topic should the next Sector Atlas guide cover?
+- **talking point (prompt, not a script):** Tease the next video: inside the value chain.
+
+**Narration:** (anchor lines: on camera, say it your way)
+
+1. Before we go, one last thought.
+2. Follow the chokepoints, and you will understand this industry.
+
 ## Scene: outro
-<!-- scene 25 · id `outro` · chapter: What's next · title: Outro -->
+<!-- scene 30 · id `outro` · chapter: What's next · title: Outro · voice: **own** -->
 
 **Content:**
 

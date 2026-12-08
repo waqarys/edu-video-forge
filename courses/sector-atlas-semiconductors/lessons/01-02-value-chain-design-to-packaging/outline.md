@@ -1,6 +1,6 @@
 # Inside the value chain: design, fabrication, packaging
 
-Planned lesson `01-02-value-chain-design-to-packaging` · target length 12 min · voice `tts` (series default).
+Planned lesson `01-02-value-chain-design-to-packaging` · target length 12 min · voice `own` (series default: Waqar's recorded voice; add "My take" camera scenes like 01-01).
 Status: **outline only**. Draft `lesson.yaml` with `uv run evf write sector-atlas-semiconductors 01-02-value-chain-design-to-packaging` (or by hand like 01-01), then `outline.md` is the brief.
 
 ## Key points
