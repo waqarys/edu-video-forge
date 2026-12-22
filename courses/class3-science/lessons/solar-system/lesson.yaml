@@ -1,0 +1,106 @@
+id: solar-system
+title: "Our Solar System: Planets, Orbits and Day & Night"
+summary: "Class 3 science: the Sun, the planets and their orbits in 3D, why we have day and night, with a quiz and a free worksheet."
+keyword: solar system for kids
+tags: [solar system, planets, day and night]
+format: lesson             # flagship formats: complete-chapter | full-course | sample-paper | compilation
+hook: "Why does the Sun 'rise' every morning, if it never moves?"
+human:
+  hook: recordings/hook.mov        # recorded in OBS "Human Hook (full-screen, 15-30 s)"
+  outro: recordings/outro.mov      # recorded in OBS "Human Outro + Worksheet CTA"
+worksheet: worksheets/solar-system-worksheet.md
+thumbnail: {text: "Why Day Turns Night", highlight: "Night"}
+shorts:                    # 1-2 per long video, linking the full lesson; never in the course playlist
+  - {title: "Which planet is fastest? #shorts", scene: s04, playlist: none}
+scenes:
+  - id: s01
+    type: facecam          # you on camera: the 15-30 s hook (TTS placeholder until recordings/s01.mov exists)
+    title: "Hook"
+    chapter: Intro
+    voice: camera
+    narration:
+      - "Why does the Sun rise every morning, if the Sun never moves?"
+      - "Stay with me for ten minutes, and you will be able to explain it to your whole family."
+
+  - type: title
+    title: "Our Solar System"
+    subtitle: "Planets, orbits, and day and night"
+
+  - type: agenda
+    title: "What we'll learn"
+    items:
+      - "The Sun and its planets"
+      - "Orbits, in 3D"
+      - "Why we have day and night"
+      - "A quick quiz"
+    narration:
+      - "First, meet the Sun and its family of planets."
+      - "Then we will watch their orbits in 3D."
+      - "Then the big question: why do we have day and night?"
+
+  - id: s04
+    type: webgl            # Three.js; captured headless, or drive it live in OBS ("Live WebGL + Face PiP")
+    title: "Planets on their orbits"
+    preset: orbit
+    view: {distance: 13, height: 6, orbit_speed: 0.06}
+    caption: "Planets closer to the Sun move faster"
+    narration:
+      - "Here is the Sun in the middle, and the planets going around it on paths called orbits."
+      - "Watch Mercury, the closest planet. It zooms around the fastest."
+      - "Earth is the third planet from the Sun. One trip around the Sun takes one year."
+
+  - type: blender          # headless Blender: camera + lighting presets (blender_presets.py)
+    title: "Earth spins like a top"
+    script: concept3d
+    shot: orbit
+    lighting: dramatic
+    seconds: 8
+    objects:
+      - {shape: sphere, label: "Earth", color: "#4FA3FF", size: 1.2, rotation: [0, 23.5, 0], spin: 1.0}
+      - {shape: sphere, label: "Sun", color: "#FFC857", size: 0.6, location: [5, 2, 1], emit: 4}
+    narration:
+      - "Earth also spins, like a top. One full spin takes one day."
+
+  - type: concept
+    title: "Why we have day and night"
+    renderer: opengl       # Manim CE OpenGL renderer (GPU); falls back to Cairo automatically
+    stage: study
+    bullets:
+      - "The side of Earth facing the Sun has day"
+      - "The side facing away has night"
+      - "Earth spins once every 24 hours"
+    callout: "The Sun does not move across the sky: we spin!"
+    narration:
+      - "The side of Earth that faces the Sun has daytime."
+      - "The side facing away from the Sun has night."
+      - "Because Earth keeps spinning, every place gets its turn. So the Sun only looks like it moves."
+
+  - type: recap
+    title: "Recap"
+    points:
+      - "Planets move around the Sun on orbits"
+      - "One orbit of Earth = one year"
+      - "One spin of Earth = one day"
+    narration:
+      - "Let's revise. Planets travel around the Sun on orbits."
+      - "One orbit of Earth takes a year, and one spin takes a day."
+
+  - type: quiz
+    title: "Quick quiz"
+    question: "Why does the Sun seem to rise in the morning?"
+    options:
+      - "The Sun moves around Earth"
+      - "Earth spins on its axis"
+      - "Clouds move away"
+      - "The Moon pushes the Sun"
+    answer: 1
+    explanation: "Earth spins, so our side turns to face the Sun."
+    narration:
+      - "Quiz time! Pause the video and choose your answer."
+      - "The answer is B. Earth spins on its axis, so our side turns towards the Sun."
+
+  - type: outro
+    title: "Great work!"
+    narration:
+      - "Download the free worksheet from the description and try it on paper."
+      - "Next time, we will learn how sound travels. See you there!"

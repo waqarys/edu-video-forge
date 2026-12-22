@@ -2,6 +2,13 @@
 
 Device/window IDs are left blank: pick camera, mic, display and windows once after import; OBS remembers them.
 Recording files go to the lesson folders the pipeline reads: recordings/ (camera), voice/ (own), captures/ (screen).
+
+Human-in-the-loop presets (YPP: real human presence; retention: faces + pattern interrupts):
+  Human Hook (full-screen, 15-30 s)   face cam full frame + hook prompts (recording/hooks.txt) at the top
+  PiP Webcam + Canvas                 the rendered lesson / Manim / Blender clip as a looping media canvas + face PiP
+  Live WebGL + Face PiP               the lesson's Three.js page as a Browser Source (right-click > Interact) + face PiP
+  Split-Screen Worked Example         screen/whiteboard left 2/3, face right 1/3 (solve a problem live)
+  Human Outro + Worksheet CTA         face cam + worksheet call-to-action lower third (recording/cta.txt)
 """
 from __future__ import annotations
 
@@ -46,8 +53,20 @@ def _item(name, x, y, w, h, i):
             "scale": {"x": 1.0, "y": 1.0}, "crop_left": 0, "crop_right": 0, "crop_top": 0, "crop_bottom": 0}
 
 
+def _text(k, os_name, path: Path, W: int, size: int = 48, color: int | None = None) -> dict:
+    s = ({"read_from_file": True, "file": str(path), "font": {"face": "Inter", "size": size},
+          "extents": True, "extents_cx": int(W * 0.9), "extents_wrap": True} if os_name == "windows" else
+         {"from_file": True, "text_file": str(path), "font": {"face": "Inter", "size": size}, "word_wrap": True})
+    if color is not None:
+        s["color" if os_name == "windows" else "color1"] = color
+    return s
+
+
 def write(out: Path, teleprompter_txt: Path, teleprompter_html: Path, W: int = 1920, H: int = 1080,
-          os_name: str | None = None, cam: dict | None = None) -> Path:
+          os_name: str | None = None, cam: dict | None = None, canvas_file: Path | None = None,
+          webgl_page: Path | None = None, hooks_txt: Path | None = None, cta_txt: Path | None = None) -> Path:
+    """canvas_file: rendered lesson/scene clip for the PiP canvas; webgl_page: Three.js page for the live Browser Source;
+    hooks_txt / cta_txt: hook prompts and outro CTA text (default: beside the teleprompter, written by `evf prep`)."""
     os_name = os_name or host_os()
     k = KINDS[os_name]
     geo = pip_geometry(W, H, cam)
@@ -68,9 +87,24 @@ def write(out: Path, teleprompter_txt: Path, teleprompter_html: Path, W: int = 1
         _src("Teleprompter (scrolling)", "browser_source", {"is_local_file": True, "local_file": str(teleprompter_html),
                                                              "width": 1280, "height": 1080}),
     ]
+    rec = Path(teleprompter_txt).parent
+    hooks_txt = Path(hooks_txt or rec / "hooks.txt")
+    cta_txt = Path(cta_txt or rec / "cta.txt")
+    sources += [
+        _src("Hook prompts (text)", k["text"], _text(k, os_name, hooks_txt, W, 40)),
+        _src("Worksheet CTA (text)", k["text"], _text(k, os_name, cta_txt, W, 56, 0xFFD0E82E)),
+        _src("Lesson canvas (rendered clip)", "ffmpeg_source", {"is_local_file": True, "local_file": str(canvas_file or ""),
+                                                                 "looping": True, "restart_on_activate": True,
+                                                                 "close_when_inactive": True}),
+        _src("Live WebGL (Browser Source)", "browser_source", {"is_local_file": bool(webgl_page), "local_file": str(webgl_page or ""),
+                                                               "url": "" if webgl_page else "https://threejs.org/examples/",
+                                                               "width": W, "height": H, "fps_custom": True, "fps": 60,
+                                                               "reroute_audio": False, "shutdown": False}),
+    ]
     mic = _src("Mic", k["mic"])
     mic["filters"] = mic_filters
     sources.append(mic)
+    sx, sy, sw, sh = geo["scene"] or (0, 0, W, H)
     scenes = {
         "Face + Teleprompter (camera mode)": [("Face cam", 0, 0, W, H), ("Teleprompter (text)", int(W * 0.05), int(H * 0.04), int(W * 0.9), int(H * 0.25))],
         "Face only (full-face segments)": [("Face cam", 0, 0, W, H)],
@@ -79,6 +113,12 @@ def write(out: Path, teleprompter_txt: Path, teleprompter_html: Path, W: int = 1
         "Colab / Jupyter capture": [("Browser window (Colab / Jupyter)", 0, 0, W, H)],
         "Terminal capture": [("Terminal window", 0, 0, W, H)],
         "Own voice (audio only) + Teleprompter": [("Teleprompter (scrolling)", 0, 0, W, H)],
+        # human-in-the-loop presets (docs/HUMAN_IN_THE_LOOP.md)
+        "Human Hook (full-screen, 15-30 s)": [("Face cam", 0, 0, W, H), ("Hook prompts (text)", int(W * 0.05), int(H * 0.03), int(W * 0.9), int(H * 0.18))],
+        "PiP Webcam + Canvas": [("Lesson canvas (rendered clip)", sx, sy, sw, sh), ("Face cam", px, py, pw, ph)],
+        "Live WebGL + Face PiP": [("Live WebGL (Browser Source)", sx, sy, sw, sh), ("Face cam", px, py, pw, ph)],
+        "Split-Screen Worked Example": [("Display", 0, 0, int(W * 2 / 3), H), ("Face cam", int(W * 2 / 3), int(H * 0.25), W - int(W * 2 / 3), int(H * 0.5))],
+        "Human Outro + Worksheet CTA": [("Face cam", 0, 0, W, H), ("Worksheet CTA (text)", int(W * 0.05), int(H * 0.8), int(W * 0.9), int(H * 0.14))],
     }
     for name, items in scenes.items():
         sources.append(_src(name, "scene", {"id_counter": len(items), "custom_size": False,

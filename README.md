@@ -22,6 +22,34 @@ OBS, NVENC, CapCut/Resolve export), see [Course studio](#course-studio-playlists
 - Standard MP4 output (with chapters and SRT) ready for OBS Studio, CapCut, or Final Cut Pro
 - Easy GIF export of short loops via FFmpeg post-processing
 
+## New in 0.4: GPU visual engines, YPP safety guardrails, human-in-the-loop
+
+* **Visual engines** ([docs/VISUAL_ENGINES.md](docs/VISUAL_ENGINES.md)): Manim Community (Cairo + **OpenGL renderer**,
+  automatic Cairo fallback), **ModernGL GLSL shaders** (`type: shader`: wave interference, electric fields, fractal
+  zooms, f(x, y) maps), **Three.js / WebGL** (`type: webgl`: orbits, molecules, surfaces, 3D bars, vector fields or
+  your own module, captured frame-exact with Playwright **or driven live in OBS**), **Blender** camera/lighting
+  presets + a `concept3d` builder (GPU → CPU retry). `evf engines` shows what runs on this machine; `evf mix`
+  shows each lesson's engine timeline and where to add pattern interrupts.
+* **YPP safety guardrails** ([docs/YPP_SAFETY.md](docs/YPP_SAFETY.md)): an automated audit against YouTube's July
+  2025 inauthentic-content policy and the Kids & Family quality principles: human presence, visual/template
+  variety, Study → Revise → Practice, near-duplicate scripts, audio/pronunciation, upload pacing, Shorts rules,
+  flagship packaging and the mascot rule (Mithu only for Hindi/Marathi). `evf ypp <lesson>`, `evf course ypp
+  <course>`, and built into `evf review` / `evf all` (`ypp.gate: strict` blocks packaging).
+* **Human in the loop** ([docs/HUMAN_IN_THE_LOOP.md](docs/HUMAN_IN_THE_LOOP.md)): OBS presets (Human Hook, PiP Webcam
+  + Canvas, Live WebGL + Face PiP, Split-Screen Worked Example, Human Outro + Worksheet CTA), a generated hook
+  teleprompter, and CapCut retention markers (`markers.srt` cue track, `RETENTION.md` 10-minute recipe, export presets).
+* **Reach pack** ([docs/REACH_PLAYBOOK.md](docs/REACH_PLAYBOOK.md)): search-led titles, description, rotating
+  thumbnail briefs and a 1–2 Shorts plan per video (never in course playlists).
+
+```powershell
+uv sync --extra webgl; uv run playwright install chromium     # optional: WebGL capture
+uv run evf engines                                             # Manim/OpenGL/shader/WebGL/Blender status
+uv run evf mix courses\class3-science\lessons\solar-system      # engine timeline + pattern interrupts
+uv run evf ypp courses\class3-science\lessons\solar-system      # YPP audit -> export\YPP.md
+uv run evf course ypp courses\class3-science                    # series: pacing, duplicates, Shorts, mascots
+uv run evf all courses\class3-science\lessons\solar-system      # + YPP.md, reach.md, OBS presets, CapCut markers
+```
+
 ## Course studio: playlists and full courses (new)
 
 Build a whole **YouTube playlist or Udemy course** on the Windows laptop: course → module (playlist / Udemy section)
@@ -82,7 +110,8 @@ scene). Details in [docs/COURSE_STUDIO.md](docs/COURSE_STUDIO.md#voice-modes-wor
 - `diff` — Side-by-side before/after code comparison
 - `whiteboard` — Clean professional whiteboard (lighter than chalkboard)
 - `code` — Syntax-highlighted code with progressive reveal
-- `webgl` — Three.js / WebGL interactive-style visualizations
+- `webgl` — Three.js / WebGL interactive-style visualizations (the course studio has the full WebGL engine:
+  frame-exact capture + live OBS Browser Source, see [docs/VISUAL_ENGINES.md](docs/VISUAL_ENGINES.md))
 - `manim` — Full custom Manim scenes
 
 These match what senior engineers and tech companies use in internal talks, conference talks, architecture reviews, and advanced courses.

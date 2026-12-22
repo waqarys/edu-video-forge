@@ -4,7 +4,10 @@ Routing per scene:
   capture/ide/colab/jupyter/terminal + captures/<scene>.mov  -> capture.process (zoom/pan/cursor, branded frame)
   blender  + blend/script                                     -> Blender headless, local GPU or remote Mac (blender.py)
   blender/broll + clip(s) in clips/                          -> fitted clip (+ headline lower-third for broll)
-  everything else (and any slot with no media yet)            -> Manim template (manim_scenes.py)
+  webgl                                                       -> Three.js page captured by Playwright (webgl.py)
+  shader                                                      -> ModernGL GLSL fragment shader (shader.py)
+  everything else (and any slot with no media yet)            -> Manim template (manim_scenes.py), Cairo or OpenGL
+Engines that are missing or fail fall back to the Manim template (route "<engine>->manim"); see engines.py.
 """
 from __future__ import annotations
 
@@ -15,12 +18,32 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ..util import LOG, duration, read_json, run, sha, write_json
-from . import blender, capture, stills
+from . import blender, capture, engines, shader, stills, webgl
 from . import theme as T
 
 HERE = Path(__file__).parent
 TEMPLATE_VERSION = sha(HERE / "manim_scenes.py", HERE / "theme.py", HERE / "capture.py", HERE / "blender.py",
+                       HERE / "blender_presets.py", HERE / "webgl.py", HERE / "shader.py",
                        *sorted((HERE / "blender_scripts").glob("*.py")))
+
+
+def brand_colors() -> dict:
+    return {"ink": T.INK, "accent": T.TEAL, "text": T.TEXT, "muted": T.MUTED, "soft": T.SOFT, "line": T.LINE}
+
+
+def route_for(lesson, sc, cap=None, clip=None) -> str:
+    """Which engine renders the scene (before fallbacks)."""
+    if cap:
+        return "capture"
+    if clip:
+        return "clip"
+    if sc.type == "blender" and (sc.data.get("blend") or sc.data.get("script") or sc.data.get("objects")):
+        return "blender"
+    if sc.type == "broll" and (sc.data.get("clips") or (lesson.dir / "clips" / sc.id).exists()):
+        return "broll"
+    if sc.type in ("webgl", "shader"):
+        return sc.type
+    return "manim"
 
 
 def child_env() -> dict:
@@ -107,6 +130,27 @@ def manim_params(lesson, scene, ps, cfg, out: Path, exec_res: dict) -> dict:
             "out": str(out), "events_out": str(out.with_suffix(".events.json"))}
 
 
+def run_manim(lesson, sc, ps, cfg, out: Path, exec_res: dict, vdir: Path, route: str = "manim", runner=None) -> str:
+    """Render the Manim template; OpenGL renderer first when asked for (scene `renderer: opengl` or
+    visuals.manim_renderer), Cairo if OpenGL is unavailable or crashes. Returns the final route label."""
+    runner = runner or (lambda pj: subprocess.run([sys.executable, "-m", "edu_video_forge.studio.visuals.manim_scenes", str(pj)],
+                                                  capture_output=True, text=True, env=child_env(), encoding="utf-8",
+                                                  errors="replace"))
+    p = manim_params(lesson, sc, ps, cfg, out, exec_res)
+    p["renderer"] = engines.manim_renderer(cfg, sc.data)
+    pj = vdir / f"{sc.id}.params.json"
+    write_json(pj, p)
+    r = runner(pj)
+    if r.returncode and p["renderer"] == "opengl":
+        LOG.warning("%s: Manim OpenGL renderer failed; retrying with Cairo (%s)", sc.id, (r.stderr or "")[-300:])
+        p["renderer"] = "cairo"
+        write_json(pj, p)
+        r = runner(pj)
+    if r.returncode:
+        raise RuntimeError(f"manim scene {sc.id} ({sc.type}) failed:\n{(r.stderr or '')[-3000:]}")
+    return "manim-gl" if p["renderer"] == "opengl" and route == "manim" else route
+
+
 def render_all(lesson, cfg, plan: dict, work: Path, exec_results: dict, force: bool = False, only: list | None = None) -> dict:
     vdir = work / "visuals"
     vdir.mkdir(parents=True, exist_ok=True)
@@ -119,15 +163,15 @@ def render_all(lesson, cfg, plan: dict, work: Path, exec_results: dict, force: b
         out = vdir / f"{sc.id}.mp4"
         cap = capture.find(lesson, sc) if sc.type in ("capture", "ide", "colab", "jupyter", "terminal") else None
         clip = blender.find_clip(lesson, sc) if sc.type == "blender" else None
-        route = ("capture" if cap else "clip" if clip else "blender" if sc.type == "blender" and (sc.data.get("blend") or sc.data.get("script"))
-                 else "broll" if sc.type == "broll" and (sc.data.get("clips") or (lesson.dir / "clips" / sc.id).exists()) else "manim")
+        route = route_for(lesson, sc, cap, clip)
         media_hash = sha(cap) if cap else sha(clip) if clip else ""
-        for k in ("blend", "script"):
+        for k in ("blend", "script", "glsl"):
             if sc.data.get(k) and (lesson.dir / sc.data[k]).exists():
                 media_hash += sha(lesson.dir / sc.data[k])
         key = sha(TEMPLATE_VERSION, route, sc.type, sc.data, ps["beats"], dur, ps["progress"], W, H, fps, media_hash,
                   exec_results.get(sc.id), cfg["channel"], T.NAME, sha(T.WATERMARK), cfg.get("terminal"),
-                  (lesson.dir / sc.data["file"]) if sc.data.get("file") and (lesson.dir / sc.data["file"]).exists() else "")
+                  (lesson.dir / sc.data["file"]) if sc.data.get("file") and (lesson.dir / sc.data["file"]).exists() else "",
+                  engines.manim_renderer(cfg, sc.data) if route == "manim" else "")
         if not force and index.get(sc.id, {}).get("key") == key and out.exists() and (not only or sc.id not in only):
             results[sc.id] = {"path": str(out), "route": route, "cached": True}
             continue
@@ -149,18 +193,26 @@ def render_all(lesson, cfg, plan: dict, work: Path, exec_results: dict, force: b
                 done = fit_clip(b, dur, out, W, H, fps) if b else None
             elif route == "broll":
                 done = broll(lesson, sc, dur, out, W, H, fps)
+            elif route == "webgl":
+                Path(webgl.render(lesson, sc, cfg, dur, vdir, W, H, fps, brand_colors())).replace(out)
+                done = out
+            elif route == "shader":
+                done = shader.render(sc.data, dur, fps, W, H, out, brand_colors(), lesson.dir,
+                                     int(((cfg.get("visuals") or {}).get("shader") or {}).get("supersample", 1)))
+        except engines.EngineUnavailable as e:
+            LOG.info("%s: %s engine unavailable (%s); using the Manim template", sc.id, route, str(e)[:200])
         except Exception as e:
             LOG.warning("%s: %s route failed (%s); falling back to template", sc.id, route, str(e)[:300])
         if done is None:
             route = "manim" if route == "manim" else f"{route}->manim"
-            p = manim_params(lesson, sc, ps, cfg, out, exec_results.get(sc.id) or {})
-            pj = vdir / f"{sc.id}.params.json"
-            write_json(pj, p)
-            r = subprocess.run([sys.executable, "-m", "edu_video_forge.studio.visuals.manim_scenes", str(pj)],
-                               capture_output=True, text=True, env=child_env(), encoding="utf-8", errors="replace")
-            if r.returncode:
-                raise RuntimeError(f"manim scene {sc.id} ({sc.type}) failed:\n{r.stderr[-3000:]}")
+            route = run_manim(lesson, sc, ps, cfg, out, exec_results.get(sc.id) or {}, vdir, route)
         got = duration(out)
+        if route == "manim-gl" and got < dur - 1.0 / fps:      # OpenGL renderer can end a few frames early: hold last frame
+            tmp = out.with_name(out.stem + "_pad.mp4")
+            run(["ffmpeg", "-y", "-v", "error", "-i", out, "-vf", f"tpad=stop_mode=clone:stop_duration={dur - got + 0.1:.3f}",
+                 "-t", f"{dur:.3f}", "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", tmp])
+            tmp.replace(out)
+            got = duration(out)
         if abs(got - dur) > 2.0 / fps:
             LOG.warning("%s: rendered %.2fs, planned %.2fs", sc.id, got, dur)
         LOG.info("visual %s %-9s %-14s %.1fs", sc.id, sc.type, route, got)

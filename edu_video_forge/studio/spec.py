@@ -15,7 +15,7 @@ from .config import load_yaml
 VOICE_MODES = ("tts", "own", "camera")
 TARGETS = ("youtube", "udemy")
 SCENE_TYPES = ("title", "agenda", "concept", "dsa", "code", "terminal", "ide", "colab", "jupyter", "capture",
-               "blender", "broll", "recap", "quiz", "outro", "facecam")
+               "blender", "broll", "recap", "quiz", "outro", "facecam", "webgl", "shader")
 CAMERA_LAYOUTS = ("off", "pip", "full", "side")
 
 

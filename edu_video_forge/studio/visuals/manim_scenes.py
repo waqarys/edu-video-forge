@@ -1209,7 +1209,9 @@ class CardScene(Base):
         msg = {"capture": f"OBS capture slot — drop captures/{self.p['scene_id']}.mov",
                "ide": "IntelliJ capture slot", "colab": "Colab capture slot", "jupyter": "Jupyter capture slot",
                "blender": f"Blender slot — add a .blend or clips/{self.p['scene_id']}.mp4",
-               "facecam": f"Face-cam slot — record recordings/{self.p['scene_id']}.mov in OBS"}.get(kind, kind)
+               "facecam": f"Face-cam slot — record recordings/{self.p['scene_id']}.mov in OBS",
+               "webgl": f"WebGL scene — uv sync --extra webgl (Playwright) or show recording/webgl/{self.p['scene_id']}.html in OBS",
+               "shader": "GPU shader scene — needs an OpenGL 3.3 context (ModernGL)"}.get(kind, kind)
         frame = DashedRect(FW - 2.4, self.top + FH / 2 - 1.2).move_to([0, (self.top - FH / 2) / 2, 0])
         lab = txt(msg, 28, T.SOFT, T.BODY).move_to(frame)
         self.play(Create(frame), FadeIn(lab), run_time=0.8)
@@ -1223,7 +1225,7 @@ def DashedRect(w, h):
 TEMPLATES = {"title": TitleScene, "agenda": AgendaScene, "concept": ConceptScene, "dsa": DSAScene, "code": CodeScene,
              "terminal": TerminalScene, "ide": IDEScene, "colab": NotebookScene, "jupyter": NotebookScene,
              "recap": RecapScene, "quiz": QuizScene, "outro": OutroScene, "broll": CardScene, "capture": CardScene,
-             "blender": CardScene, "facecam": CardScene}
+             "blender": CardScene, "facecam": CardScene, "webgl": CardScene, "shader": CardScene}
 
 
 def render(p: dict) -> Path:
@@ -1238,6 +1240,9 @@ def render(p: dict) -> Path:
     config.verbosity = "ERROR"
     config.progress_bar = "none"
     config.write_to_movie = True
+    if p.get("renderer") == "opengl":           # Manim CE OpenGL renderer (GPU); render.py retries on Cairo if it fails
+        config.renderer = "opengl"
+        config.preview = False
     scene = TEMPLATES[p["type"]](p)
     scene.render()
     produced = Path(scene.renderer.file_writer.movie_file_path)

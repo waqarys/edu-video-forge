@@ -76,6 +76,9 @@ def build_job(lesson, scene, cfg, dur: float, W: int, H: int, fps: int) -> dict:
               "vram_gb": float(bc.get("vram_gb") or 0), "metal": platform.system() == "Darwin",
               "data": d.get("params") or {}, "title": d.get("text") or scene.title,
               "brand": {"accent": T.TEAL, "ink": T.INK, "text": T.TEXT, "monogram": T.MONOGRAM}}
+    if d.get("objects") or d.get("shot") or d.get("lighting") or d.get("script") == "concept3d":
+        from .blender_presets import rig
+        params["rig"] = rig(d, T.TEAL)          # camera + lighting presets + objects, resolved here (testable)
     files: dict[str, Path] = {"_common.py": HERE / "_common.py"}
     if d.get("blend"):
         blend = lesson.dir / d["blend"]
@@ -145,11 +148,11 @@ def frames_to_mp4(frames: Path, fps: int, out: Path) -> Path:
 
 
 # ------------------------------------------------------------------------------------------------ local
-def render_local(job: dict, jobdir: Path, timeout: float = 6 * 3600) -> Path:
+def render_local(job: dict, jobdir: Path, timeout: float = 6 * 3600, params_override: dict | None = None) -> Path:
     bl = binary()
     if not bl:
         raise RuntimeError("Blender not installed locally")
-    stage_job(job, jobdir)
+    stage_job(job, jobdir, params_override)
     jd = jobdir.resolve()
     r = run(blender_args(job, bl, jd), cwd=jd, timeout=timeout, env={**os.environ, "PATH": ENV["PATH"], "PWD": str(jd)})
     for line in (r.stdout or "").splitlines():
@@ -290,7 +293,15 @@ def render(lesson, scene, cfg, dur: float, out_dir: Path, W: int, H: int, fps: i
             LOG.warning("%s: Blender not installed; using placeholder card", scene.id)
             return None
         LOG.info("%s: blender local %dx%d %d frames (%s)", scene.id, W, H, p["frames"], p["engine"])
-        frames = render_local(job, jobdir)
+        try:
+            frames = render_local(job, jobdir)
+        except Exception as e:
+            if str(p.get("device", "auto")).upper() == "CPU":
+                raise
+            # GPU out of memory / driver hiccup on the 4 GB laptop: same job on the CPU instead of failing the lesson
+            LOG.warning("%s: Blender GPU render failed (%s); retrying on CPU", scene.id, str(e)[:200])
+            shutil.rmtree(jobdir, ignore_errors=True)
+            frames = render_local(job, jobdir, params_override={"device": "CPU"})
     frames_to_mp4(frames, fps, out)
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)
