@@ -1,0 +1,24 @@
+# Demo series for the YPP-safe, human-in-the-loop workflow (docs/YPP_SAFETY.md, docs/HUMAN_IN_THE_LOOP.md):
+# mixed visual engines (Manim, Manim OpenGL, WebGL, ModernGL shader, Blender), an OBS human hook, Study -> Revise ->
+# Practice, worksheets, a paced release schedule and 1-2 Shorts per video kept out of the playlist.
+id: class3-science
+title: "Class 3 Science: Earth, Sky and Sound"
+target: youtube
+voice: tts
+spoken_language: en        # YPP mascot rule: Mithu the Parrot only for hi/mr; English series use Bella the Bunny
+mascot: bella
+grade: "Class 3"
+board: "ICSE/CBSE"
+tags: [class 3 science, icse science, cbse science, science for kids]
+brand: classic
+release:
+  schedule:                # 3-5 long videos a week, never same-day bursts (evf course ypp checks this)
+    solar-system: 2027-01-04
+    sound-waves: 2027-01-06
+modules:
+  - id: m01-earth-and-sky
+    title: "Earth and Sky"
+    lessons: [solar-system]
+  - id: m02-sound
+    title: "Sound"
+    lessons: [sound-waves]

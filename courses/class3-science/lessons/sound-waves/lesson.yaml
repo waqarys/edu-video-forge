@@ -1,0 +1,51 @@
+id: sound-waves
+title: "How Sound Travels: Vibrations and Waves"
+summary: "Class 3 science: sound is made by vibrations and travels as waves; see two sound sources make a wave pattern."
+keyword: how sound travels
+tags: [sound, vibrations, waves]
+hook: "Can you hear sound in space?"
+worksheet: https://example.com/worksheets/sound-waves.pdf
+thumbnail: {text: "Can You Hear Space?", highlight: "Space"}
+scenes:
+  - type: title
+    title: "How Sound Travels"
+    subtitle: "Vibrations and waves"
+    narration:
+      - "Can you hear sound in space? Let's find out."
+
+  - type: concept
+    title: "Sound is a vibration"
+    bullets:
+      - "A drum skin shakes back and forth"
+      - "It pushes the air next to it"
+      - "The push travels to your ear"
+    narration:
+      - "When you hit a drum, its skin shakes back and forth very fast. That shaking is called a vibration."
+      - "The vibration pushes the air, and the push travels all the way to your ear."
+
+  - type: shader           # ModernGL GPU shader: two sources, interference pattern
+    title: "Two sounds, one pattern"
+    preset: interference
+    params: {sources: [[-0.3, 0.0], [0.3, 0.0]], wavelength: 0.08, speed: 0.5}
+    narration:
+      - "Here are two speakers making waves at the same time."
+      - "Where the waves meet, they can add up and get louder, or cancel out and get quiet."
+
+  - type: recap
+    title: "Recap"
+    points: ["Sound is made by vibrations", "Sound needs air, water or solids to travel", "No air in space: no sound"]
+    narration:
+      - "Sound is a vibration that travels through air, water and solids. Space has no air, so there is no sound!"
+
+  - type: quiz
+    title: "Quick quiz"
+    question: "What makes sound?"
+    options: ["Light", "Vibrations", "Colours", "Shadows"]
+    answer: 1
+    narration:
+      - "Pause and pick an answer. The answer is B, vibrations."
+
+  - type: outro
+    title: "See you next time"
+    narration:
+      - "Try the worksheet linked below, and see you in the next lesson!"

@@ -69,6 +69,36 @@ blender:
     engine: ""                 # optional override on the Mac, e.g. CYCLES (Metal)
     connect_timeout: 5
     keep_remote: false         # leave job folders on the Mac (handy for debugging)
+visuals:
+  manim_renderer: cairo        # cairo | opengl | auto  (opengl/auto = Manim CE OpenGL renderer on the GPU, Cairo fallback;
+                               #  a scene can say renderer: opengl). Set video.fps: 60 for the smoothest GPU scenes.
+  shader:
+    supersample: 1             # 2 = 2x2 SSAA (crisper lines; 4x the GPU work, fine on the RTX 3050 at 1080p)
+  webgl:
+    gpu: auto                  # auto (D3D11 on Windows, Metal on macOS) | software (SwiftShader: CI / no GPU)
+    three_url: ""              # empty = unpkg three@0.170.0; point at a vendored three.module.js for offline renders
+    addons_url: ""
+mixer:                         # visual-variety mixer (evf mix, YPP audit, CapCut retention markers)
+  interrupt_min_s: 45          # pattern interrupt every 45-90 s (engine switch, face PiP, 3D, screen capture)
+  interrupt_max_s: 90
+  max_same_engine_run: 4
+  min_engines: 2
+ypp:                           # YouTube Partner Program safety audit (docs/YPP_SAFETY.md); runs in evf review / evf ypp
+  enabled: true
+  gate: warn                   # warn | strict  (strict: YPP errors block evf package)
+  require_human: flagship      # always | flagship | never  (error when required and no human presence)
+  max_uploads_per_week: 5      # long videos per ISO week (lesson publish_at / course release.schedule)
+  max_uploads_per_day: 2
+  max_shorts_per_flagship: 2   # Shorts never go in a course playlist
+  flagship_minutes: [15, 60]   # Complete Chapter / Full Course / Sample Paper
+  min_chapters: 3
+  min_chapters_flagship: 5
+  near_duplicate: 0.6          # script word-3-gram overlap with a sibling lesson: error at/above
+  similar_script: 0.4          # warn at/above
+  mascots:                     # mascot -> spoken languages it may appear in (lesson/course spoken_language)
+    mithu: [hi, mr]            # Mithu the Parrot: Hindi and Marathi series only
+    bella: [en]                # Bella the Bunny: English series
+    bella the bunny: [en]
 targets:
   youtube:
     pacing: skim

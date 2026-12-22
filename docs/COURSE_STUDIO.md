@@ -27,10 +27,14 @@ All commands: `uv run edu-video-forge <cmd>` (or `evf <cmd>`, or `python -m edu_
 | `voice <lesson> [--provider elevenlabs\|kokoro\|edge\|sapi\|say\|espeak]` | TTS / own-voice ingest / camera ingest / pickups → one clip per line |
 | `visuals <lesson> [--only s05] [--force] [--blender-backend local\|remote\|auto]` | Renders scenes (parallel, cached per scene) |
 | `render <lesson> [--encoder auto\|h264_nvenc\|software ...]` | Music bed + SFX + ducking, cross-fades, watermark, NVENC/x264 encode, SRT |
-| `review <lesson> [--approve]` | Loudness, black frames, length, failed runs, placeholders, Udemy compliance, contact frames |
-| `package <lesson>` | Thumbnail, YouTube title/description/tags/chapters, CapCut folder, EDL, FCPXML, OBS collection |
+| `review <lesson> [--approve]` | Loudness, black frames, length, failed runs, placeholders, Udemy compliance, contact frames, **YPP audit** |
+| `ypp <lesson> [--signoff NOTE] [--json]` | YPP safety audit (human presence, variety, teaching depth, audio, pacing, Shorts, packaging, mascots) → `export/YPP.md`; exit 1 on errors ([YPP_SAFETY.md](YPP_SAFETY.md)) |
+| `mix <lesson>` | Visual-variety report: engine timeline, flat stretches, pattern interrupts to add ([VISUAL_ENGINES.md](VISUAL_ENGINES.md)) |
+| `engines` | Manim Cairo/OpenGL, ModernGL shaders, WebGL (Playwright), Blender on this machine + hardware notes |
+| `package <lesson>` | Thumbnail, YouTube title/description/tags/chapters, CapCut folder + retention markers, EDL, FCPXML, OBS collection (human-in-the-loop presets), reach pack (`reach.md`) |
 | `all <lesson>` | Everything above (idempotent: re-runs only what changed) |
 | `course build <course> [--export-only]` | Every specced lesson + YouTube playlist manifest + Udemy curriculum CSV/MD + quizzes CSV + code zips |
+| `course ypp <course> [--json]` | YPP audit of every lesson + series checks (upload bursts, Shorts ratio, repeated scene structure) → `_course_export/YPP_COURSE.md` |
 
 Common flags on lesson commands: `--quality 720p|1080p|1440p|4k`, `--codec h264|hevc`, `--brand`, `--terminal-style
 auto|bash|zsh|powershell|wt|cmd`, `--voice-mode tts|own|camera`, `--no-music`, `--workers N`.
@@ -57,7 +61,7 @@ Config cascade: `studio.yaml` ← target profile ← course `defaults:` ← less
 | type | What you get |
 |---|---|
 | `title` | Logo pop, kinetic title, accent rule, lower third (presenter · handle from the brand profile) |
-| `blender` | Any `.blend` rendered headless, a builder script (bundled `logo_sting` = 3D brand logo opener), or a dropped-in clip; locally (EEVEE / Cycles OptiX-CUDA) or on the Mac ([REMOTE_BLENDER.md](REMOTE_BLENDER.md)) |
+| `blender` | Any `.blend` rendered headless, a builder script (bundled `logo_sting` = 3D brand logo opener, `concept3d` = primitives + labels from `objects:` with `shot:` camera and `lighting:` presets), or a dropped-in clip; locally (EEVEE / Cycles OptiX-CUDA, CPU retry on GPU failure) or on the Mac ([REMOTE_BLENDER.md](REMOTE_BLENDER.md)) |
 | `agenda` | "What we'll cover": numbered items land on their narration line |
 | `concept` | Bullets, LaTeX formula card, callout, flow diagram or image |
 | `dsa` | Animated array (pointers, HashMap panel), linked list, tree, graph (BFS), DP table; step DSL or `algorithm: two_sum_hashmap \| bfs \| fib_dp` |
@@ -67,6 +71,9 @@ Config cascade: `studio.yaml` ← target profile ← course `defaults:` ← less
 | `colab` / `jupyter` | Notebook cells executed for real; Colab or Anaconda/Jupyter chrome |
 | `capture` (or `ide`/`colab`/`jupyter`/`terminal` with `captures/<scene>.mkv`) | Your OBS recording, trimmed/fitted, `zoom:` keyframes or `auto_zoom`, cursor ring (applied after zoom), framed on brand |
 | `broll` | Tech-news card or your footage/images with Ken Burns + headline lower third |
+| `webgl` | Three.js scene (`preset: orbit \| molecule \| surface \| bars \| vectors \| custom`), captured frame-exact with Playwright; also written to `recording/webgl/<scene>.html` for the OBS "Live WebGL + Face PiP" scene ([VISUAL_ENGINES.md](VISUAL_ENGINES.md)) |
+| `shader` | ModernGL GLSL fragment shader on the GPU (`preset: interference \| field \| mandelbrot \| surface` or `glsl:`) |
+| any Manim scene + `renderer: opengl` | Manim CE OpenGL renderer (GPU), Cairo fallback |
 | `recap`, `quiz`, `outro`, `facecam` | Checklist; 4-option quiz with countdown (exported to Udemy CSV); subscribe/next/Udemy end cards; full-frame camera |
 
 Windows note: OBS on Windows records `.mkv` by default; `.mkv`, `.mp4`, `.mov` are all accepted.

@@ -10,7 +10,7 @@ import re
 
 from .spec import Lesson
 
-MIN_SCENE = {"title": 5.0, "outro": 8.0, "agenda": 4.0, "quiz": 8.0, "broll": 4.0}
+MIN_SCENE = {"title": 5.0, "outro": 8.0, "agenda": 4.0, "quiz": 8.0, "broll": 4.0, "webgl": 6.0, "shader": 6.0}
 WPS = {"tts": 2.55, "own": 2.45, "camera": 2.45}   # words/sec estimate before audio exists
 
 

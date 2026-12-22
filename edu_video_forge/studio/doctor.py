@@ -178,6 +178,15 @@ def check(blender_gpu: bool = False, remote: bool = False, cfg: dict | None = No
             rows.append((name, "OK" if path else "WARN", path or hint))
     elif mac:
         rows.append(("OBS Studio", "OK" if Path("/Applications/OBS.app").exists() else "WARN", "brew install --cask obs"))
+    # visual engines (Manim Cairo/OpenGL, ModernGL shaders, WebGL capture)
+    try:
+        from .visuals.engines import ENGINES, probe
+        for name in ("manim", "manim-gl", "shader", "webgl"):
+            st = probe()[name]
+            rows.append((f"engine {name}", "OK" if st["ok"] else ("MISSING" if name == "manim" else "WARN"),
+                         st["detail"] + ("" if st["ok"] else f" -> {ENGINES[name]['install']}")))
+    except Exception as e:
+        rows.append(("visual engines", "WARN", f"probe failed: {e}"))
     # remote Blender (Mac Studio over SSH)
     if cfg is None:
         from .config import base_config, resolve

@@ -57,9 +57,42 @@ def current_plan(ctx: Ctx) -> dict:
     return pl
 
 
+def siblings(ctx: Ctx) -> list:
+    """The other specced lessons of the course (YPP cross-checks: near-duplicate scripts, template repeats, pacing)."""
+    from .spec import load_lesson
+    c = ctx.lesson.course
+    if not c:
+        return []
+    out = []
+    for m, d in c.lesson_dirs():
+        if (d / "lesson.yaml").exists() and d.resolve() != ctx.lesson.dir.resolve():
+            try:
+                out.append(load_lesson(d, c, m.id))
+            except Exception as e:                     # a broken sibling spec must not block this lesson
+                LOG.warning("ypp: skipping sibling %s (%s)", d.name, e)
+    return out
+
+
+def live_webgl_pages(ctx: Ctx, plan: dict) -> list[Path]:
+    """Write the lesson's Three.js pages to recording/webgl/ so OBS can drive them live before anything renders."""
+    from .visuals import webgl
+    from .visuals.render import brand_colors
+    out = []
+    for sc in ctx.lesson.scenes:
+        if sc.type != "webgl":
+            continue
+        dur = next((s["duration"] for s in plan["scenes"] if s["id"] == sc.id), 10.0)
+        try:
+            out.append(webgl.write_page(ctx.lesson, sc, ctx.cfg, ctx.lesson.dir / "recording" / "webgl", dur, brand_colors()))
+        except Exception as e:
+            LOG.warning("%s: webgl page not written (%s)", sc.id, e)
+    return out
+
+
 def prep(ctx: Ctx) -> dict:
-    """Validate spec, run the lesson's code for real, write recording script + teleprompter + OBS collection."""
-    from .package import obs
+    """Validate spec, run the lesson's code for real, write recording script + teleprompter + human hooks + live WebGL
+    pages + OBS collection."""
+    from .package import hooks, obs
     from .visuals.codeexec import scene_exec
     from .voice import sheet
     pl = current_plan(ctx)
@@ -71,9 +104,12 @@ def prep(ctx: Ctx) -> dict:
     write_json(ctx.work / "exec.json", ex)
     rec = ctx.lesson.dir / "recording"
     info = sheet.write(ctx.lesson, pl, rec)
+    hooks.write(ctx.lesson, pl, rec, ctx.cfg)
+    pages = live_webgl_pages(ctx, pl)
     shutil.copytree(rec, ctx.work / "recording", dirs_exist_ok=True)
     obs.write(rec / "obs-scene-collection.json", rec / "teleprompter.txt", rec / "teleprompter.html",
-              ctx.cfg["video"]["width"], ctx.cfg["video"]["height"], cam=ctx.cfg.get("camera"))
+              ctx.cfg["video"]["width"], ctx.cfg["video"]["height"], cam=ctx.cfg.get("camera"),
+              webgl_page=pages[0] if pages else None)
     LOG.info("prep: %d scenes, %d lines, est. %.1f min; recording script %s", len(ctx.lesson.scenes),
              len(ctx.lesson.lines), pl["total"] / 60, info["script"])
     return {"plan": pl, "exec": ex}
@@ -129,8 +165,21 @@ def contact_frames(ctx: Ctx, video: Path, n_per: int = 1) -> list[Path]:
     return out
 
 
+def ypp_audit(ctx: Ctx, rev: dict | None = None, plan: dict | None = None) -> dict:
+    """YouTube Partner Program safety audit (review/ypp.py) -> export/ypp.json + YPP.md."""
+    from .review import ypp
+    from .voice import stage
+    pl = plan or read_json(ctx.work / "plan.json") or current_plan(ctx)
+    rev = rev if rev is not None else (read_json(ctx.export / "review.json") or {})
+    yr = ypp.audit(ctx.lesson, ctx.cfg, pl, stage.load(ctx.work), rev, siblings(ctx), ctx.work,
+                   read_json(ctx.work / "visuals" / "index.json"))
+    ypp.write(yr, ctx.export)
+    LOG.info("ypp: %s (score %d, gate %s, %d items)", yr["status"].upper(), yr["score"], yr["gate"], len(yr["items"]))
+    return yr
+
+
 def review(ctx: Ctx, approve: bool = False) -> dict:
-    from .review import checks
+    from .review import checks, ypp
     from .voice import sheet, stage
     pl = read_json(ctx.work / "plan.json") or current_plan(ctx)
     r = read_json(ctx.work / "render.json") or {}
@@ -138,6 +187,9 @@ def review(ctx: Ctx, approve: bool = False) -> dict:
     rev = checks.run_checks(ctx.lesson, ctx.cfg, pl, stage.load(ctx.work), read_json(ctx.work / "exec.json", {}),
                             video, ctx.export / f"{ctx.lesson.slug}.srt")
     frames = contact_frames(ctx, video) if video and video.exists() else []
+    if (ctx.cfg.get("ypp") or {}).get("enabled", True):
+        yr = ypp_audit(ctx, rev, pl)
+        ypp.merge_into_review(rev, yr)
     if approve:
         if rev["status"] == "fail":
             raise SystemExit("review has errors; fix them before approving")
@@ -153,7 +205,7 @@ def review(ctx: Ctx, approve: bool = False) -> dict:
 
 
 def package(ctx: Ctx, force: bool = False) -> Path:
-    from .package import edit, metadata
+    from .package import edit, metadata, reach
     from .visuals import stills
     rev = read_json(ctx.export / "review.json") or review(ctx)
     if rev["status"] == "fail" and not force:
@@ -176,6 +228,7 @@ def package(ctx: Ctx, force: bool = False) -> Path:
                      th.get("kicker") or (ctx.lesson.course.title.split(":")[0] if ctx.lesson.course else ctx.cfg["channel"].get("name", "").replace("_", " ")),
                      th.get("highlight"), frame)
     edit.build(ctx.lesson, ctx.cfg, pl, vis, {"stems": {k: Path(v) for k, v in r["stems"].items()}}, chs, ctx.export, ctx.work)
+    reach.write(ctx.lesson, pl, chs, ctx.cfg, ctx.export, siblings(ctx))
     LOG.info("package: %s", ctx.export)
     return ctx.export
 

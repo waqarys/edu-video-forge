@@ -1,11 +1,11 @@
 [project]
 name = "edu-video-forge"
-version = "0.3.0"
+version = "0.4.0"
 description = "Generate professional educational videos from scripts with TTS, Manim, diagrams, and more; plus a course studio for YouTube playlists and Udemy courses (Windows-first)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "manim>=0.18.0",
+    "manim>=0.19.0",          # Manim Community; OpenGL renderer + moderngl come with it
     "edge-tts>=6.1.0",
     "moviepy>=1.0.3",
     "pydub>=0.25.1",
@@ -34,6 +34,10 @@ cuda = [
 ]
 # Cross-platform cursor logger for screen captures (scripts/cursor_logger.py)
 capture = ["pynput>=1.7"]
+# GPU visual engines: ModernGL shaders (also used by Manim's OpenGL renderer)
+opengl = ["moderngl>=5.10"]
+# Three.js / WebGL scenes captured headless in Chromium (then: uv run playwright install chromium)
+webgl = ["playwright>=1.47"]
 
 [project.scripts]
 edu-video-forge = "edu_video_forge.__main__:main"

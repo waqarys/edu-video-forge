@@ -9,6 +9,10 @@ export/<lesson>/
   edit/<slug>.edl                          DaVinci Resolve / Premiere timeline (CMX 3600; media = edit/capcut/)
   edit/<slug>.fcpxml                       Final Cut Pro (Mac) timeline; also imports into DaVinci Resolve
   edit/obs/edu-video-forge.json            OBS scene collection for this machine (Windows: dshow/WASAPI sources)
+                                           incl. Human Hook / PiP Webcam + Canvas / Live WebGL / Split-Screen / Outro CTA
+  edit/capcut/markers.csv|.srt RETENTION.md  retention cues (hook, chapters, pattern interrupts, quiz countdowns, CTA)
+  edit/capcut/export_presets.json          YouTube 1080p30/60, 4K, Shorts 9:16
+  edit/retention.json                      the same plan, machine-readable
   edit/README.txt                          which file to open in which editor
   recording/                               recording script, teleprompter.txt / .html
 """
@@ -22,7 +26,7 @@ import soundfile as sf
 
 from ..render.captions import cues
 from ..util import write_json
-from . import edl, fcpxml, obs
+from . import edl, fcpxml, obs, retention
 
 SR = 48000
 
@@ -63,15 +67,19 @@ def build(lesson, cfg, plan, visuals, mix: dict, chapters, export: Path, work: P
     (ed / f"{lesson.slug}.fcpxml").write_text(fcpxml.build(lesson.title, fps, W, H, plan, files, stems, cues(plan), chapters),
                                              encoding="utf-8")
     rec = work / "recording"
+    pages = sorted((lesson.dir / "recording" / "webgl").glob("*.html")) if (lesson.dir / "recording" / "webgl").exists() else []
     obs.write(ed / "obs" / "edu-video-forge.json", lesson.dir / "recording" / "teleprompter.txt",
-              lesson.dir / "recording" / "teleprompter.html", W, H, cam=cfg.get("camera"))
+              lesson.dir / "recording" / "teleprompter.html", W, H, cam=cfg.get("camera"),
+              canvas_file=(export / f"{lesson.slug}.mp4").resolve(), webgl_page=pages[0] if pages else None)
+    retention.write(lesson, plan, chapters, ed, cfg, visuals)
     (ed / "README.txt").write_text(
         "Finish or re-cut this lesson by hand:\n"
         "  CapCut (Windows/Mac)   capcut/ folder: see capcut/README.txt\n"
         f"  DaVinci Resolve        File > Import > Timeline > {lesson.slug}.edl (media: capcut/). Or import the .fcpxml\n"
         "                         to also get captions and chapter markers.\n"
         f"  Final Cut Pro (Mac)    File > Import > XML > {lesson.slug}.fcpxml\n"
-        "  OBS Studio             Scene Collection > Import > obs/edu-video-forge.json, then pick camera/mic/display once.\n",
+        "  OBS Studio             Scene Collection > Import > obs/edu-video-forge.json, then pick camera/mic/display once.\n"
+        "Retention pass (10 min): capcut/RETENTION.md + import capcut/markers.srt as a cue track.\n",
         encoding="utf-8")
     if rec.exists():
         shutil.copytree(rec, export / "recording", dirs_exist_ok=True)
