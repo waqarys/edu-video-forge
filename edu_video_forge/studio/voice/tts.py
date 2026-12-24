@@ -27,6 +27,18 @@ from ..util import LOG, run, which
 SR = 48000
 
 
+def apply_pronunciation(text: str, table: dict | None) -> str:
+    """Replace course glossary keys (BPE, GPT-2, LoRA) before TTS. Longer keys win, so GPT-2 is not split."""
+    if not table:
+        return text
+    for key in sorted(table, key=len, reverse=True):
+        spoken = str(table[key]).strip()
+        if not spoken:
+            continue
+        text = re.sub(rf"(?<!\w){re.escape(str(key))}(?!\w)", spoken, text)
+    return text
+
+
 def speakable(text: str) -> str:
     """Make code-ish narration pronounceable: O(n²) -> 'order n squared', != -> 'not equal', etc."""
     t = text

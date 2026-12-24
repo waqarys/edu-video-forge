@@ -33,6 +33,17 @@ def approved_work(tmp_path, name="w"):
     return w
 
 
+def test_pronunciation_map_satisfies_acronym_check(make_course, tmp_path):
+    lesson = good_lesson("alpha")
+    lesson["scenes"] = [dict(s) for s in lesson["scenes"]]
+    lesson["scenes"][2] = {**lesson["scenes"][2], "narration": ["BPE splits a word into pieces the GPT can store."]}
+    c, ls, cfg = make_course({"one": lesson}, files=files_for("one"))
+    bare = ypp.audit(ls["one"], cfg, work=approved_work(tmp_path))
+    assert "ypp_pronounce" in codes(bare)
+    covered = ypp.audit(ls["one"], {**cfg, "pronunciation": {"BPE": "B P E", "GPT": "G P T"}}, work=approved_work(tmp_path, "w2"))
+    assert "ypp_pronounce" not in codes(covered)
+
+
 def test_varied_human_lesson_passes(make_course, tmp_path):
     c, ls, cfg = make_course({"one": good_lesson("alpha")}, files=files_for("one"))
     r = ypp.audit(ls["one"], cfg, work=approved_work(tmp_path))

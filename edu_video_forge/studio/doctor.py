@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 from . import gpu
+from .config import ROOT
 from .util import ENV, which
 
 
@@ -169,8 +170,12 @@ def check(blender_gpu: bool = False, remote: bool = False, cfg: dict | None = No
     kd = kokoro_dir()
     rows.append(("kokoro models", "OK" if (kd / "kokoro-v1.0.onnx").exists() else "WARN",
                  str(kd) if (kd / "kokoro-v1.0.onnx").exists() else "scripts/fetch_models.ps1 (or .sh)"))
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        rows.append(("dotenv", "WARN", "no .env — copy .env.example to .env (own-voice courses can leave ElevenLabs blank)"))
     el = bool(os.environ.get("ELEVENLABS_API_KEY")) and bool(os.environ.get("ELEVENLABS_VOICE_ID"))
-    rows.append(("elevenlabs", "OK" if el else "WARN", "cloned voice ready" if el else "set ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID in .env"))
+    rows.append(("elevenlabs", "OK" if el else "WARN", "cloned voice ready" if el else
+                 "optional for voice: own. For the ElevenLabs clone, set ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID in .env"))
     llm = [k for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "OPENROUTER_API_KEY") if os.environ.get(k)]
     rows.append(("llm (write)", "OK" if llm else "WARN", ", ".join(llm) or "set ANTHROPIC_API_KEY (or OPENAI/OPENROUTER) or use --provider ollama/offline"))
     if win:

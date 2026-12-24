@@ -185,12 +185,14 @@ def check_teaching(lesson, c, signals, add, siblings, flagship: bool):
 ACRONYM = re.compile(r"\b[A-Z]{2,}[A-Za-z0-9]*\b")
 
 
-def check_audio(lesson, c, signals, add, man: dict | None, review: dict | None, work: Path | None):
+def check_audio(lesson, c, signals, add, man: dict | None, review: dict | None, work: Path | None,
+                cfg: dict | None = None):
     tts_lines = [l for l in lesson.lines if l.voice == "tts"]
     lines = (man or {}).get("lines", {})
     placeholders = [k for k, v in lines.items() if v.get("placeholder")]
     approved = bool(work and (work / "approved.json").exists())
-    need_say = sorted({m for l in tts_lines if not l.say for m in ACRONYM.findall(l.text)})
+    spoken = {str(k) for k in ((cfg or {}).get("pronunciation") or {})}
+    need_say = sorted({m for l in tts_lines if not l.say for m in ACRONYM.findall(l.text) if m not in spoken})
     signals["audio"] = {"tts_lines": len(tts_lines), "placeholders": len(placeholders), "approved": approved,
                         "acronyms_without_say": need_say[:20]}
     if not lesson.lines:
@@ -325,7 +327,7 @@ def audit(lesson, cfg: dict | None = None, plan: dict | None = None, man: dict |
     check_human(lesson, c, signals, add, work, flagship)
     check_visual(lesson, c, signals, add, segs, siblings)
     check_teaching(lesson, c, signals, add, siblings, flagship)
-    check_audio(lesson, c, signals, add, man, review, work)
+    check_audio(lesson, c, signals, add, man, review, work, cfg)
     check_pacing(lesson, c, signals, add, siblings)
     check_shorts(lesson, c, signals, add, flagship)
     check_package(lesson, c, signals, add, plan, segs, siblings, flagship)

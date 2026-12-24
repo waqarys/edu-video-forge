@@ -24,6 +24,7 @@ def generate_video(
     work_dir: str | Path | None = None,
     bg_music: str | Path | None = None,
     add_chapters: bool = True,
+    rate: str | None = None,
 ) -> Path:
     """Generate a complete educational video from a script."""
     script_path = Path(script_path)
@@ -45,14 +46,14 @@ def generate_video(
         console.print(f"[bold]Scene {i+1}/{len(scenes)}[/bold]: {scene_type}")
         audio_path = work_dir / f"scene_{i:03d}.mp3"
         srt_path = work_dir / f"scene_{i:03d}.srt"
-        asyncio.run(_generate_tts(scene.get("narration", ""), voice, audio_path, srt_path))
+        asyncio.run(_generate_tts(scene.get("narration", ""), voice, audio_path, srt_path, rate))
         audio_files.append(audio_path)
 
         duration = _get_audio_duration(audio_path)
         scene["duration"] = duration
 
-        # Chapter title: first 60 chars of narration or type
-        title = (scene.get("narration", "") or scene_type).strip()[:60]
+        # Chapter title prefers the on-screen title, then the spoken line.
+        title = (scene.get("title") or scene.get("narration") or scene_type).strip()[:60]
         chapter_info.append((current_time, title or f"Scene {i+1}"))
 
         clip_path = work_dir / f"scene_{i:03d}.mp4"
@@ -91,10 +92,10 @@ def generate_video(
     return output_path
 
 
-async def _generate_tts(text: str, voice: str, audio_path: Path, srt_path: Path):
+async def _generate_tts(text: str, voice: str, audio_path: Path, srt_path: Path, rate: str | None = None):
     if not text.strip():
         text = " "
-    communicate = edge_tts.Communicate(text, voice)
+    communicate = edge_tts.Communicate(text, voice, rate=rate or "+0%")
     submaker = edge_tts.SubMaker()
     with open(audio_path, "wb") as f:
         async for chunk in communicate.stream():
@@ -118,49 +119,103 @@ def _get_audio_duration(path: Path) -> float:
         return 5.0
 
 
+def _run_ffmpeg(args: list[str]) -> None:
+    try:
+        subprocess.run(args, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        err = (exc.stderr or str(exc))[-2000:]
+        raise RuntimeError(err) from exc
+
+
 def _compose_video(videos: List[Path], audios: List[Path], output: Path, work_dir: Path):
-    """Proper multi-scene composition: mux each video+audio then concat."""
+    """Mux each scene to its narration, then join scenes with a short fade."""
     muxed = []
     for i, (v, a) in enumerate(zip(videos, audios)):
+        if not v.exists() or v.stat().st_size < 1000:
+            raise RuntimeError(f"Scene video missing or empty: {v}")
         muxed_path = work_dir / f"muxed_{i:03d}.mp4"
-        # Mux video with its matching audio, trim/pad to audio length
-        subprocess.run([
+        # Hold the last frame so a short animation stays up for the whole narration.
+        _run_ffmpeg([
             "ffmpeg", "-y",
             "-i", str(v),
             "-i", str(a),
-            "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-            "-c:a", "aac", "-b:a", "192k",
+            "-filter_complex", "[0:v]tpad=stop_mode=clone:stop_duration=600,format=yuv420p[v]",
+            "-map", "[v]",
+            "-map", "1:a:0",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             "-shortest",
-            str(muxed_path)
-        ], check=True, capture_output=True)
+            str(muxed_path),
+        ])
         muxed.append(muxed_path)
 
-    concat_file = work_dir / "concat.txt"
-    with open(concat_file, "w") as f:
-        for m in muxed:
-            f.write(f"file '{m.resolve()}'\n")
+    _join_with_transitions(muxed, output, fade=0.35)
 
-    subprocess.run([
+
+def _join_with_transitions(clips: List[Path], output: Path, fade: float = 0.35) -> None:
+    """Crossfade scene clips. Falls back to a hard cut if a clip is too short."""
+    if len(clips) == 1:
+        clips[0].replace(output)
+        return
+    durations = [_get_audio_duration(clip) for clip in clips]
+    if any(duration <= fade + 0.2 for duration in durations):
+        _concat_copy(clips, output)
+        return
+
+    transitions = ["fade", "smoothleft", "fade", "wipeleft"]
+    args = ["ffmpeg", "-y"]
+    for clip in clips:
+        args.extend(["-i", str(clip)])
+    filters = []
+    last = len(clips) - 1
+    for index in range(1, len(clips)):
+        video_in = "[0:v]" if index == 1 else f"[v{index - 1}]"
+        audio_in = "[0:a]" if index == 1 else f"[a{index - 1}]"
+        video_out = "[vout]" if index == last else f"[v{index}]"
+        audio_out = "[aout]" if index == last else f"[a{index}]"
+        offset = sum(durations[:index]) - index * fade
+        transition = transitions[(index - 1) % len(transitions)]
+        filters.append(
+            f"{video_in}[{index}:v]xfade=transition={transition}:duration={fade:.3f}:offset={offset:.3f}{video_out}"
+        )
+        filters.append(f"{audio_in}[{index}:a]acrossfade=d={fade:.3f}{audio_out}")
+    args.extend([
+        "-filter_complex", ";".join(filters),
+        "-map", "[vout]", "-map", "[aout]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        str(output),
+    ])
+    _run_ffmpeg(args)
+
+
+def _concat_copy(clips: List[Path], output: Path) -> None:
+    concat_file = output.parent / "concat.txt"
+    with open(concat_file, "w", encoding="utf-8") as handle:
+        for clip in clips:
+            handle.write(f"file '{clip.resolve().as_posix()}'\n")
+    _run_ffmpeg([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-c", "copy", str(output)
-    ], check=True, capture_output=True)
+        "-c", "copy", str(output),
+    ])
 
 
 def _mix_bg_music(video: Path, music: Path, output: Path):
-    """Mix low-volume background music under the narration."""
-    subprocess.run([
+    """Mix a looping low-volume bed under the narration."""
+    _run_ffmpeg([
         "ffmpeg", "-y",
         "-i", str(video),
-        "-i", str(music),
+        "-stream_loop", "-1", "-i", str(music),
         "-filter_complex",
-        "[1:a]volume=0.15[a1];[0:a][a1]amix=inputs=2:duration=first:dropout_transition=2[a]",
+        "[1:a]volume=0.12,aformat=sample_rates=48000:channel_layouts=stereo[a1];"
+        "[0:a][a1]amix=inputs=2:duration=first:dropout_transition=2[a]",
         "-map", "0:v",
         "-map", "[a]",
         "-c:v", "copy",
-        "-c:a", "aac",
-        "-shortest",
-        str(output)
-    ], check=True, capture_output=True)
+        "-c:a", "aac", "-b:a", "192k",
+        str(output),
+    ])
 
 
 def _add_chapters(video: Path, chapters: List[Tuple[float, str]], total_duration: float, output: Path):

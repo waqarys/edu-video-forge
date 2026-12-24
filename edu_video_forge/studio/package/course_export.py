@@ -10,6 +10,18 @@ from pathlib import Path
 from ..util import fmt_ts, read_json, write_json
 
 
+def youtube_lesson_ids(course) -> set[str] | None:
+    """Lessons that belong on the YouTube playlist when the course also has a Udemy cut.
+
+    `companion.lessons` in course.yaml is that list. None means every specced lesson (single-target courses).
+    Shorts are never added here; they stay out of the playlist.
+    """
+    raw = ((course.meta or {}).get("companion") or {}).get("lessons")
+    if not raw:
+        return None
+    return {str(x) for x in raw}
+
+
 def build(course, lessons: list, cfg: dict, out: Path) -> dict:
     """lessons: [(module, lesson, work_dir)] in course order (lessons without renders are listed as 'planned')."""
     out.mkdir(parents=True, exist_ok=True)
@@ -47,14 +59,24 @@ def build(course, lessons: list, cfg: dict, out: Path) -> dict:
                          "seconds": round(secs, 1), "video_file": mp4.name if mp4 else "",
                          "status": "rendered" if mp4 else ("specced" if lesson else "planned"),
                          "resources": ";".join(res), "description": (lesson.meta.get("summary", "") if lesson else "")})
-            if lesson:
+            keep_yt = youtube_lesson_ids(course)
+            if lesson and (keep_yt is None or lid in keep_yt):
                 playlist.append({"position": len(playlist) + 1, "lesson": lid, "module": mod.title,
                                  "title": (yt or {}).get("title", lesson.title), "file": str(mp4) if mp4 else None,
                                  "duration": round(secs, 1), "thumbnail": str(export / "thumbnail.jpg") if mp4 else None,
                                  "description_file": str(export / "youtube.md") if mp4 else None,
                                  "tags": (yt or {}).get("tags", [])})
+    comp = (course.meta or {}).get("companion") or {}
     write_json(out / "youtube_playlist.json", {"playlist": course.title, "description": course.meta.get("subtitle", ""),
-                                               "privacy": "private", "items": playlist})
+                                               "privacy": "private", "target": comp.get("target", course.target),
+                                               "items": playlist})
+    if comp:
+        cut = [f"# YouTube cut — {course.title}", "",
+               "Udemy uses every lecture. This playlist is the skim cut only.",
+               "Keep each video inside 4–18 minutes. Release at most 5 long videos a week and 2 a day.",
+               "Shorts stay out of this playlist (1–2 per long video, each linking the full lecture).", ""]
+        cut += [f"* {item['position']}. {item['title']} (`{item['lesson']}`)" for item in playlist] or ["* no lessons marked yet"]
+        (out / "youtube_cut.md").write_text("\n".join(cut) + "\n", encoding="utf-8")
     _csv(out / "udemy_curriculum.csv", rows)
     if quizzes:
         _csv(out / "udemy_quizzes.csv", quizzes)

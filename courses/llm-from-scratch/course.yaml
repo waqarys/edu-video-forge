@@ -1,28 +1,67 @@
 id: llm-from-scratch
-title: "Build an LLM from Scratch: The Practical Guide"
-subtitle: "Tokenizer to GPT to instruction-tuned assistant, in plain PyTorch"
-target: udemy            # in-depth lectures, Udemy compliant (1080p, 48 kHz, 2-20 min lectures, promo, sections)
-voice: own               # Waqar's own narration from the generated recording script (TTS placeholders until recorded)
+title: "Build Your First LLM"
+subtitle: "Words, attention, a MiniGPT you train, then fine-tune and ship"
+# Hasan Degismez, Leanpub. Draft lessons from your own notes. Do not read the PDF into the narration.
+source: "C:/working/books/Books/Technical/Leanpub/FirstLLM.pdf"
+author: "Hasan Degismez"
+target: udemy
+voice: own
 language: python
-level: intermediate
+level: beginner
+spoken_language: en
 udemy_url: ""
 promo_lesson: promo
-tags: [llm, gpt, pytorch, transformers, attention, deep learning, generative ai]
-# Source material: Waqar's own notes/repo for his version of the course (pass with `forge write --source`).
+# YouTube skim cut. Udemy keeps every lecture. Shorts never go in this list.
+companion:
+  target: youtube
+  lessons:
+    - promo
+    - 01-01-what-is-ai
+    - 01-03-attention
+    - 03-02-tokenizer
+    - 03-04-attention-from-scratch
+    - 03-05-minigpt
+    - 03-06-training
+    - 04-01-fine-tuning
+    - 04-03-applications
+    - 05-02-deployment
+tags: [llm, gpt, pytorch, transformers, attention, tokenization, fine-tuning]
+# Dates for lessons that already have a spec. Add the rest when you spec them.
+# At most 5 long videos a week, at most 2 on the same day.
+release:
+  schedule:
+    promo: 2027-01-05
+    03-02-tokenizer: 2027-01-12
 defaults:
   voice: {kokoro_voice: am_michael}
+  ypp:
+    gate: strict
+  pronunciation:
+    BPE: "B P E"
+    GPT: "G P T"
+    GPT-2: "G P T two"
+    LoRA: "LOR uh"
+    RAG: "rag"
+    API: "A P I"
+    SFT: "S F T"
+    LLM: "L L M"
+    LLMs: "L L M s"
+    MiniGPT: "mini G P T"
 modules:
   - title: "Welcome"
     lessons: [promo]
-  - title: "Working with text: tokens and embeddings"
-    lessons: [01-01-tokenization]
-  - title: "Attention, step by step"
-    lessons: [02-01-self-attention]
-  - title: "A GPT model in PyTorch"
-    lessons: []
-  - title: "Pretraining on unlabeled text"
-    lessons: []
-  - title: "Fine-tuning for classification"
-    lessons: []
-  - title: "Instruction fine-tuning"
-    lessons: []
+  - title: "Part I — Foundations"
+    description: "What a language model is, words as vectors, attention, and the transformer block."
+    lessons: [01-01-what-is-ai, 01-02-words-as-vectors, 01-03-attention, 01-04-transformer]
+  - title: "Part II — Python essentials"
+    description: "Enough Python, NumPy, and PyTorch to build the model."
+    lessons: [02-01-first-python, 02-02-numpy-pytorch]
+  - title: "Part III — Build your first LLM"
+    description: "Data, tokenizer, embeddings, attention, the MiniGPT, and training."
+    lessons: [03-01-preparing-data, 03-02-tokenizer, 03-03-embeddings, 03-04-attention-from-scratch, 03-05-minigpt, 03-06-training]
+  - title: "Part IV — Make it useful"
+    description: "Supervised fine-tuning and LoRA, prompting, and a small application."
+    lessons: [04-01-fine-tuning, 04-02-prompting, 04-03-applications]
+  - title: "Part V — Share it"
+    description: "Packaging, an API, and a first deployment."
+    lessons: [05-01-production, 05-02-deployment, 05-03-whats-next]

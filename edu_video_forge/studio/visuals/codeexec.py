@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,13 +62,42 @@ def lang_of(path: str, default: str = "text") -> str:
     return EXT_LANG.get(Path(path).suffix, default)
 
 
+# Prep runs the lesson's commands for real. A full pretrain (many epochs, or thousands of steps) does not
+# belong there: the default budget is a smoke run. Longer work is a screen capture of a run you already finished.
+_LONG_EPOCH = re.compile(r"--epochs?(?:=|\s+)\d+|num_train_epochs\b|n_epochs\b", re.I)
+_LONG_STEPS = re.compile(r"--steps?(?:=|\s+)(\d+)", re.I)
+SMOKE_STEPS = 200
+MAX_AUTO_TIMEOUT = 600
+
+
+def long_run_reason(cmd: str) -> str | None:
+    """Why this command must not run inside prep, or None when it is a short smoke."""
+    if _LONG_EPOCH.search(cmd):
+        return ("full epoch training is not run inside prep. Use a short smoke (--steps 60) or record the finished "
+                "run as captures/<scene>.mkv. Set allow_long_run: true only when you intend to wait.")
+    m = _LONG_STEPS.search(cmd)
+    if m and int(m.group(1)) > SMOKE_STEPS:
+        return (f"{m.group(1)} steps is past the {SMOKE_STEPS}-step smoke limit. Use --steps 60, or record the "
+                "finished run as captures/<scene>.mkv.")
+    return None
+
+
+def bounded_timeout(spec: dict, default: int) -> int:
+    """Per-command timeout. Without allow_long_run the cap is 10 minutes, enough for a tiny smoke."""
+    raw = int(spec.get("timeout") or default)
+    if spec.get("allow_long_run"):
+        return max(1, raw)
+    return max(1, min(raw, MAX_AUTO_TIMEOUT))
+
+
 def _folder_hash(folder: Path) -> str:
     if not folder.exists():
         return "none"
     return sha(*[(str(p.relative_to(folder)), p) for p in sorted(folder.rglob("*")) if p.is_file()])
 
 
-def run_commands(cmds: list, folder: Path, timeout: int = 90, style: str | None = None) -> list[dict]:
+def run_commands(cmds: list, folder: Path, timeout: int = 90, style: str | None = None,
+                 allow_long_run: bool = False) -> list[dict]:
     style = resolve_style(style)
     out = []
     with tempfile.TemporaryDirectory() as d:
@@ -80,6 +110,12 @@ def run_commands(cmds: list, folder: Path, timeout: int = 90, style: str | None 
             spec = c if isinstance(c, dict) else {"run": c}
             cmd = spec["run"]
             show = spec.get("show", cmd)
+            spec_allow = bool(spec.get("allow_long_run", allow_long_run))
+            if not spec_allow and (reason := long_run_reason(cmd)):
+                out.append({"cmd": show, "output": "Skipped: " + reason, "code": 0,
+                            "simulated": True, "skipped_long_run": True})
+                continue
+            cmd_timeout = bounded_timeout({**spec, "allow_long_run": spec_allow}, timeout)
             tool = cmd.split()[0]
             if not which(tool) and spec.get("expected_output") is None:
                 out.append({"cmd": show, "output": not_found(tool, style), "code": 127 if style not in WINDOWS_STYLES else 1,
@@ -89,7 +125,7 @@ def run_commands(cmds: list, folder: Path, timeout: int = 90, style: str | None 
                 out.append({"cmd": show, "output": spec["expected_output"], "code": 0, "simulated": True})
                 continue
             try:
-                r = subprocess.run(shell_argv(cmd), cwd=wd, capture_output=True, text=True, timeout=timeout, env=ENV,
+                r = subprocess.run(shell_argv(cmd), cwd=wd, capture_output=True, text=True, timeout=cmd_timeout, env=ENV,
                                    encoding="utf-8", errors="replace")
                 txt = (r.stdout + r.stderr).rstrip("\n")
                 out.append({"cmd": show, "output": txt, "code": r.returncode})
@@ -98,7 +134,8 @@ def run_commands(cmds: list, folder: Path, timeout: int = 90, style: str | None 
     return out
 
 
-def run_cells(cells: list[str], folder: Path, python: str | None = None) -> list[dict]:
+def run_cells(cells: list[str], folder: Path, python: str | None = None, timeout: int = 180,
+              allow_long_run: bool = False) -> list[dict]:
     """Execute notebook cells in one interpreter (state carries over); capture each cell's stdout/stderr."""
     mark = "\x1e<<CELL>>\x1e"
     prog = "import sys, io, contextlib, traceback\nG={}\n"
@@ -110,8 +147,10 @@ def run_cells(cells: list[str], folder: Path, python: str | None = None) -> list
     with tempfile.TemporaryDirectory() as d:
         wd = Path(d) / "w"
         shutil.copytree(folder, wd) if folder.exists() else wd.mkdir()
-        r = subprocess.run([python or sys.executable, "-c", prog], cwd=wd, capture_output=True, text=True, timeout=180,
-                           encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        cell_timeout = bounded_timeout({"timeout": timeout, "allow_long_run": allow_long_run}, 180)
+        r = subprocess.run([python or sys.executable, "-c", prog], cwd=wd, capture_output=True, text=True,
+                           timeout=cell_timeout, encoding="utf-8", errors="replace",
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     parts = r.stdout.split(mark)
     return [{"code": c, "output": (parts[i] if i < len(parts) else r.stderr).rstrip("\n")} for i, c in enumerate(cells)]
 
@@ -126,8 +165,11 @@ def scene_exec(lesson, scene, cache_dir: Path, style: str | None = None) -> dict
     style = resolve_style(d.get("style") or style)
     folder = lesson.dir / d.get("cwd", "code")
     t = scene.type
+    allow = bool(d.get("allow_long_run"))
+    base_timeout = int(d.get("timeout") or (180 if t in ("colab", "jupyter") else 90))
     if t == "terminal":
-        payload = {"commands": d.get("commands") or [], "style": style}
+        payload = {"commands": d.get("commands") or [], "style": style, "timeout": base_timeout,
+                   "allow_long_run": allow}
     elif t == "ide":
         f = d.get("file") or (lesson.meta.get("code") or {}).get("main")
         if not f:
@@ -135,10 +177,10 @@ def scene_exec(lesson, scene, cache_dir: Path, style: str | None = None) -> dict
         folder = (lesson.dir / f).parent
         run = d.get("run") or RUNNERS.get(lang_of(f), (lambda x: f"type {x}") if IS_WIN else (lambda x: f"cat {x}"))(Path(f).name)
         payload = {"commands": [{"run": run, **({"expected_output": d["expected_output"]} if "expected_output" in d else {})}],
-                   "style": style}
+                   "style": style, "timeout": base_timeout, "allow_long_run": allow}
     elif t in ("colab", "jupyter"):
         cells = d.get("cells") or (notebook_cells(lesson.dir / d["notebook"]) if d.get("notebook") else [])
-        payload = {"cells": cells}
+        payload = {"cells": cells, "timeout": base_timeout, "allow_long_run": allow}
     else:
         return {}
     key = sha(t, payload, _folder_hash(folder), os.name)
@@ -146,9 +188,11 @@ def scene_exec(lesson, scene, cache_dir: Path, style: str | None = None) -> dict
     if cf.exists():
         return json.loads(cf.read_text(encoding="utf-8"))
     if "commands" in payload:
-        res = {"commands": run_commands(payload["commands"], folder, style=style), "style": style}
+        res = {"commands": run_commands(payload["commands"], folder, timeout=payload.get("timeout", 90), style=style,
+                                        allow_long_run=bool(payload.get("allow_long_run"))), "style": style}
     else:
-        res = {"cells": run_cells(payload["cells"], folder)}
+        res = {"cells": run_cells(payload["cells"], folder, timeout=int(payload.get("timeout") or 180),
+                                  allow_long_run=bool(payload.get("allow_long_run")))}
     cache_dir.mkdir(parents=True, exist_ok=True)
     cf.write_text(json.dumps(res, indent=1), encoding="utf-8")
     for c in res.get("commands", []):

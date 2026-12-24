@@ -51,7 +51,9 @@ def run_checks(lesson, cfg: dict, plan: dict, man: dict, exec_results: dict, vid
             add("error", "empty_line", f"{lid} audio is empty", line=lid)
     for sid, res in exec_results.items():
         for c in res.get("commands", []):
-            if c.get("simulated"):
+            if c.get("skipped_long_run"):
+                add("warn", "long_run_skipped", f"{sid}: `{c['cmd']}` was not executed. {c['output']}", scene=sid)
+            elif c.get("simulated"):
                 add("warn", "simulated_run", f"{sid}: `{c['cmd']}` shown from expected_output (tool missing here)", scene=sid)
             elif c.get("code", 0) not in (0,) and not c.get("expect_fail"):
                 add("error", "run_failed", f"{sid}: `{c['cmd']}` exited {c['code']}: {c['output'][-200:]}", scene=sid)

@@ -44,7 +44,13 @@ def new_course(cid: str, title: str, target: str, voice: str, toc: Path | None =
             ids.append(lid)
             ld = d / "lessons" / lid
             ld.mkdir(parents=True, exist_ok=True)
-            (ld / "outline.md").write_text(f"# {l}\n\n- TODO: key points (used by `edu-video-forge write`)\n", encoding="utf-8")
+            (ld / "outline.md").write_text(
+                f"# {l}\n\n"
+                "- One idea, in your own words\n"
+                "- A short code demo that finishes in under a minute\n"
+                "- One failure mode or edge case\n"
+                "- A quiz with four real options\n",
+                encoding="utf-8")
         doc["modules"].append({"id": f"m{i:02d}-{slugify(m['title'])[:30]}", "title": m["title"], "lessons": ids})
     d.mkdir(parents=True, exist_ok=True)
     (d / "course.yaml").write_text(yaml.safe_dump({k: v for k, v in doc.items() if v is not None}, sort_keys=False, allow_unicode=True),

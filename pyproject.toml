@@ -13,6 +13,7 @@ dependencies = [
     "typer>=0.9.0",
     "markdown>=3.5",
     "pyyaml>=6.0",
+    "pypdf>=5.0",            # `evf write --source book.pdf` (chapter pages, not the whole file)
     # course studio (edu_video_forge/studio)
     "numpy>=1.26",
     "pillow>=10",

@@ -9,7 +9,7 @@ from edu_video_forge.studio.render.captions import MAX_CHARS, chunks, cues
 from edu_video_forge.studio.scaffold import parse_toc
 from edu_video_forge.studio.spec import load_course, load_lesson
 from edu_video_forge.studio.visuals.capture import piecewise, smooth_keys
-from edu_video_forge.studio.visuals.codeexec import run_cells, run_commands
+from edu_video_forge.studio.visuals.codeexec import long_run_reason, run_cells, run_commands
 from edu_video_forge.studio.visuals.manim_scenes import generate_steps, layered_layout
 from edu_video_forge.studio.voice import align, tts
 
@@ -47,6 +47,23 @@ def test_captions_chunk_and_cover_lines():
     assert all(a["end"] <= b["start"] + 1e-6 for a, b in zip(cs, cs[1:]))
 
 
+def test_long_training_is_skipped_and_smoke_is_not():
+    assert long_run_reason("python train.py --steps 60") is None
+    assert long_run_reason("python train.py --epochs 15")
+    assert "5000" in long_run_reason("python train.py --steps 5000")
+    skipped = run_commands(["python train.py --epochs 15"], Path("."))
+    assert skipped[0]["skipped_long_run"] and skipped[0]["code"] == 0
+
+
+def test_command_timeout_is_honored(tmp_path):
+    from edu_video_forge.studio.util import which
+    tool = next((n for n in ("python", "python3") if which(n)), None)
+    assert tool, "need python on PATH to check the command timeout"
+    (tmp_path / "sleep_once.py").write_text("import time\ntime.sleep(3)\n", encoding="utf-8")
+    r = run_commands([{"run": f"{tool} sleep_once.py", "timeout": 1}], tmp_path)
+    assert r[0]["code"] == 124, r[0]
+
+
 def test_real_execution_terminal_and_cells(tmp_path):
     (tmp_path / "hello.py").write_text("print('hi', 6*7)")
     r = run_commands(["python3 hello.py", {"run": "definitely-not-a-tool --x", "expected_output": "ok"}], tmp_path)
@@ -67,6 +84,51 @@ def test_speakable_and_alignment_helpers():
 def test_zoom_expression_is_piecewise():
     e = piecewise(smooth_keys([{"t": 2, "z": 2.0, "x": 0.3, "y": 0.6}]), "z")
     assert e.startswith("if(lt(t,") and "2.0" in e
+
+
+def test_pronunciation_and_offline_scaffold_and_youtube_cut(tmp_path):
+    import yaml
+    from edu_video_forge.studio.package.course_export import youtube_lesson_ids
+    from edu_video_forge.studio.voice.tts import apply_pronunciation
+    from edu_video_forge.studio.write.llm import offline, parse_pages
+
+    assert apply_pronunciation("Train a GPT-2 with BPE.", {"GPT-2": "G P T two", "BPE": "B P E"}) == "Train a G P T two with B P E."
+    assert parse_pages("8-10,12", 20) == [8, 9, 10, 12]
+    assert parse_pages("5-3", 10) == [3, 4, 5]
+
+    shapes = set()
+    for title in ["Alpha lecture", "Beta lecture", "Gamma lecture", "Delta lecture", "Epsilon lecture"]:
+        doc = yaml.safe_load(offline("- A causal mask stops the future\n- Run a one minute demo\n", title, "udemy"))
+        files = doc.pop("files", None)
+        d = tmp_path / title
+        d.mkdir()
+        (d / "lesson.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+        lesson = load_lesson(d)
+        types = [s.type for s in lesson.scenes]
+        shapes.add(tuple(types))
+        assert types[0] == "title" and "quiz" in types and "recap" in types
+        assert any(t in ("code", "terminal", "jupyter") for t in types)
+        assert sum(t == "concept" for t in types) == 1
+        if files:
+            assert "demo.py" in files
+    assert len(shapes) == 3
+
+    course = load_course(ROOT / "courses/llm-from-scratch")
+    assert course.meta["source"].endswith("FirstLLM.pdf")
+    yt = youtube_lesson_ids(course)
+    assert "03-02-tokenizer" in yt and "01-02-words-as-vectors" not in yt
+    cfg = resolve(base_config(), course.target, course.defaults, {}, None)
+    assert cfg["ypp"]["gate"] == "strict"
+    assert cfg["pronunciation"]["LoRA"] == "LOR uh"
+    promo = load_lesson(course.dir / "lessons/promo", course)
+    tok = load_lesson(course.dir / "lessons/03-02-tokenizer", course)
+    assert tok.voice == "own" and any(s.type == "terminal" for s in tok.scenes)
+    part = next(m for m in course.modules if tok.id in m.lessons)
+    course_export.build(course, [(course.modules[0], promo, None), (part, tok, None)], cfg, tmp_path / "export")
+    playlist = json.loads((tmp_path / "export" / "youtube_playlist.json").read_text(encoding="utf-8"))
+    assert [i["lesson"] for i in playlist["items"]] == ["promo", "03-02-tokenizer"]
+    assert "01-01-what-is-ai" in (tmp_path / "export" / "udemy_curriculum.csv").read_text(encoding="utf-8")
+    assert (tmp_path / "export" / "youtube_cut.md").exists()
 
 
 def test_toc_parse():

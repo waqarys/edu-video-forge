@@ -3,24 +3,33 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, Any
+import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
 
 def render_scene(scene: Dict[str, Any], output: Path, theme: str = "chalkboard", quality: str = "medium", work_dir: Path = None):
     scene_type = scene.get("type", "chalkboard")
-    if scene_type == "chalkboard":
+    bound = {
+        "hook": "HookScene",
+        "slides": "SlideScene",
+        "ide": "IdeScene",
+        "code": "IdeScene",
+        "diff": "DiffScene",
+        "class-diagram": "ClassScene",
+        "uml": "ClassScene",
+        "diagram": "FlowScene",
+        "architecture": "FlowScene",
+    }
+    if scene_type in bound:
+        _render_bound(scene, output, quality, bound[scene_type])
+    elif scene_type == "chalkboard":
         _render_chalkboard(scene, output, theme, quality)
     elif scene_type == "whiteboard":
         _render_whiteboard(scene, output, theme, quality)
-    elif scene_type == "code":
-        _render_code(scene, output, theme, quality)
-    elif scene_type == "slides":
-        _render_slides(scene, output, theme, quality)
-    elif scene_type == "diagram" or scene_type == "architecture":
-        _render_diagram(scene, output, theme, quality)
     elif scene_type == "sequence":
         _render_sequence(scene, output, theme, quality)
     elif scene_type == "metrics" or scene_type == "chart":
@@ -29,16 +38,12 @@ def render_scene(scene: Dict[str, Any], output: Path, theme: str = "chalkboard",
         _render_mermaid(scene, output, theme, quality, work_dir)
     elif scene_type == "terminal":
         _render_terminal(scene, output, theme, quality)
-    elif scene_type == "diff":
-        _render_diff(scene, output, theme, quality)
-    elif scene_type == "class-diagram" or scene_type == "uml":
-        _render_class_diagram(scene, output, theme, quality)
     elif scene_type == "webgl":
         _render_webgl(scene, output, work_dir)
     elif scene_type == "manim":
         _render_manim(scene, output, quality)
     else:
-        _render_slides(scene, output, theme, quality)  # professional fallback
+        _render_bound(scene, output, quality, "SlideScene")
 
 
 def _render_chalkboard(scene: Dict, output: Path, theme: str, quality: str):
@@ -391,30 +396,65 @@ def _render_manim(scene: Dict, output: Path, quality: str):
     _run_manim(code, output, quality)
 
 
+def _render_bound(scene: Dict, output: Path, quality: str, class_name: str):
+    """Render a payload-driven scene. The driver defines the Scene subclass itself.
+
+    Manim only picks classes defined in the file it is given, so the renderer
+    function is called from a local subclass. The lesson text stays in JSON.
+    """
+    payload = {
+        "type": scene.get("type"),
+        "title": scene.get("title") or "",
+        "kicker": scene.get("kicker") or "",
+        "file": scene.get("file") or "Main.java",
+        "language": scene.get("language") or "java",
+        "content": scene.get("content") or "",
+        "duration": float(scene.get("duration") or 0),
+    }
+    payload_path = output.with_suffix(".payload.json")
+    payload_path.parent.mkdir(parents=True, exist_ok=True)
+    payload_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    forge_root = str(Path(__file__).resolve().parents[1])
+    code = f"""
+import json, os, sys
+from pathlib import Path
+sys.path.insert(0, {forge_root!r})
+os.environ["EDU_FORGE_PAYLOAD"] = {str(payload_path.resolve())!r}
+from manim import Scene
+from edu_video_forge.scenes_manim import RENDERERS
+
+class {class_name}(Scene):
+    def construct(self):
+        payload = json.loads(Path(os.environ["EDU_FORGE_PAYLOAD"]).read_text(encoding="utf-8"))
+        RENDERERS[{class_name!r}](self, payload)
+"""
+    _run_manim(code, output, quality)
+
+
 def _run_manim(code: str, output: Path, quality: str, max_retries: int = 2):
     """Run Manim with simple retry on failure."""
     qflag = {"low": "-ql", "medium": "-qm", "high": "-qh"}.get(quality, "-qm")
     for attempt in range(max_retries + 1):
         with tempfile.TemporaryDirectory() as tmp:
             py_file = Path(tmp) / "scene.py"
-            py_file.write_text(code)
+            py_file.write_text(code, encoding="utf-8")
             try:
-                result = subprocess.run(
-                    ["manim", qflag, "--disable_caching", str(py_file), "-o", str(output.stem)],
+                subprocess.run(
+                    [sys.executable, "-m", "manim", qflag, "--disable_caching", str(py_file), "-o", str(output.stem)],
                     cwd=tmp, check=True, capture_output=True, text=True
                 )
                 media = list(Path(tmp).rglob("*.mp4"))
                 if media:
                     shutil.move(str(media[0]), str(output))  # works across filesystems (/tmp vs project)
                     return
+                raise RuntimeError("Manim finished without an mp4")
             except subprocess.CalledProcessError as e:
-                print(f"Manim attempt {attempt+1} failed: {e.stderr[:300] if e.stderr else e}")
+                err = (e.stderr or str(e))[-1500:]
+                print(f"Manim attempt {attempt+1} failed: {err}")
                 if attempt == max_retries:
-                    print("All retries exhausted. Creating placeholder.")
-                    output.touch()
-                else:
-                    time.sleep(1)  # brief pause before retry
-            except Exception as e:
-                print(f"Unexpected error: {e}")
-                output.touch()
-                return
+                    raise RuntimeError(err) from e
+                time.sleep(1)
+            except Exception:
+                if attempt == max_retries:
+                    raise
+                time.sleep(1)

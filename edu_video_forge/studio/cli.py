@@ -96,7 +96,8 @@ def main(argv=None) -> int:
     w.add_argument("lesson_id")
     w.add_argument("--title")
     w.add_argument("--outline", type=Path, help="outline markdown (default lessons/<id>/outline.md)")
-    w.add_argument("--source", type=Path, help="book chapter / notes / notebook / repo folder")
+    w.add_argument("--source", type=Path, help="book chapter / notes / notebook / repo folder (default: course.yaml source:)")
+    w.add_argument("--pages", help="PDF page range when --source is a PDF, e.g. 108-137 or 93-107,139-153")
     w.add_argument("--provider", choices=["anthropic", "openai", "openrouter", "ollama", "offline"], dest="llm_provider")
     w.add_argument("--model")
     w.add_argument("--dry-run", action="store_true", help="print the prompt only")
@@ -185,8 +186,11 @@ def main(argv=None) -> int:
         cfg = resolve(base_config(), course.target, course.defaults, {}, None)
         ol = a.outline or (course.dir / "lessons" / a.lesson_id / "outline.md")
         outline = ol.read_text(encoding="utf-8") if ol.exists() else ""
-        print(draft(course.dir, a.lesson_id, a.title or a.lesson_id.replace("-", " ").title(), outline, a.source, cfg,
-                    a.llm_provider, a.model, a.dry_run))
+        source = a.source
+        if source is None and course.meta.get("source"):
+            source = Path(str(course.meta["source"]))
+        print(draft(course.dir, a.lesson_id, a.title or a.lesson_id.replace("-", " ").title(), outline, source, cfg,
+                    a.llm_provider, a.model, a.dry_run, pages=a.pages))
         return 0
     if a.cmd == "course":
         return course_ypp(a) if a.sub == "ypp" else course_build(a)

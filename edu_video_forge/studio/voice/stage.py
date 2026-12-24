@@ -40,7 +40,7 @@ def run(lesson, cfg, work: Path, cache: Path, provider: str | None = None) -> di
             if engine is None:
                 engine = tts.make(cfg, provider)
                 man["provider"] = engine.id
-            text = tts.speakable(l.say or l.text)
+            text = tts.speakable(l.say or tts.apply_pronunciation(l.text, cfg.get("pronunciation")))
             key = sha(engine.id, text)
             c = cache / f"{key}.wav"
             if not c.exists():

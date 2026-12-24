@@ -21,7 +21,7 @@ All commands: `uv run edu-video-forge <cmd>` (or `evf <cmd>`, or `python -m edu_
 | `doctor [--remote] [--blender-gpu]` | GPU/CUDA (nvidia-smi), NVENC test encode, Blender (+ Cycles GPU backends), MiKTeX/TeX, OBS, CapCut, Resolve, IntelliJ, Anaconda, JDK, Kokoro/whisper devices, fonts, keys, remote Mac |
 | `brands` | Lists brand profiles in `brands/` |
 | `new-course <id> --title ... [--target udemy] [--voice own] [--toc toc.md] [--brand classic]` | Scaffolds `courses/<id>/course.yaml` + lesson folders with `outline.md` |
-| `write <course> <lesson-id> [--source book/ or repo/] [--provider anthropic\|openai\|openrouter\|ollama\|offline]` | LLM-drafts `lesson.yaml` (+ code) from the outline and your own material |
+| `write <course> <lesson-id> [--source book.pdf] [--pages 108-137] [--provider ...\|offline]` | Drafts `lesson.yaml` from the outline and a source you own. PDFs use `pypdf` (or `pdftotext`). `--pages` keeps one chapter under the 60k character cap. Default source is `source:` in `course.yaml`. `offline` builds a mixed scene scaffold (concept, code or terminal, quiz), not a stack of TODO slides |
 | `plan <lesson>` | Prints the timeline (scenes, starts, beats) |
 | `prep <lesson>` | Validates, **runs the lesson's code for real**, writes recording script, teleprompter, OBS collection |
 | `voice <lesson> [--provider elevenlabs\|kokoro\|edge\|sapi\|say\|espeak]` | TTS / own-voice ingest / camera ingest / pickups → one clip per line |
@@ -33,7 +33,7 @@ All commands: `uv run edu-video-forge <cmd>` (or `evf <cmd>`, or `python -m edu_
 | `engines` | Manim Cairo/OpenGL, ModernGL shaders, WebGL (Playwright), Blender on this machine + hardware notes |
 | `package <lesson>` | Thumbnail, YouTube title/description/tags/chapters, CapCut folder + retention markers, EDL, FCPXML, OBS collection (human-in-the-loop presets), reach pack (`reach.md`) |
 | `all <lesson>` | Everything above (idempotent: re-runs only what changed) |
-| `course build <course> [--export-only]` | Every specced lesson + YouTube playlist manifest + Udemy curriculum CSV/MD + quizzes CSV + code zips |
+| `course build <course> [--export-only]` | Every specced lesson + YouTube playlist manifest + Udemy curriculum CSV/MD + quizzes CSV + code zips. If `companion.lessons` is set, `youtube_playlist.json` and `youtube_cut.md` list only that skim cut |
 | `course ypp <course> [--json]` | YPP audit of every lesson + series checks (upload bursts, Shorts ratio, repeated scene structure) → `_course_export/YPP_COURSE.md` |
 
 Common flags on lesson commands: `--quality 720p|1080p|1440p|4k`, `--codec h264|hevc`, `--brand`, `--terminal-style
@@ -54,7 +54,16 @@ courses/<course>/lessons/<id>/
 
 `target: youtube` = skim (4–18 min guidance). `target: udemy` = in-depth: 1080p, 48 kHz, −16 LUFS, 2–20 min
 lectures, promo lesson, sections from modules, resources + quizzes exported, readiness checks (≥ 30 min, ≥ 5 lectures).
+One course has one render target. A Udemy course that also publishes a shorter YouTube playlist sets
+`companion: {target: youtube, lessons: [promo, 01-03-attention, ...]}`. Shorts never go in that playlist.
 Config cascade: `studio.yaml` ← target profile ← course `defaults:` ← lesson `config:` ← CLI.
+
+`defaults.pronunciation` is a word map (`BPE: "B P E"`) applied to TTS lines that have no `say:`.
+`defaults.ypp.gate: strict` blocks packaging while a YPP audit still has errors.
+
+Terminal, IDE, and notebook scenes accept `timeout:` (seconds). Without `allow_long_run: true` the cap is
+10 minutes, and a command with `--epochs` or `--steps` above 200 is skipped. Put a finished long train in
+`captures/<scene>.mkv` instead of inside `prep`.
 
 ### Scene types
 
@@ -66,7 +75,7 @@ Config cascade: `studio.yaml` ← target profile ← course `defaults:` ← less
 | `concept` | Bullets, LaTeX formula card, callout, flow diagram or image |
 | `dsa` | Animated array (pointers, HashMap panel), linked list, tree, graph (BFS), DP table; step DSL or `algorithm: two_sum_hashmap \| bfs \| fib_dp` |
 | `code` | Syntax-highlighted typing, per-line focus ranges, scrolling window, notes |
-| `terminal` | Real commands run in a sandbox copy of `code/`; true output typed out. `style: powershell \| wt \| cmd \| bash \| zsh` (default `auto` = PowerShell on Windows) |
+| `terminal` | Real commands run in a sandbox copy of `code/`; true output typed out. `style: powershell \| wt \| cmd \| bash \| zsh` (default `auto` = PowerShell on Windows). `timeout:` per scene; epoch-scale commands are skipped unless `allow_long_run: true` |
 | `ide` | IntelliJ-style window: project tree, editor, cursor clicks Run, Run window with real output |
 | `colab` / `jupyter` | Notebook cells executed for real; Colab or Anaconda/Jupyter chrome |
 | `capture` (or `ide`/`colab`/`jupyter`/`terminal` with `captures/<scene>.mkv`) | Your OBS recording, trimmed/fitted, `zoom:` keyframes or `auto_zoom`, cursor ring (applied after zoom), framed on brand |

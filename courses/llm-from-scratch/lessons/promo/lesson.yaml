@@ -1,26 +1,33 @@
 id: promo
-title: "Build an LLM from Scratch — course promo"
-summary: "What you'll build, who it's for, and how the course works."
-voice: camera            # Udemy promo: Waqar on camera (OBS), full-face and picture-in-picture over visuals
+title: "Build Your First LLM — course promo"
+summary: "What you will build, who it is for, and how the lectures work."
+voice: camera
+publish_at: 2027-01-05
+hook: "You will build a small language model with your own hands."
+thumbnail: {text: "Build Your First LLM", highlight: "First"}
 scenes:
   - type: facecam
     title: "Hi, I'm Waqar"
     narration:
       - "Hi, I'm Waqar from The Practical Guide."
-      - "In this course you will build a GPT style language model from scratch, line by line, in PyTorch."
+      - "In this course you build a small GPT-style model from scratch, in PyTorch."
   - type: agenda
     title: "What you'll build"
     camera: pip
-    items: ["A byte-pair tokenizer", "Self-attention from first principles", "A full GPT model", "Pretraining and fine-tuning"]
+    items:
+      - "A tokenizer you can explain"
+      - "Attention and a transformer block"
+      - "A MiniGPT you train on your own text"
+      - "Fine-tuning, a tiny app, and a way to ship it"
     narration:
       - "Here is what you will build."
-      - "A byte pair tokenizer."
-      - "Self attention, from first principles."
-      - "A complete GPT model."
-      - "And you will pretrain and fine tune it yourself."
+      - "A tokenizer you can explain, not just call."
+      - "Attention, then a full transformer block."
+      - "A MiniGPT you train on text you prepared."
+      - "Then fine-tuning, a small app, and a first deployment."
   - type: outro
     title: "Enroll"
     camera: pip
-    next: "Lecture 1: tokens and embeddings"
+    next: "Lecture 1: what a language model actually is"
     narration:
       - "Every lecture runs real code you can download. See you inside."
