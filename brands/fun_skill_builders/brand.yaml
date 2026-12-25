@@ -1,0 +1,25 @@
+# Fun Skill Builders (kids channel): chalkboard green, warm chalk colours, rounded kids fonts.
+label: Fun Skill Builders
+monogram: FSB
+colors:
+  ink_deep: "#0E1A12"
+  ink: "#16261A"
+  surface: "#1E3324"
+  elevated: "#27402E"
+  line: "#3C5A45"
+  muted: "#A9B8A4"
+  soft: "#D8DCCB"
+  text: "#F4F1E1"
+  accent: "#F2C94C"
+  accent_bright: "#FFE08A"
+  accent_deep: "#C99A1E"
+  string: "#FFE08A"
+  number: "#F4F1E1"
+  name: "#F4F1E1"
+fonts: {display: Fredoka, body: Nunito, mono: Nunito}
+channel:
+  name: Fun Skill Builders
+  youtube_handle: ""
+  x_handle: ""
+  presenter: ""
+  youtube_url: ""

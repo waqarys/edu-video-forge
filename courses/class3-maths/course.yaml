@@ -1,0 +1,19 @@
+# Sample series: Class 3 Maths for Fun Skill Builders (Made for Kids).
+id: class3-maths
+title: "Class 3 Maths"
+target: youtube
+voice: tts
+spoken_language: en
+mascot: bella
+grade: "Class 3"
+board: "ICSE/CBSE"
+tags: [class 3 maths, addition with regrouping, icse maths, cbse maths, maths for kids]
+brand: fun_skill_builders
+defaults:
+  voice:
+    kokoro_voice: bf_emma      # warm British female; scratch/preview track only, Waqar's own voice replaces it
+    kokoro_speed: 0.92         # a little slower for Class 3 listeners
+modules:
+  - id: m01-addition
+    title: "Addition"
+    lessons: [addition-with-regrouping]

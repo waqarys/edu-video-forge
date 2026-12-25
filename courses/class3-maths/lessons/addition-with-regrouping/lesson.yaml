@@ -1,0 +1,144 @@
+id: addition-with-regrouping
+title: "The Laddoo Box Mystery: 2-Digit Addition with Regrouping"
+summary: "Class 3 maths: add 2-digit numbers with regrouping (carrying) through a laddoo-box story, with a handwritten notes section, a recap and a quiz."
+keyword: 2 digit addition with regrouping for class 3
+tags: [addition with carrying, regrouping, class 3 maths]
+format: lesson
+hook: "Will 47 laddoos and 38 more fit in one box of 80?"
+human:
+  hook: recordings/hook.mov        # Waqar on camera in OBS "Human Hook (full-screen, 15-30 s)"; laid into the s01 circle in CapCut
+  outro: recordings/outro.mov      # Waqar on camera in OBS "Human Outro + Worksheet CTA"; laid into the s10 circle
+  notes: recordings/notes.mkv      # OBS "Split-Screen Worked Example": handwritten notes on the writing pad + face
+worksheet: worksheets/addition-with-regrouping-worksheet.md
+thumbnail: {text: "Will They Fit?", highlight: "Fit"}
+scenes:
+  - id: s01
+    type: blender                # presenter slot: designed board clip with a clear circle for the face-cam
+    title: "Hook"
+    chapter: The laddoo box mystery
+    clips: [clips/s01.mp4]
+    narration:
+      - "Meera has forty-seven laddoos, and her friend brings thirty-eight more."
+      - "Will they all fit in one box that holds eighty? Let's find out together!"
+      - "Guess first: too many, or just enough? Keep your guess in your head."
+
+  - id: s02
+    type: title
+    title: "The Laddoo Box Mystery"
+    subtitle: "Adding 2-digit numbers with regrouping"
+    chapter: The laddoo box mystery
+
+  - id: s03
+    type: agenda
+    title: "Our maths adventure"
+    chapter: The laddoo box mystery
+    items:
+      - "Study: ones and tens"
+      - "Notes: watch it written by hand"
+      - "Revise: the carry trick"
+      - "Practice: your turn"
+    narration:
+      - "First, we study how ones and tens work together."
+      - "Then comes notes time, where you watch the sum written by hand."
+      - "After that we revise the carry trick, and finish with practice."
+
+  - id: s04
+    type: concept
+    stage: study
+    title: "Study: start with the ones"
+    chapter: Study - ones and tens
+    bullets:
+      - "47 = 4 tens and 7 ones"
+      - "38 = 3 tens and 8 ones"
+      - "Add the ones first: 7 + 8"
+    callout: "Ones go under ones, tens under tens"
+    narration:
+      - "Forty-seven is four tens and seven ones."
+      - "Thirty-eight is three tens and eight ones."
+      - "When we add, we always start with the ones. So first, seven plus eight."
+
+  - id: s05
+    type: concept
+    stage: study
+    worked_example: true
+    title: "Study: 7 + 8 makes a new ten"
+    renderer: opengl
+    chapter: Study - ones and tens
+    bullets:
+      - "7 + 8 = 15 ones"
+      - "15 ones = 1 ten and 5 ones"
+      - "Write 5 ones, carry 1 ten"
+    formula: "7 + 8 = 15"
+    narration:
+      - "Seven plus eight is fifteen."
+      - "Fifteen ones is the same as one ten and five ones."
+      - "So we write five in the ones place, and carry the one ten over to the tens."
+      - "This is called regrouping, because we regroup ten ones into one ten."
+
+  - id: s06
+    type: concept
+    stage: study
+    worked_example: true
+    title: "Study: now add the tens"
+    chapter: Study - ones and tens
+    bullets:
+      - "Tens: 4 + 3 + 1 carried = 8"
+      - "47 + 38 = 85"
+      - "85 is more than 80, so they do not fit!"
+    diagram:
+      - "7 + 8 = 15 ones"
+      - "carry 1 ten, write 5"
+      - "4 + 3 + 1 = 8 tens"
+      - "85 laddoos"
+    formula: "47 + 38 = 85"
+    narration:
+      - "Now the tens. Four tens plus three tens is seven tens, plus the one ten we carried makes eight tens."
+      - "So forty-seven plus thirty-eight is eighty-five."
+      - "Eighty-five is more than eighty, so the laddoos will not fit in one box. Meera needs two boxes!"
+
+  - id: s07
+    type: blender                # presenter slot: designed board clip with a clear circle for the face-cam
+    title: "Notes"
+    chapter: Notes - written by hand
+    clips: [clips/s07.mp4]
+    narration:
+      - "It's notes time! Watch the sum written by hand, one step at a time."
+      - "Ones first: seven plus eight is fifteen. Write five, carry one."
+      - "Then the tens: four plus three plus one is eight. The answer is eighty-five."
+
+  - id: s08
+    type: recap
+    stage: revise
+    title: "Revise: the carry trick"
+    chapter: Revise - the carry trick
+    points:
+      - "Line up ones under ones, tens under tens"
+      - "Add the ones; if it is 10 or more, carry 1 ten"
+      - "Add the tens, including the carried ten"
+    narration:
+      - "Let's revise. Line up the ones under the ones, and the tens under the tens."
+      - "Add the ones. If the answer is ten or more, carry one ten."
+      - "Then add the tens, and don't forget the ten you carried."
+      - "Say it with me: ones first, then carry, then tens."
+
+  - id: s09
+    type: quiz
+    stage: practice
+    title: "Practice: your turn"
+    chapter: Practice - your turn
+    question: "What is 56 + 27?"
+    options: ["73", "83", "713", "82"]
+    answer: 1
+    explanation: "6 + 7 = 13, write 3 carry 1. 5 + 2 + 1 = 8. So 83."
+    narration:
+      - "Practice time! What is fifty-six plus twenty-seven? Pause the video and try it."
+      - "The answer is eighty-three. Six plus seven is thirteen, so write three and carry one. Five plus two plus one is eight."
+
+  - id: s10
+    type: blender                # presenter slot: designed board clip with a clear circle for the face-cam
+    title: "See you next time"
+    chapter: Practice - your turn
+    clips: [clips/s10.mp4]
+    narration:
+      - "Now try thirty-six plus forty-eight on paper, and check it with the worksheet."
+      - "Great adding today! See you in the next maths lesson."
