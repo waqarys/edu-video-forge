@@ -26,7 +26,8 @@ class Ctx:
         return self.work / "export"
 
 
-def context(lesson_path, cli: dict | None = None, voice_mode: str | None = None, brand: str | None = None) -> Ctx:
+def context(lesson_path, cli: dict | None = None, voice_mode: str | None = None, brand: str | None = None,
+            mode: str | None = None, allow_tts: bool = False) -> Ctx:
     lesson = load_lesson(Path(lesson_path))
     if voice_mode:                          # CLI override: force every line to one mode (handy for drafts)
         for s in lesson.scenes:
@@ -41,6 +42,9 @@ def context(lesson_path, cli: dict | None = None, voice_mode: str | None = None,
     cfg = resolve(base_config(), lesson.target, course_defaults, lesson_cfg, cli)
     from .visuals import theme
     theme.apply(cfg["brand"])                # module tokens + EVF_BRAND for the Manim subprocesses
+    from . import modes
+    cfg["mode"] = modes.resolve_mode(lesson, cfg, mode)
+    cfg["allow_tts"] = modes.allow_tts(lesson, cfg, allow_tts)
     work = WORK / (lesson.course.id if lesson.course else "_single") / lesson.id
     work.mkdir(parents=True, exist_ok=True)
     return Ctx(lesson, cfg, work)
@@ -165,6 +169,19 @@ def contact_frames(ctx: Ctx, video: Path, n_per: int = 1) -> list[Path]:
     return out
 
 
+def write_provenance(ctx: Ctx, rev: dict | None = None) -> dict:
+    """Record the production mode and the human / AI pieces of this video (export/provenance.json)."""
+    from . import modes
+    from .voice import stage
+    pv = modes.provenance(ctx.lesson, ctx.cfg, ctx.work, stage.load(ctx.work))
+    ctx.export.mkdir(parents=True, exist_ok=True)
+    write_json(ctx.export / "provenance.json", pv)
+    if rev is not None:
+        rev["mode"] = pv["mode"]
+        rev["provenance"] = pv
+    return pv
+
+
 def ypp_audit(ctx: Ctx, rev: dict | None = None, plan: dict | None = None) -> dict:
     """YouTube Partner Program safety audit (review/ypp.py) -> export/ypp.json + YPP.md."""
     from .review import ypp
@@ -190,6 +207,7 @@ def review(ctx: Ctx, approve: bool = False) -> dict:
     if (ctx.cfg.get("ypp") or {}).get("enabled", True):
         yr = ypp_audit(ctx, rev, pl)
         ypp.merge_into_review(rev, yr)
+    write_provenance(ctx, rev)
     if approve:
         if rev["status"] == "fail":
             raise SystemExit("review has errors; fix them before approving")

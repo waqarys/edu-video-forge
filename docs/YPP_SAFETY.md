@@ -132,3 +132,16 @@ You do not need to delete or recreate earlier playlists. Inauthentic content is 
 application/review time; what matters is what dominates the channel then (most-viewed, newest, most watch time).
 Make new flagships pass these guardrails, unlist only episodes with genuinely broken audio, and let the new,
 richer videos define the channel.
+
+## Production mode and human-made work (manual / assist / auto)
+
+`evf ypp` now records the production mode and credits your own work (see [MANUAL_MODE.md](MANUAL_MODE.md)):
+
+* `ypp_mode`: `manual` (no AI: your script, voice, slides, drawings, Manim and edit), `assist` (assembled only from your assets) or `auto` (existing pipeline).
+* `ypp_human_assets`: human-made work credited: own voice, slides, tablet drawings, hand-written Manim, screen/pen recordings, camera, CapCut edit, edit sign-off.
+* `ypp_no_human_assets` (warning): manual/assist mode but none of your assets were found yet.
+* `ypp_voice_missing` (error): narration lines with no recording in manual/assist mode (silent placeholder; TTS is never substituted).
+* `ypp_assist_review`: assist mode, check `export/ASSIST_REVIEW.md` and approve every machine-made piece.
+* `ypp_manual_tts` (warning): manual mode ran with the `allow_tts` opt-in; listen to every line.
+
+`export/provenance.json` stores the same information for each video. Manual mode is the strongest signal of original, human-made teaching: your voice, your slides, your handwriting and your edit.

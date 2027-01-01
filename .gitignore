@@ -21,3 +21,6 @@ courses/*/lessons/*/recording/
 courses/*/lessons/*/captures/*.mkv
 courses/*/lessons/*/captures/*.mov
 *.blend1
+
+# demo placeholder voice (generated stand-ins, safe to commit)
+!courses/manual-demos/lessons/*/voice/**/*.wav

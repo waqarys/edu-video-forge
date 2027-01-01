@@ -1,3 +1,102 @@
+# New: manual, assist and auto modes + subject Manim library
+
+YouTube does not promote mass-produced, template-looking videos, so this repo now lets **you** do the creative
+work and uses `evf` only to assemble, time, caption, check and package it. Pick a mode per lesson or course
+(`mode:` in `lesson.yaml`, `course.yaml` or `studio.yaml`) or per run (`--mode manual|assist|auto`).
+
+| Mode | What happens | AI / network |
+|---|---|---|
+| `manual` | You write the script, record your voice, bring slides, tablet drawings / pen recordings, hand-written Manim scenes and your CapCut edit. `evf` assembles, times, captions, checks, packages. | No LLM, no TTS (unless you pass `--allow-tts` or set `allow_tts: true`), no network: outbound connections are blocked while it runs. |
+| `assist` | Same inputs. The studio assembles the video **only from your assets**, aligns your recordings locally, times scenes from your narration and writes captions, chapters and metadata from **your** script. Every machine-made piece is listed in `export/ASSIST_REVIEW.md`. | Local only. Never invents teaching content and never replaces a missing recording with TTS (unless `allow_tts`). |
+| `auto` | The existing pipeline, unchanged. | As before. |
+
+Details: [docs/MANUAL_MODE.md](docs/MANUAL_MODE.md) · [docs/MANIM_LIBRARY.md](docs/MANIM_LIBRARY.md) ·
+architecture and where your assets plug in: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Windows setup with uv
+
+```powershell
+git clone https://github.com/waqarys/edu-video-forge.git
+cd edu-video-forge
+winget install --id Gyan.FFmpeg -e            # ffmpeg + ffprobe
+winget install --id astral-sh.uv -e           # uv (skip if installed)
+winget install --id TheDocumentFoundation.LibreOffice -e   # optional: PPTX/ODP slides -> PDF
+.\run.bat setup                              # uv sync (+ optional extras)
+.\run.bat doctor                             # checks ffmpeg, LibreOffice/pdftoppm, Devanagari font, Blender, Manim
+```
+
+macOS / Linux: `./run.sh setup` and `./run.sh doctor`. Linux system packages: `sudo apt install ffmpeg poppler-utils libreoffice fonts-noto-core` (poppler gives `pdftoppm` for PDF slides; `fonts-noto-core` gives Noto Sans Devanagari). macOS: `brew install ffmpeg poppler` and install [Noto Sans Devanagari](https://fonts.google.com/noto/specimen/Noto+Sans+Devanagari). Windows already ships Nirmala UI, which shapes Devanagari correctly; Noto Sans Devanagari is recommended for the same look on every machine.
+
+The project venvs are created by `uv` and have no pip; if you ever need an extra package use `uv pip install <pkg>`.
+
+## Quick start for the three modes
+
+```powershell
+# manual: no AI at all
+.\run.bat new-lesson courses\my-maths fractions-01 --title "Fractions" --subject maths --mode manual
+#   ... write script.md, record voice, import slides/drawings/Manim (walkthrough below) ...
+.\run.bat manual courses\my-maths\lessons\fractions-01
+
+# assist: assembled only from your assets, with a review list of machine-made pieces
+uv run evf assist courses\my-marathi\lessons\kana-matra
+
+# auto: the existing pipeline
+uv run evf all courses\class3-science\lessons\solar-system
+
+# demo lessons (placeholder assets, clearly labelled)
+uv run python courses\manual-demos\make_placeholders.py      # only if the placeholder voice files are missing
+.\run.bat manual courses\manual-demos\lessons\maths-carrying-manual
+.\run.bat assist courses\manual-demos\lessons\marathi-kana-matra-assist
+```
+
+## Manual mode: your creativity, your video
+
+1. **Script.** `uv run evf new-lesson courses\my-maths fractions-01 --title "Fractions" --subject maths` creates the lesson with `script.md`. Edit `script.md` (one `## <scene id> | <type> | <title>` block per scene, one narration line per line) and apply it: `uv run evf script <lesson> --from <lesson>\script.md`. Your words are never rewritten.
+2. **Record your voice.** `uv run evf script <lesson>` writes `recording\narration_sheet.md` (every line with its id) and `recording\teleprompter_manual.html`. Record in OBS or any recorder and save **one** of: `voice\take.wav` (one read of the whole script, pause about 1 s between lines), `voice\s03.wav` (one file per scene) or `voice\lines\s03_L02.wav` (one file per line). Or `uv run evf import voice <lesson> my_take.wav --take`. Lines are split at your pauses; `voice\alignment.json` can pin exact cuts. A line with no recording stays silent and is flagged, never replaced by TTS.
+3. **Slides.** Export PowerPoint, Keynote or Google Slides to PDF (or PNG), or pass the PPTX directly if LibreOffice is installed: `uv run evf import slides <lesson> deck.pdf --scene s02`. Slides share the scene time by narration line, or use `--per-slide` for one scene per slide.
+4. **Tablet drawings.** Any pen tablet works (XP-Pen, Wacom, Huion) and it is optional. Export PNG/SVG from Krita, Excalidraw, OneNote or the tablet's own app, or record the pen screen in OBS: `uv run evf import drawing <lesson> notes.png --reveal whiteboard` (or `pen`, or an OBS recording `.mp4`/`.mkv`).
+5. **Manim.** Write or adapt a scene: `uv run evf import manim <lesson> my_scene.py --class MyScene`, or use a library template with `type: library`. Check one scene quickly: `uv run evf preview <lesson> s03`.
+6. **Build.** `uv run evf manual <lesson>` (offline, no TTS).
+7. **CapCut.** `uv run evf capcut export <lesson>` writes per-scene clips, voice tracks, `markers.srt` and `RETENTION.md`. Edit in CapCut, export, then `uv run evf capcut import <lesson> final.mp4`: your export becomes `export/<slug>_final.mp4` and the edit is recorded as your human edit pass.
+8. **YPP check and publish.** `uv run evf ypp <lesson>` shows the production mode and credits your own voice, slides, tablet drawings, hand-written Manim and CapCut edit. Then `uv run evf review <lesson> --approve`.
+
+### Graphics tablet tips
+
+* Record the drawing app full-screen in OBS (Display or Window Capture, 1920x1080, 30 or 60 fps) and import the recording: it plays as you drew it.
+* Or export the finished drawing as PNG (Krita: File > Export; Excalidraw: export PNG/SVG; OneNote: export PDF, then PNG) and use `--reveal whiteboard` so it is uncovered left to right like a whiteboard.
+* Keep handwriting large and high contrast; a light paper background matches the `notebook` theme.
+* Pen pressure is handled by the drawing app, not by `evf`, so any tablet that works with your drawing app works here.
+
+## Subject Manim library
+
+`edu_video_forge/manim_lib/` has 73 parameterised templates for Manim Community 0.22 (Cairo and OpenGL). Use them in a lesson:
+
+```yaml
+- id: s03
+  type: library
+  template: maths.fractions_pie
+  params: {title: "Fractions of a pizza", numerator: 3, denominator: 8}
+  theme: notebook          # optional: slate, chalkboard, notebook, sunshine, ocean, berry (default auto-rotates per lesson)
+  narration: ["Three of the eight slices are shaded."]
+```
+
+or standalone with plain Manim: `uv run manim -qh examples/manim/maths/maths_examples.py FractionsPie`.
+
+```powershell
+uv run evf manim list                 # all templates and their parameters
+uv run evf manim list --subject devanagari
+uv run evf manim preview maths.pythagoras --params "{\"a\": 3, \"b\": 4}"
+.\run.bat gallery                     # preview PNG of every template + index.html in work\manim-gallery
+```
+
+Subjects: shared cards (title, recap, quiz, handwriting, pointer), maths (17), science (8), physics (10), chemistry (7), biology (6), English (7), Hindi/Marathi Devanagari (6), history/geography/economics/computer science (7). Full list in [docs/MANIM_LIBRARY.md](docs/MANIM_LIBRARY.md).
+
+## Run files
+
+`run.bat` (Windows cmd, calls `run.ps1`), `run.ps1` (PowerShell) and `run.sh` (macOS/Linux) share the same subcommands: `setup`, `doctor`, `new-lesson`, `render <lesson>`, `manual <lesson>`, `assist <lesson>`, `gallery`, `ypp <lesson>`, `capcut <lesson>`, `demo`, `test`.
+
+---
+
 # EduVideoForge
 
 **Complete, cross-platform pipeline to generate professional educational videos from scripts.**

@@ -1,0 +1,107 @@
+id: maths-carrying-manual
+title: 'Addition with Carrying: 47 + 26 (manual demo)'
+mode: manual
+voice: own
+spoken_language: en
+summary: 'Class 3 maths: add 47 and 26 with carrying, using my own slides, tablet notes and a hand-written Manim
+  scene.'
+keyword: addition with carrying class 3
+tags:
+- addition with carrying
+- class 3 maths
+- regrouping
+thumbnail:
+  text: 47 + 26 = ?
+  highlight: '26'
+worksheet: worksheets/maths-carrying-manual-worksheet.md
+library_theme: notebook
+scenes:
+- id: s01
+  type: library
+  template: common.title_card
+  params:
+    title: Addition with Carrying
+    subtitle: 47 + 26
+    badge: Class 3 Maths
+    mascot: bella
+  chapter: Intro
+  narration:
+  - Hello friends! Today we will add forty-seven and twenty-six, and learn the carry trick.
+- id: s02
+  type: slides
+  title: 'My slides: ones and tens'
+  slides:
+  - slides/slide-01.png
+  - slides/slide-02.png
+  - slides/slide-03.png
+  stage: study
+  chapter: Study - my slides
+  narration:
+  - Here are my slides. Forty-seven is four tens and seven ones, and twenty-six is two tens and six ones.
+  - Seven plus six is thirteen ones, which is one ten and three ones. So we write three and carry one ten.
+  - 'Now the tens: four tens plus two tens plus the carried ten makes seven tens. The answer is seventy-three.'
+- id: s03
+  type: manim
+  title: My hand-written Manim scene
+  file: manim/carrying_scene.py
+  scene_class: CarryingByHand
+  stage: study
+  worked_example: true
+  chapter: Study - column addition
+  narration:
+  - Now watch the sum written in columns, just like in your notebook.
+  - 'Ones first: seven plus six is thirteen. Write three, carry one.'
+  - 'Tens next: four plus two plus one is seven. So forty-seven plus twenty-six is seventy-three.'
+- id: s04
+  type: library
+  template: maths.addition_carrying
+  params:
+    title: Check it on the board
+    a: 47
+    b: 26
+  stage: study
+  chapter: Study - column addition
+  narration:
+  - Let us check the same sum on the board, one column at a time.
+- id: s05
+  type: drawing
+  title: My tablet notes
+  image: drawings/s05.png
+  reveal: whiteboard
+  stage: revise
+  chapter: Revise - my notes
+  narration:
+  - These are my handwritten notes from the tablet. Ones give three with one carry, tens give seven.
+- id: s06
+  type: library
+  template: common.recap_card
+  params:
+    title: Let's revise
+    points:
+    - Add the ones first
+    - If ones make ten or more, carry one ten
+    - Add the tens with the carry
+  stage: revise
+  narration:
+  - Let us revise. Add the ones first. If they make ten or more, carry one ten. Then add the tens with the carry.
+- id: s07
+  type: library
+  template: common.quiz_card
+  params:
+    title: Your turn
+    question: What is 38 + 25?
+    options:
+    - '53'
+    - '63'
+    - '62'
+    answer: 1
+  stage: practice
+  chapter: Practice
+  narration:
+  - Your turn! What is thirty-eight plus twenty-five? Pause the video and try it.
+  - Eight plus five is thirteen, write three carry one. Three plus two plus one is six. The answer is sixty-three.
+- id: s08
+  type: outro
+  title: See you next time
+  narration:
+  - Download the practice worksheet from the description. See you next time!

@@ -39,7 +39,11 @@ def run_checks(lesson, cfg: dict, plan: dict, man: dict, exec_results: dict, vid
     pickups = []
     for lid, info in (man or {}).get("lines", {}).items():
         if info.get("placeholder"):
-            add("warn", "placeholder", f"{lid} uses a TTS placeholder (mode own/camera, not recorded yet)", line=lid)
+            if info.get("missing"):
+                add("warn", "placeholder", f"{lid} has no recording yet (silent placeholder, manual mode never uses TTS)",
+                    line=lid)
+            else:
+                add("warn", "placeholder", f"{lid} uses a TTS placeholder (mode own/camera, not recorded yet)", line=lid)
             pickups.append(lid)
         if info.get("coverage") is not None and info["coverage"] < 0.8:
             add("warn", "low_match", f"{lid} matched only {info['coverage']:.0%} of the script; re-record?", line=lid)

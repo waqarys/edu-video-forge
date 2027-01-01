@@ -18,6 +18,18 @@ SR = 48000
 
 
 def run(lesson, cfg, work: Path, cache: Path, provider: str | None = None) -> dict:
+    from .. import modes
+    if modes.no_tts(cfg):
+        from . import manual
+        return manual.run(lesson, cfg, work)
+    if cfg.get("mode") == "assist" and not cfg.get("allow_tts"):
+        # assist assembles only YOUR recordings: per-line files, scene files or one take, aligned locally by
+        # pauses (no model download). Missing lines stay silent and are flagged, never replaced by TTS.
+        from . import manual
+        man = manual.run(lesson, cfg, work)
+        man["mode"] = "assist"
+        write_json(work / "voice" / "manifest.json", man)
+        return man
     clips = work / "voice" / "clips"
     clips.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)

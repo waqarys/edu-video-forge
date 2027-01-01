@@ -114,6 +114,9 @@ def main(argv=None) -> int:
         p.add_argument("--blender-backend", choices=["local", "remote", "auto"], help="Blender render backend")
         p.add_argument("--terminal-style", choices=STYLES, help="terminal scene look (auto: powershell on Windows)")
         p.add_argument("--no-music", action="store_true")
+        p.add_argument("--mode", choices=["manual", "assist", "auto"],
+                       help="production mode (default: lesson/course/studio.yaml mode, else auto)")
+        p.add_argument("--allow-tts", action="store_true", help="manual mode: explicitly allow TTS for lines without a recording")
         return p
 
     lesson_cmd("plan", "print the timeline plan")
@@ -137,6 +140,90 @@ def main(argv=None) -> int:
     p.add_argument("--provider", choices=PROVIDERS)
     p.add_argument("--force", action="store_true")
 
+    # ---------------------------------------------------------------- manual / assist creator workflow
+    nl = sub.add_parser("new-lesson", help="scaffold a manual/assist lesson (script.md, folders for slides, voice, drawings, Manim)")
+    nl.add_argument("course", type=Path, help="course folder, e.g. courses/class3-maths (created if missing)")
+    nl.add_argument("lesson_id")
+    nl.add_argument("--title", required=True)
+    nl.add_argument("--mode", choices=["manual", "assist", "auto"], default="manual")
+    nl.add_argument("--subject", default="maths",
+                    choices=["maths", "science", "physics", "chemistry", "biology", "english", "hindi", "marathi",
+                             "history", "geography", "economics", "computer"])
+    nl.add_argument("--language", help="spoken language code: en | hi | mr (default from subject/course)")
+
+    sc_ = sub.add_parser("script", help="narration sheet + teleprompter for recording; --from script.md puts your script into lesson.yaml")
+    sc_.add_argument("lesson", type=Path)
+    sc_.add_argument("--from", dest="from_md", type=Path, help="your script.md")
+    sc_.add_argument("--export", action="store_true", help="write script.md from the current lesson.yaml")
+    sc_.add_argument("--mode", choices=["manual", "assist", "auto"])
+
+    im = sub.add_parser("import", help="import your assets: slides | voice | drawing | manim")
+    ims = im.add_subparsers(dest="kind", required=True)
+    a1 = ims.add_parser("slides", help="PPTX / PDF / PNG / JPG / SVG slides -> slides/ + slides scene(s)")
+    a1.add_argument("lesson", type=Path)
+    a1.add_argument("files", nargs="+", type=Path)
+    a1.add_argument("--scene", help="put the slides into this existing scene id")
+    a1.add_argument("--per-slide", action="store_true", help="one scene per slide (each with its own narration)")
+    a1.add_argument("--title")
+    a2 = ims.add_parser("voice", help="your recordings: one take, per scene (--scene) or per line (--line)")
+    a2.add_argument("lesson", type=Path)
+    a2.add_argument("files", nargs="+", type=Path)
+    a2.add_argument("--scene")
+    a2.add_argument("--line", help="line id, e.g. s03_L02")
+    a2.add_argument("--take", action="store_true", help="one long read of the whole script -> voice/take.<ext>")
+    a3 = ims.add_parser("drawing", help="tablet drawings (PNG/JPG/SVG) or OBS pen recordings (MP4/MKV/MOV)")
+    a3.add_argument("lesson", type=Path)
+    a3.add_argument("files", nargs="+", type=Path)
+    a3.add_argument("--scene", help="use this existing scene id")
+    a3.add_argument("--reveal", choices=["none", "whiteboard", "pen"], default="none")
+    a3.add_argument("--title")
+    a4 = ims.add_parser("manim", help="register your own Manim scene file")
+    a4.add_argument("lesson", type=Path)
+    a4.add_argument("file", type=Path)
+    a4.add_argument("--class", dest="cls", help="scene class name (auto-detected if the file has exactly one)")
+    a4.add_argument("--scene", help="replace this existing scene id")
+    a4.add_argument("--renderer", choices=["cairo", "opengl"])
+
+    pv = lesson_cmd("preview", "render one scene only (fast check while you create)")
+    pv.add_argument("scene", help="scene id, e.g. s03")
+    pv.add_argument("--force", action="store_true")
+
+    cc = sub.add_parser("capcut", help="CapCut: export the edit package, or import your finished CapCut export")
+    ccs = cc.add_subparsers(dest="sub", required=True)
+    ce = ccs.add_parser("export", help="write export/edit/capcut (per-scene clips, voice, markers, retention recipe)")
+    ce.add_argument("lesson", type=Path)
+    ci = ccs.add_parser("import", help="bring back the finished CapCut export for final packaging + YPP sign-off")
+    ci.add_argument("lesson", type=Path)
+    ci.add_argument("file", type=Path)
+    ci.add_argument("--signoff", help="note for the YPP sign-off (default: CapCut edit imported)")
+
+    for nm, hlp in (("manual", "manual pipeline: offline, no TTS; your script, voice, slides, drawings, Manim, CapCut"),
+                    ("assist", "creator-assisted pipeline from YOUR assets + export/ASSIST_REVIEW.md")):
+        mp = lesson_cmd(nm, hlp)
+        mp.add_argument("--force", action="store_true")
+        mp.add_argument("--provider", choices=PROVIDERS)
+
+    mn = sub.add_parser("manim", help="subject Manim library: list templates, preview one, render the gallery")
+    mns = mn.add_subparsers(dest="sub", required=True)
+    ml = mns.add_parser("list", help="list library templates")
+    ml.add_argument("--subject")
+    ml.add_argument("--json", action="store_true")
+    mg = mns.add_parser("gallery", help="render a preview PNG of every template + index.html")
+    mg.add_argument("--subject")
+    mg.add_argument("--theme", default="auto")
+    mg.add_argument("--out", type=Path)
+    mg.add_argument("--quality", choices=["480p", "720p", "1080p"], default="480p")
+    mg.add_argument("--workers", type=int, default=4)
+    mg.add_argument("--renderer", choices=["cairo", "opengl"], default="cairo")
+    mpr = mns.add_parser("preview", help="render one template to PNG or MP4 with your params")
+    mpr.add_argument("template")
+    mpr.add_argument("--params", help="JSON dict or path to a JSON/YAML file")
+    mpr.add_argument("--theme", default="auto")
+    mpr.add_argument("--out", type=Path)
+    mpr.add_argument("--video", action="store_true", help="render the clip instead of the last frame")
+    mpr.add_argument("--seconds", type=float, default=8.0)
+    mpr.add_argument("--renderer", choices=["cairo", "opengl"], default="cairo")
+
     cb = sub.add_parser("course", help="course-level commands")
     cs = cb.add_subparsers(dest="sub", required=True)
     b = cs.add_parser("build", help="build every specced lesson + playlist manifest + Udemy curriculum")
@@ -155,6 +242,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     setup_logging(a.verbose)
 
+    rc = dispatch_creator(a)
+    if rc is not None:
+        return rc
     if a.cmd == "doctor":
         from .doctor import main as d
         return d(blender_gpu=a.blender_gpu, remote=a.remote)
@@ -196,7 +286,13 @@ def main(argv=None) -> int:
         return course_ypp(a) if a.sub == "ypp" else course_build(a)
 
     from . import pipeline as PL
-    ctx = PL.context(a.lesson, cli_overrides(a), getattr(a, "voice_mode", None), getattr(a, "brand", None))
+    ctx = PL.context(a.lesson, cli_overrides(a), getattr(a, "voice_mode", None), getattr(a, "brand", None),
+                     mode=getattr(a, "mode", None), allow_tts=getattr(a, "allow_tts", False))
+    from . import modes as _modes
+    if a.cmd in ("manual", "assist"):
+        ctx.cfg["mode"] = a.cmd
+    _guard = _modes.offline_guard(ctx.cfg.get("mode") == "manual")
+    _guard.__enter__()
     if a.cmd == "plan":
         pl = PL.current_plan(ctx)
         for s in pl["scenes"]:
@@ -283,6 +379,128 @@ def course_build(a) -> int:
     res = build(course, items, cfg, PL.WORK / course.id / "_course_export")
     print(json.dumps(res, indent=2))
     return 0
+
+
+
+
+def dispatch_creator(a):
+    """Manual/assist creator commands. Returns None if a.cmd is not one of them."""
+    from . import creator as C
+    if a.cmd == "new-lesson":
+        p = C.new_lesson(a.course, a.lesson_id, a.title, a.mode, a.subject, a.language)
+        print(p)
+        print((p / "README.md").read_text(encoding="utf-8"))
+        return 0
+    if a.cmd == "script":
+        from . import pipeline as PL
+        ldir = C.lesson_dir(a.lesson)
+        if a.from_md:
+            r = C.apply_script_md(ldir, a.from_md)
+            print(f"script applied: changed {r['changed'] or '-'}, added {r['added'] or '-'} (backup {r['backup']})")
+        if a.export:
+            print(C.write_script_md(ldir))
+        ctx = PL.context(ldir, mode=a.mode)
+        info = C.narration_sheet(ctx)
+        print(f"narration sheet: {info['sheet']}\nteleprompter:    {info['teleprompter']}")
+        return 0
+    if a.cmd == "import":
+        if a.kind == "slides":
+            r = C.import_slides(a.lesson, a.files, a.scene, a.per_slide, a.title)
+            print(f"imported {len(r['slides'])} slide(s) -> scenes {', '.join(r['scenes'])}")
+        elif a.kind == "voice":
+            r = C.import_voice(a.lesson, a.files, a.scene, a.line, a.take)
+            print("imported voice: " + ", ".join(r))
+        elif a.kind == "drawing":
+            r = C.import_drawing(a.lesson, a.files, a.scene, a.reveal, a.title)
+            print("imported drawings: " + ", ".join(f"{x['scene']} <- {x['file']}" for x in r["drawings"]))
+        elif a.kind == "manim":
+            r = C.import_manim(a.lesson, a.file, a.cls, a.scene, a.renderer)
+            print(f"registered {r['file']}:{r['scene_class']} as scene {r['scene']}")
+        return 0
+    if a.cmd == "preview":
+        from . import pipeline as PL
+        ctx = PL.context(a.lesson, cli_overrides(a), mode=a.mode, allow_tts=a.allow_tts)
+        from . import modes
+        with modes.offline_guard(ctx.cfg.get("mode") == "manual"):
+            if not (ctx.work / "voice" / "manifest.json").exists():
+                PL.voice(ctx)
+            PL.visuals(ctx, force=True, only=[a.scene])
+        out = ctx.work / "visuals" / f"{a.scene}.mp4"
+        png = ctx.work / "visuals" / f"{a.scene}_preview.png"
+        from .util import run, read_json, duration
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0.0, duration(out) * 0.85):.2f}", "-i", out, "-frames:v", "1", png])
+        idx = read_json(ctx.work / "visuals" / "index.json", {})
+        print(f"{out}  (route {idx.get(a.scene, {}).get('route')})\npreview frame: {png}")
+        return 0
+    if a.cmd == "capcut":
+        from . import pipeline as PL
+        ctx = PL.context(a.lesson)
+        if a.sub == "export":
+            PL.package(ctx, force=True)
+            print(ctx.export / "edit" / "capcut")
+        else:
+            info = C.capcut_import(ctx, a.file, a.signoff)
+            print(f"final video: {info['file']}  (CapCut edit recorded as human edit pass)")
+        return 0
+    if a.cmd in ("manual", "assist"):
+        from . import pipeline as PL
+        ctx = PL.context(a.lesson, cli_overrides(a), mode=a.cmd, allow_tts=a.allow_tts)
+        from . import modes
+        with modes.offline_guard(a.cmd == "manual"):
+            out = PL.all_stages(ctx, a.provider, a.force)
+        if a.cmd == "assist":
+            print(C.assist_review(ctx))
+        final = read_final(ctx)
+        print(final or out)
+        return 0
+    if a.cmd == "manim":
+        from ..manim_lib.core import load_all
+        reg = load_all()
+        if a.sub == "list":
+            rows = [v for v in reg.values() if not a.subject or v["subject"] == a.subject
+                    or (a.subject in ("hindi", "marathi") and v["subject"] == "devanagari")]
+            if a.json:
+                print(json.dumps([{k: v[k] for k in ("name", "subject", "desc", "defaults")} for v in rows],
+                                 indent=2, ensure_ascii=False))
+            else:
+                cur = None
+                for v in rows:
+                    if v["subject"] != cur:
+                        cur = v["subject"]
+                        print(f"\n[{cur}]")
+                    print(f"  {v['name']:<38} {v['desc']}")
+                print(f"\n{len(rows)} templates")
+            return 0
+        from ..manim_lib import gallery as G
+        from .pipeline import WORK
+        if a.sub == "gallery":
+            out = a.out or WORK / "manim-gallery"
+            res = G.gallery(out, a.subject, a.theme, a.quality, a.workers, a.renderer)
+            bad = [k for k, v in res.items() if not v["ok"]]
+            print(f"gallery: {sum(v['ok'] for v in res.values())}/{len(res)} templates rendered -> {out / 'index.html'}")
+            for k in bad:
+                print(f"  FAILED {k}: {res[k]['error'][-300:]}")
+            return 1 if bad else 0
+        params = {}
+        if a.params:
+            pp = Path(a.params)
+            params = yaml_load(pp) if pp.exists() else json.loads(a.params)
+        out = a.out or (WORK / "manim-preview" / (a.template + (".mp4" if a.video else ".png")))
+        ok, err = G.render_one(a.template, Path(out), a.theme, "1080p", params, a.renderer, a.seconds, still=not a.video)
+        print(out if ok else err)
+        return 0 if ok else 1
+    return None
+
+
+def yaml_load(p):
+    import yaml
+    return yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}
+
+
+def read_final(ctx):
+    from .util import read_json
+    f = read_json(ctx.work / "capcut_final.json")
+    return f.get("file") if f else None
 
 
 if __name__ == "__main__":

@@ -1,0 +1,87 @@
+# ASSIST mode demo: Marathi, काना आणि मात्रा (क ची बाराखडी).
+# Every asset here is a PLACEHOLDER: the voice files are espeak-ng stand-ins for Waqar's own Marathi recordings,
+# and the tablet drawing is labelled PLACEHOLDER. Replace them with your own work.
+id: marathi-kana-matra-assist
+title: "काना आणि मात्रा: क ची बाराखडी (assist demo)"
+mode: assist
+voice: own
+spoken_language: mr
+summary: "इयत्ता पहिली/दुसरी मराठी: क या अक्षराला काना आणि मात्रा जोडून का, कि, की, कु असे शब्दघटक कसे तयार होतात."
+keyword: मराठी काना मात्रा
+tags: [मराठी बाराखडी, काना मात्रा, marathi matra]
+thumbnail: {text: "क का कि की", highlight: "का"}
+worksheet: worksheets/marathi-kana-matra-assist-worksheet.md
+library_theme: sunshine
+scenes:
+  - id: s01
+    type: library
+    template: common.title_card
+    params: {title: "काना आणि मात्रा", subtitle: "क ची बाराखडी", badge: "मराठी", mascot: mithu}
+    chapter: सुरुवात
+    narration:
+      - "नमस्कार मुलांनो! आज आपण क या अक्षराला काना आणि मात्रा कशा जोडायच्या ते शिकूया."
+
+  - id: s02
+    type: library
+    template: devanagari.matra
+    params: {title: "क + मात्रा", consonant: "क", language: "mr", mascot: mithu}
+    stage: study
+    chapter: काना आणि मात्रा
+    narration:
+      - "क ला काना जोडला की का होतो."
+      - "क ला ऱ्हस्व वेलांटी जोडली की कि, आणि दीर्घ वेलांटी जोडली की की होतो."
+      - "अशा प्रकारे प्रत्येक मात्रा अक्षराचा आवाज बदलते."
+
+  - id: s03
+    type: library
+    template: devanagari.barakhadi
+    params: {title: "बाराखडी", consonants: ["क", "ख", "ग", "घ"], language: "mr"}
+    stage: study
+    chapter: बाराखडी
+    narration:
+      - "ही बाराखडी आहे. प्रत्येक ओळीत एका अक्षराचे बारा रूप आहेत."
+
+  - id: s04
+    type: library
+    template: devanagari.word_formation
+    params: {title: "शब्द बनवूया", parts: ["क", "म", "ळ"], word: "कमळ", meaning: "lotus", language: "mr"}
+    stage: study
+    worked_example: true
+    chapter: शब्द
+    narration:
+      - "आता अक्षरे जोडून शब्द बनवूया. क, म आणि ळ मिळून कमळ होतो."
+
+  - id: s05
+    type: drawing
+    title: "माझ्या वहीतील नोंदी"
+    image: drawings/s05.png
+    reveal: whiteboard
+    stage: revise
+    chapter: माझ्या नोंदी
+    narration:
+      - "या माझ्या वहीतील नोंदी आहेत. क आणि काना मिळून का, क आणि वेलांटी मिळून कि."
+
+  - id: s06
+    type: library
+    template: devanagari.karaoke
+    params: {title: "वाचूया", lines: ["का कावळा", "कि किल्ली", "की खिडकी"], unit: "word", language: "mr"}
+    stage: revise
+    chapter: वाचन
+    narration:
+      - "माझ्याबरोबर वाचा. का कावळा, कि किल्ली, की खिडकी."
+
+  - id: s07
+    type: library
+    template: common.quiz_card
+    params: {title: "सांगा पाहू", question: "क + ी = ?", options: ["कि", "की", "कु"], answer: 1}
+    stage: practice
+    chapter: सराव
+    narration:
+      - "सांगा पाहू, क ला दीर्घ वेलांटी जोडली की काय होते? व्हिडिओ थांबवा आणि विचार करा."
+      - "उत्तर आहे की."
+
+  - id: s08
+    type: outro
+    title: "पुन्हा भेटूया"
+    narration:
+      - "वर्णनातील सराव पत्रिका सोडवा. पुन्हा भेटूया!"
