@@ -312,6 +312,34 @@ def check_mascot(lesson, c, signals, add, cfg):
                                    "(Mithu the Parrot only for Hindi/Marathi; use Bella the Bunny or another distinct mascot for English)")
 
 
+def check_mode(lesson, c, signals, add, work: Path | None, man: dict | None, cfg: dict | None):
+    """Production mode + human-made assets: credit your own voice, slides, tablet drawings, hand-written Manim
+    scenes and CapCut edits; flag AI pieces in assist mode for review."""
+    from .. import modes
+    cfg = cfg or {}
+    mode = cfg.get("mode") or "auto"
+    pv = modes.provenance(lesson, {**cfg, "mode": mode}, Path(work) if work else Path("."), man)
+    a = pv["human_assets"]
+    signals["mode"] = {"mode": mode, "human_kinds": pv["human_kinds"], "ai_pieces": pv["ai_pieces"],
+                       "assets": a}
+    label = {"manual": "manual (no AI: your script, voice, slides, drawings, Manim and edit)",
+             "assist": "assist (assembled only from your assets)", "auto": "auto (existing pipeline)"}[mode]
+    add("info", "ypp_mode", f"production mode: {label}")
+    if pv["human_kinds"]:
+        add("info", "ypp_human_assets", "human-made work credited: " + ", ".join(pv["human_kinds"]))
+    if mode in ("manual", "assist") and not pv["human_kinds"]:
+        add("warn", "ypp_no_human_assets", f"{mode} mode but no human assets found yet (record your voice, import slides "
+                                           "or drawings, add your Manim scenes, or sign off your CapCut edit)")
+    missing = [k for k, v in ((man or {}).get("lines") or {}).items() if v.get("missing")]
+    if missing:
+        add("error", "ypp_voice_missing", f"{len(missing)} narration line(s) have no recording (silent placeholder): "
+                                          f"{', '.join(missing[:6])}")
+    if mode == "assist":
+        add("info", "ypp_assist_review", "assist mode: check export/ASSIST_REVIEW.md and approve every machine-made piece")
+    if mode == "manual" and any(p.get("piece") == "tts narration" for p in pv["ai_pieces"]):
+        add("warn", "ypp_manual_tts", "manual mode used TTS (allow_tts opt-in): listen to every line before publishing")
+
+
 # ------------------------------------------------------------------------------------------------ entry points
 def audit(lesson, cfg: dict | None = None, plan: dict | None = None, man: dict | None = None, review: dict | None = None,
           siblings: list | None = None, work: Path | None = None, index: dict | None = None) -> dict:
@@ -332,6 +360,7 @@ def audit(lesson, cfg: dict | None = None, plan: dict | None = None, man: dict |
     check_shorts(lesson, c, signals, add, flagship)
     check_package(lesson, c, signals, add, plan, segs, siblings, flagship)
     check_mascot(lesson, c, signals, add, cfg)
+    check_mode(lesson, c, signals, add, work, man, cfg)
     errs = sum(i["level"] == "error" for i in items)
     warns = sum(i["level"] == "warn" for i in items)
     return {"lesson": lesson.id, "status": "fail" if errs else ("warn" if warns else "pass"),
@@ -378,6 +407,10 @@ def audit_course(course, cfg: dict | None = None, work_root: Path | None = None)
 def to_markdown(r: dict) -> str:
     md = [f"# YPP safety audit — {r['lesson']} — {r['status'].upper()} (score {r['score']}/100, gate {r['gate']})", "",
           "Policy: inauthentic / mass-produced content (July 2025) + Kids & Family quality principles. See docs/YPP_SAFETY.md.", ""]
+    m = (r.get("signals") or {}).get("mode") or {}
+    if m:
+        md += [f"Production mode: **{m.get('mode')}** · human-made work: "
+               + (", ".join(m.get("human_kinds") or []) or "none recorded"), ""]
     md += [f"* {ICON[i['level']]} **{i['code']}** {i['msg']}" for i in r["items"]] or ["* all guardrails pass"]
     if r.get("suggestions"):
         md += ["", "## Visual variety suggestions", ""] + [f"* {s}" for s in r["suggestions"]]

@@ -18,12 +18,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ..util import LOG, duration, read_json, run, sha, write_json
-from . import blender, capture, engines, shader, stills, webgl
+from . import assets, blender, capture, engines, shader, stills, webgl
 from . import theme as T
 
 HERE = Path(__file__).parent
 TEMPLATE_VERSION = sha(HERE / "manim_scenes.py", HERE / "theme.py", HERE / "capture.py", HERE / "blender.py",
-                       HERE / "blender_presets.py", HERE / "webgl.py", HERE / "shader.py",
+                       HERE / "blender_presets.py", HERE / "webgl.py", HERE / "shader.py", HERE / "assets.py",
                        *sorted((HERE / "blender_scripts").glob("*.py")))
 
 
@@ -41,8 +41,10 @@ def route_for(lesson, sc, cap=None, clip=None) -> str:
         return "blender"
     if sc.type == "broll" and (sc.data.get("clips") or (lesson.dir / "clips" / sc.id).exists()):
         return "broll"
-    if sc.type in ("webgl", "shader"):
+    if sc.type in ("webgl", "shader", "slides", "drawing", "library"):
         return sc.type
+    if sc.type == "manim":
+        return "custom-manim"
     return "manim"
 
 
@@ -165,6 +167,9 @@ def render_all(lesson, cfg, plan: dict, work: Path, exec_results: dict, force: b
         clip = blender.find_clip(lesson, sc) if sc.type == "blender" else None
         route = route_for(lesson, sc, cap, clip)
         media_hash = sha(cap) if cap else sha(clip) if clip else ""
+        if sc.type in ("slides", "drawing", "manim"):
+            from . import assets
+            media_hash += assets.asset_hash(lesson, sc)
         for k in ("blend", "script", "glsl"):
             if sc.data.get(k) and (lesson.dir / sc.data[k]).exists():
                 media_hash += sha(lesson.dir / sc.data[k])
@@ -196,6 +201,16 @@ def render_all(lesson, cfg, plan: dict, work: Path, exec_results: dict, force: b
             elif route == "webgl":
                 Path(webgl.render(lesson, sc, cfg, dur, vdir, W, H, fps, brand_colors())).replace(out)
                 done = out
+            elif route == "slides":
+                done = assets.render_slides(lesson, sc, ps, dur, out, W, H, fps, vdir)
+            elif route == "drawing":
+                done = assets.render_drawing(lesson, sc, dur, out, W, H, fps)
+            elif route == "library":
+                done = assets.render_library(lesson, sc, cfg, ps, dur, out, W, H, fps,
+                                             engines.manim_renderer(cfg, sc.data))
+            elif route == "custom-manim":
+                done = assets.render_custom_manim(lesson, sc, cfg, dur, out, W, H, fps,
+                                                  engines.manim_renderer(cfg, sc.data))
             elif route == "shader":
                 done = shader.render(sc.data, dur, fps, W, H, out, brand_colors(), lesson.dir,
                                      int(((cfg.get("visuals") or {}).get("shader") or {}).get("supersample", 1)))

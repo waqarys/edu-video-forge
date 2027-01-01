@@ -1225,7 +1225,8 @@ def DashedRect(w, h):
 TEMPLATES = {"title": TitleScene, "agenda": AgendaScene, "concept": ConceptScene, "dsa": DSAScene, "code": CodeScene,
              "terminal": TerminalScene, "ide": IDEScene, "colab": NotebookScene, "jupyter": NotebookScene,
              "recap": RecapScene, "quiz": QuizScene, "outro": OutroScene, "broll": CardScene, "capture": CardScene,
-             "blender": CardScene, "facecam": CardScene, "webgl": CardScene, "shader": CardScene}
+             "blender": CardScene, "facecam": CardScene, "webgl": CardScene, "shader": CardScene,
+             "slides": CardScene, "drawing": CardScene, "manim": CardScene, "library": CardScene}
 
 
 def render(p: dict) -> Path:

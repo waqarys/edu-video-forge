@@ -27,11 +27,14 @@ ENGINES = {
     "screen": {"label": "OBS screen capture", "kind": "human", "install": "OBS Studio"},
     "camera": {"label": "OBS face cam", "kind": "human", "install": "OBS Studio"},
     "broll": {"label": "B-roll clip", "kind": "media", "install": "-"},
+    "slides": {"label": "Your slides (PPTX/PDF/PNG)", "kind": "human", "install": "LibreOffice for PPTX"},
+    "drawing": {"label": "Your tablet drawing / pen recording", "kind": "human", "install": "-"},
 }
-HUMAN = {"screen", "camera"}
-TYPE_ENGINE = {"facecam": "camera", "capture": "screen", "ide": "screen", "colab": "screen", "jupyter": "screen",
+HUMAN = {"screen", "camera", "slides", "drawing"}
+TYPE_ENGINE = {"slides": "slides", "drawing": "drawing", "facecam": "camera", "capture": "screen", "ide": "screen", "colab": "screen", "jupyter": "screen",
                "blender": "blender", "broll": "broll", "webgl": "webgl", "shader": "shader"}
-ROUTE_ENGINE = {"capture": "screen", "clip": "blender", "blender": "blender", "broll": "broll", "webgl": "webgl",
+ROUTE_ENGINE = {"slides": "slides", "drawing": "drawing", "custom-manim": "manim", "library": "manim",
+                "capture": "screen", "clip": "blender", "blender": "blender", "broll": "broll", "webgl": "webgl",
                 "shader": "shader", "manim": "manim", "manim-gl": "manim-gl"}
 
 
@@ -99,6 +102,8 @@ def probe() -> dict:
     out["blender"] = {"ok": bool(bl), "detail": bl or "Blender not found (local); remote Mac or clips/ still work"}
     for k in ("screen", "camera", "broll"):
         out[k] = {"ok": True, "detail": "media you record/drop in the lesson folder"}
+    out["slides"] = {"ok": True, "detail": "your PPTX/PDF/PNG slides (LibreOffice needed only for PPTX/ODP)"}
+    out["drawing"] = {"ok": True, "detail": "your tablet drawings or OBS pen recordings"}
     return out
 
 
